@@ -110,30 +110,4 @@ table.vertical th {
 	display: block;
 	flex: 1;
 }
-/* @media only screen and (max-width: 768px),
-	(min-device-width: 768px) and (max-device-width: 1024px) {
-	table,
-	thead,
-	tbody,
-	th,
-	tr {
-		display: block;
-	}
-	thead tr {
-		display: none;
-	}
-	td,
-	tr {
-		display: block;
-		padding: 1px;
-	}
-	tr {
-		@apply border;
-	}
-	td {
-		@apply border-none text-center;
-		padding-left: 50%;
-	}
-}
- */
 </style>
