@@ -43,9 +43,12 @@ afterNavigate((params: any) => {
 		id="page-footer"
 		class="mb-4 px-4 h-8 border-t border-t-surface-300 dark:border-t-surface-900">
 		<div class="text-xs opacity-50 mx-4 py-4 flex justify-between">
-			<a href="https://openpave.org/" target="_blank">&copy; 2022 Openpave.org</a>
-			<a href="https://github.com/openpave/src/blob/master/LICENSE" target="_blank"
-				>ADDL License</a>
+			<a href="https://openpave.org/" target="_blank" rel="noreferrer"
+				>&copy; 2022 Openpave.org</a>
+			<a
+				href="https://github.com/openpave/src/blob/master/LICENSE"
+				target="_blank"
+				rel="noreferrer">ADDL License</a>
 		</div>
 	</footer>
 </main>

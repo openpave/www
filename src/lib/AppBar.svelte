@@ -26,6 +26,7 @@ function drawerOpen(): void {
 			<a
 				href="https://github.com/openpave"
 				target="_blank"
+				rel="noreferrer"
 				aria-label="GitHub"
 				class="opacity-80 hover:opacity-100">
 				<img
