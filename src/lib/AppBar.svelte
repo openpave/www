@@ -12,7 +12,10 @@ function drawerOpen(): void {
 
 <AppBar border="border-b border-b-surface-300 dark:border-b-surface-900" padding="px-4 py-4" space="space-x-4 h-16">
 	<svelte:fragment slot="lead">
-		<div on:click="{drawerOpen}" class="md:hidden mr-2 p-1 cursor-pointer">
+		<div
+			on:click={drawerOpen}
+			on:keypress={drawerOpen}
+			class="md:hidden mr-2 p-1 cursor-pointer">
 			<img
 				alt="Menu"
 				src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgIDxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0zLDZIMjFWOEgzVjZNMywxMUgyMVYxM0gzVjExTTMsMTZIMjFWMThIM1YxNloiIC8+Cjwvc3ZnPg==" />
