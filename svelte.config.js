@@ -21,9 +21,8 @@ const config = {
 			base: '/~reg/build'
 		},
 		prerender: {
-			onError: 'fail',
+			handleHttpError: 'fail',
 		},
-		trailingSlash: 'always',
 	},
 };
 
