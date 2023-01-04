@@ -1,5 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
+import type { Readable } from 'svelte/store';
 import { AccordionGroup, AccordionItem } from '@brainandbones/skeleton';
 import { createForm } from 'felte';
 import LayerTable from '$lib/LayerTable.svelte';
@@ -75,9 +76,9 @@ let layers: LayerType[];
 let loads: LoadType[];
 let points: PointType[];
 let results: ResultType[] = [];
-let layersReady: boolean = false;
-let loadsReady: boolean = false;
-let pointsReady: boolean = false;
+let layersReady: Readable<boolean>;
+let loadsReady: Readable<boolean>;
+let pointsReady: Readable<boolean>;
 
 if (!$storeControl || $storeControl.length === 0) {
 	storeControl.set([{ calc: 'default', vertical: false }]);
@@ -210,7 +211,7 @@ function debouncePromise<T extends (...args: any[]) => any>(fn: T, wait: number)
 }
 
 $: {
-	if (openpave && openpave.ready && layersReady && loadsReady && pointsReady) {
+	if (openpave && openpave.ready && $layersReady && $loadsReady && $pointsReady) {
 		debouncePromise(computeResults, 100)(layers, loads, points, $storeControl)
 			.then((r) => {
 				results = r;

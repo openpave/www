@@ -15,7 +15,6 @@ const Fields = [
 ];
 
 export let positions: PointType[] = $storePoints;
-export let ready: boolean = false;
 
 const { form, validate, data, isValid, setFields, addField, unsetField } = createForm({
 	extend: [validator({ schema: yup.object({ positions: PointSchema }) }), reporter()],
@@ -62,13 +61,13 @@ const { form, validate, data, isValid, setFields, addField, unsetField } = creat
 });
 
 $: positions = $data.positions;
-$: ready = $isValid;
 $: {
-	if (ready) {
+	if ($isValid) {
 		storePoints.set(positions);
 	}
 }
 onMount(validate);
+export {isValid as ready};
 
 function removePos(index: number) {
 	if (positions.length <= 1) return;

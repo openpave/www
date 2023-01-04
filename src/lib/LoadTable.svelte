@@ -16,7 +16,6 @@ const Fields = [
 ];
 
 export let loads: LoadType[] = $storeLoads;
-export let ready: boolean = false;
 
 const { form, validate, data, touched, isValid, setFields, addField, unsetField, interacted } =
 	createForm({
@@ -82,13 +81,13 @@ const { form, validate, data, touched, isValid, setFields, addField, unsetField,
 	});
 
 $: loads = $data.loads;
-$: ready = $isValid;
 $: {
-	if (ready) {
+	if ($isValid) {
 		storeLoads.set(loads);
 	}
 }
 onMount(validate);
+export {isValid as ready};
 
 function removeLoad(index: number) {
 	if (loads.length <= 1) return;

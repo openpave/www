@@ -16,7 +16,6 @@ const Fields = [
 ];
 
 export let layers: LayerType[] = $storeLayers;
-export let ready: boolean = false;
 
 function computeDepth(obj: any, index: number, self: any) {
 	if (!obj || !self) return '';
@@ -58,13 +57,13 @@ const { form, validate, data, isValid, setFields, addField, unsetField } = creat
 });
 
 $: layers = $data.layers;
-$: ready = $isValid;
 $: {
-	if (ready) {
+	if ($isValid) {
 		storeLayers.set(layers);
 	}
 }
 onMount(validate);
+export {isValid as ready};
 
 function removeLayer(index: number) {
 	if (layers.length <= 1) return;
