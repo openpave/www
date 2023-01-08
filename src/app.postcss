@@ -125,6 +125,15 @@ table.input input.computed {
 	}
 }
 
+form > span > label {
+	@apply mr-2 font-bold;
+	font-size: 9pt;
+	font-variant: small-caps;
+}
+form > span > input {
+	@apply mr-2;
+}
+
 @layer components {
 	:root {
 		@apply bg-surface-100 dark:bg-surface-900 text-black dark:text-white;
@@ -148,7 +157,8 @@ table.input input.computed {
 		@apply font-semibold;
 	}
 
-	table.input input:not([disabled]) {
+	table.input input:not([disabled]),
+	form > span > input:not([disabled]) {
 		@apply text-right bg-accent-100 dark:bg-accent-900 w-16 aria-invalid:bg-warning-500 aria-invalid:bg-opacity-50 dark:aria-invalid:bg-warning-500 dark:aria-invalid:bg-opacity-30;
 	}
 
