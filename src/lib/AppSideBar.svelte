@@ -18,11 +18,11 @@ const link = [
 ];
 </script>
 
-<div class="m-4 mb-20 {$$props.class || ''}">
+<div class="{$$props.class || ''}">
 	<List tag="nav">
 		{#each link as { href, label }}
-			<ListItem href="{base}{href}" value="{href}" on:click="{onListItemClick}">
-				{label}
+			<ListItem href="{base}{href}" value={href} on:click={onListItemClick} class="font-cond lg:font-sans">
+				{@html label}
 			</ListItem>
 		{/each}
 	</List>
