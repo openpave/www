@@ -16,6 +16,7 @@ const Fields = [
 ];
 
 export let layers: LayerType[] = $storeLayers;
+export let fixed: boolean = false;
 
 function computeDepth(obj: any, index: number, self: any) {
 	if (!obj || !self) return '';
@@ -58,12 +59,13 @@ const { form, validate, data, isValid, setFields, addField, unsetField } = creat
 
 $: layers = $data.layers;
 $: {
-	if ($isValid) {
+	if ($isValid && !fixed) {
 		storeLayers.set(layers);
 	}
 }
 onMount(validate);
-export {isValid as ready};
+export { isValid as ready };
+export { setFields };
 
 function removeLayer(index: number) {
 	if (layers.length <= 1) return;
@@ -87,6 +89,7 @@ function addLayer(index: number) {
 					><button
 						class="md:relative md:ml-1 md:top-4"
 						type="button"
+						disabled={fixed}
 						on:click={() => {
 							addLayer(0);
 						}}>+</button
@@ -100,7 +103,7 @@ function addLayer(index: number) {
 					{#each Fields as { id, label, ...rest }}
 						<td
 							><label for="layers.{index}.{id}">{label}</label>
-							{#if id === 'd'}
+							{#if id === 'd' || fixed}
 								<input
 									class="text-right w-16"
 									type="text"
@@ -122,7 +125,7 @@ function addLayer(index: number) {
 					<td class="md:!px-0 md:w-6"
 						><button
 							type="button"
-							disabled={!layers || layers.length <= 1}
+							disabled={fixed || !layers || layers.length <= 1}
 							on:click={() => {
 								removeLayer(index);
 							}}>-</button
@@ -131,6 +134,7 @@ function addLayer(index: number) {
 						><button
 							class="md:relative md:ml-1 md:top-4"
 							type="button"
+							disabled={fixed}
 							on:click={() => {
 								addLayer(index + 1);
 							}}>+</button
@@ -140,6 +144,3 @@ function addLayer(index: number) {
 		</tbody>
 	</table>
 </form>
-
-<style>
-</style>
