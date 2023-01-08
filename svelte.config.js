@@ -17,9 +17,9 @@ const config = {
 
 	kit: {
 		adapter: adapter({ fallback: '200.html' }),
-		paths: {
+		/*paths: {
 			base: '/~reg/build'
-		},
+		},*/
 		prerender: {
 			handleHttpError: 'fail',
 		},

@@ -2,7 +2,7 @@
 	"short_name": "OpenPave",
 	"name": "OpenPave.org Calculators",
     "display": "standalone",
-	"start_url": "/~reg/build",
+	"start_url": "/",
 	"icons": [
 		{
 			"src": "favicon.svg",
@@ -18,7 +18,7 @@
 			"name": "Layer Elastic",
 			"short_name": "LET",
 			"description": "A n-layer, n-load, n-point multi-layer elastic half space calculation",
-			"url": "/~reg/build/let",
+			"url": "/let",
             "icons": [
                 {
                     "src": "favicon.svg",
