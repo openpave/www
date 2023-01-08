@@ -200,8 +200,15 @@ function debouncePromise<T extends (...args: any[]) => any>(fn: T, wait: number)
 	type ReturnT = Awaited<ReturnType<T>>;
 	const ret = (...args: Parameters<T>): Promise<ReturnT> => {
 		cancel();
-		return new Promise((resolve) => {
-			const timer = setTimeout(() => resolve(fn(...args)), wait);
+		return new Promise((resolve, reject) => {
+			const timer = setTimeout(() => {
+				try {
+					let ret = fn(...args);
+					resolve(ret);
+				} catch (err) {
+					reject(err);
+				}
+			}, wait);
 			cancel = () => {
 				clearTimeout(timer);
 			};
@@ -209,10 +216,11 @@ function debouncePromise<T extends (...args: any[]) => any>(fn: T, wait: number)
 	};
 	return ret;
 }
+let debounceCompute = debouncePromise(computeResults, 500);
 
 $: {
 	if (openpave && openpave.ready && $layersReady && $loadsReady && $pointsReady) {
-		debouncePromise(computeResults, 100)(layers, loads, points, $storeControl)
+		debounceCompute(layers, loads, points, $storeControl)
 			.then((r) => {
 				results = r;
 			})
