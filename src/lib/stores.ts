@@ -10,7 +10,7 @@ function cleanArray<T extends yup.AnySchema>(v: string | null, schema: T): yup.I
 	const d = schema.getDefault();
 	if (!v || v == '' || v == 'undefined') return d;
 	const a = JSON.parse(v);
-	if (!a || !Array.isArray(a)) return d;
+	//if (!a || !Array.isArray(a)) return d;
 	try {
 		return schema.validateSync(a, { stripUnknown: true });
 	} catch {
@@ -147,5 +147,41 @@ export const storeControl = writable(storedControl);
 if (browser) {
 	storeControl.subscribe((value) => {
 		localStorage.setItem('control', JSON.stringify(value));
+	});
+}
+
+const Bowl = yup.object({
+	pos: N.label('X Pos (mm)'),
+	obs: N.label('Measured deflection (mm)'),
+	cal: yup.string().default('').label('Calculated deflection (mm)'),
+	err: yup.string().default('').label('Error (mm)'),
+});
+
+export const BowlSchema = yup.object({
+	points: yup.array()
+		.of(Bowl)
+		.ensure()
+		.required()
+		.min(1)
+		.default([Bowl.getDefault()])
+		,
+	rms: yup.string().default('')
+});
+
+export type BowlType = yup.InferType<typeof Bowl>;
+
+const storedBowl = browser ? localStorage.getItem('bowl') : '';
+export const storeBowl = writable(cleanArray(storedBowl, BowlSchema));
+if (browser) {
+	storeBowl.subscribe((value) => {
+		localStorage.setItem('bowl', JSON.stringify(value));
+	});
+}
+
+const storedBackcalc = browser ? cleanObject(localStorage.getItem('backcalc')) : {};
+export const storeBackcalc = writable(storedBackcalc);
+if (browser) {
+	storeBackcalc.subscribe((value) => {
+		localStorage.setItem('backcalc', JSON.stringify(value));
 	});
 }
