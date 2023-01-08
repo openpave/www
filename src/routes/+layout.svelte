@@ -33,7 +33,7 @@ afterNavigate((params: any) => {
 	<header class=""><AppBar /></header>
 	<div class="flex-1 flex flex-row md:overflow-y-hidden">
 		<aside class="sidebar-left flex-none overflow-x-hidden overflow-y-auto">
-			<AppSidebar class="hidden md:block w-[120px]" />
+			<AppSidebar class="m-4 mb-20 hidden md:block w-[160px]" />
 		</aside>
 		<div class="flex-1 overflow-x-hidden md:overflow-y-scroll py-4 min-w-min px-[10%] justify-center">
 			<slot />
