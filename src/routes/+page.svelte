@@ -11,29 +11,11 @@
 		you can benefit from building on a tested base, and all for free!
 	</p>
 
-	<div class="note">
-		<p>
-			A 64-bit version is now available! This should work with Office from Office XP through
-			Office 2013 on both 32-bit and 64-bit versions. This also includes some fixes and speed
-			improvements. The spreadsheet has also been updated with more error checking. <a
-				href="http://www.openpave.org/downloads/openpave-20171128.zip"
-				>You should check out the Excel spreadsheet</a
-			>, or follow us on <a href="https://github.com/openpave/">GitHib</a>.
-		</p>
-	</div>
-
 	<p>
 		For you, the developer, open source gives you the ability to implement your ideas without
 		building from scratch, and to benefit from the changes of other developers. This is
 		particularly valuable for students wishing to explore new algorithms, and for researchers
 		looking to calibrate models without the expense of developing from scratch.
-	</p>
-
-	<p>
-		At the moment there is not a lot of code available through OpenPave.org, but it is hoped
-		that this will change quickly! OpenPave.org code is not intended to compete with commercial
-		offerings, and currently only includes the calculation 'engines', and no user interface
-		code.
 	</p>
 
 	<p>
