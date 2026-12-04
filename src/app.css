@@ -1,0 +1,287 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/roboto/wght-italic.css';
+@import '@fontsource-variable/roboto-condensed';
+@import 'tippy.js/dist/tippy.css';
+
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * OpenPave palette. These are the raw colour scales; components should prefer the
+ * semantic tokens below (background, primary, secondary, ...) and only reach for a
+ * scale when they need a specific step.
+ */
+@theme {
+	/* brand green (#408040) */
+	--color-brand-50: rgb(241 248 241);
+	--color-brand-100: rgb(224 240 224);
+	--color-brand-200: rgb(190 223 190);
+	--color-brand-300: rgb(146 201 146);
+	--color-brand-400: rgb(95 175 95);
+	--color-brand-500: rgb(64 128 64);
+	--color-brand-600: rgb(61 122 61);
+	--color-brand-700: rgb(54 109 54);
+	--color-brand-800: rgb(49 99 49);
+	--color-brand-900: rgb(43 85 43);
+	/* highlight yellow (#ffd500), used for editable things */
+	--color-sun-50: rgb(255 252 235);
+	--color-sun-100: rgb(255 249 219);
+	--color-sun-200: rgb(255 242 179);
+	--color-sun-300: rgb(255 233 122);
+	--color-sun-400: rgb(255 224 71);
+	--color-sun-500: rgb(255 213 0);
+	--color-sun-600: rgb(235 196 0);
+	--color-sun-700: rgb(209 174 0);
+	--color-sun-800: rgb(179 149 0);
+	--color-sun-900: rgb(138 115 0);
+	/* alert magenta (#d9006c), used for invalid input */
+	--color-alert-50: rgb(255 245 250);
+	--color-alert-100: rgb(255 229 242);
+	--color-alert-200: rgb(255 194 224);
+	--color-alert-300: rgb(255 153 204);
+	--color-alert-400: rgb(255 97 176);
+	--color-alert-500: rgb(217 0 108);
+	--color-alert-600: rgb(204 0 102);
+	--color-alert-700: rgb(184 0 92);
+	--color-alert-800: rgb(168 0 84);
+	--color-alert-900: rgb(148 0 74);
+	/* surface grey-green (#798079) */
+	--color-surface-50: rgb(245 245 245);
+	--color-surface-100: rgb(234 235 234);
+	--color-surface-200: rgb(213 215 213);
+	--color-surface-300: rgb(189 193 189);
+	--color-surface-400: rgb(161 166 161);
+	--color-surface-500: rgb(121 128 121);
+	--color-surface-600: rgb(112 118 112);
+	--color-surface-700: rgb(104 110 104);
+	--color-surface-800: rgb(89 94 89);
+	--color-surface-900: rgb(77 81 77);
+
+	--font-sans:
+		'Roboto Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+		'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-cond:
+		'Roboto Condensed Variable', 'AvenirNextCondensed-Bold', 'Futura-CondensedExtraBold',
+		'HelveticaNeue-CondensedBold', 'Ubuntu Condensed', 'Liberation Sans Narrow',
+		'Franklin Gothic Demi Cond', 'Arial Narrow', sans-serif-condensed, sans-serif;
+}
+
+/* Semantic tokens used by the shadcn-svelte components in src/lib/components/ui. */
+:root {
+	--radius: 0.375rem;
+	--background: var(--color-surface-100);
+	--foreground: #000;
+	--card: var(--color-surface-50);
+	--card-foreground: #000;
+	--popover: var(--color-surface-50);
+	--popover-foreground: #000;
+	--primary: var(--color-brand-500);
+	--primary-foreground: #fff;
+	--secondary: var(--color-sun-200);
+	--secondary-foreground: #000;
+	--muted: var(--color-surface-200);
+	--muted-foreground: var(--color-surface-700);
+	--accent: var(--color-brand-300);
+	--accent-foreground: #000;
+	--destructive: var(--color-alert-500);
+	--border: var(--color-surface-300);
+	--input: var(--color-surface-300);
+	--ring: var(--color-brand-500);
+}
+
+.dark {
+	--background: var(--color-surface-900);
+	--foreground: #fff;
+	--card: var(--color-surface-900);
+	--card-foreground: #fff;
+	--popover: var(--color-surface-800);
+	--popover-foreground: #fff;
+	--primary: var(--color-brand-500);
+	--primary-foreground: #fff;
+	--secondary: var(--color-sun-800);
+	--secondary-foreground: #fff;
+	--muted: var(--color-surface-800);
+	--muted-foreground: var(--color-surface-300);
+	--accent: var(--color-brand-800);
+	--accent-foreground: #fff;
+	--destructive: var(--color-alert-400);
+	--border: var(--color-surface-800);
+	--input: var(--color-surface-800);
+	--ring: var(--color-brand-400);
+}
+
+@theme inline {
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	:root {
+		color-scheme: light;
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		-webkit-text-size-adjust: 100%;
+		@apply accent-brand-200;
+	}
+	:root.dark {
+		color-scheme: dark;
+		@apply accent-brand-700;
+	}
+	html,
+	body {
+		@apply h-screen w-screen overflow-hidden bg-background font-sans text-foreground;
+		min-width: 360px;
+		margin: 0;
+	}
+}
+
+/*
+ * Editable data tables (layers, loads, positions, deflection bowls). On wide screens
+ * these are ordinary tables; on narrow screens each row becomes a card with the
+ * column heading shown as a label beside each input.
+ */
+table.input {
+	width: 100%;
+	border-collapse: collapse;
+	line-height: 1rem;
+}
+table.input th {
+	@apply align-bottom font-cond font-semibold lg:font-sans;
+}
+table.input th,
+table.input td {
+	@apply border-b border-brand-500/50 px-0 py-1 text-center md:px-2;
+}
+table.input td:nth-last-child(1) {
+	@apply border-none;
+	flex-basis: 2rem;
+	order: -1;
+}
+table.input label,
+table.input .label {
+	@apply md:hidden;
+}
+table.input input,
+form.settings input[type='number'] {
+	@apply w-16 text-right;
+}
+table.input input:not([disabled]),
+form.settings input[type='number'] {
+	@apply bg-sun-100 aria-invalid:bg-alert-500/50 dark:bg-sun-900 dark:aria-invalid:bg-alert-500/30;
+}
+table.input input[disabled] {
+	@apply bg-black/5 dark:bg-white/5;
+}
+table.input input.computed {
+	@apply bg-gray-300 dark:bg-gray-600;
+}
+@media only screen and (max-width: 768px),
+	(min-device-width: 768px) and (max-device-width: 1024px) {
+	table.input {
+		display: block;
+	}
+	table.input thead {
+		height: 0;
+		display: block;
+	}
+	table.input thead th {
+		height: 0;
+		display: none;
+	}
+	table.input thead tr {
+		height: 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-start;
+	}
+	table.input thead td {
+		@apply p-0 pl-1;
+		flex-basis: 6%;
+		height: 0;
+	}
+	table.input thead td button {
+		position: relative;
+		top: 0.25rem;
+	}
+	table.input tbody tr {
+		@apply border;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		padding-bottom: 0.5rem;
+	}
+	table.input tbody td:first-child {
+		@apply bg-brand-300 font-bold dark:bg-brand-800;
+		flex-basis: calc(100% - 4rem);
+		padding-left: 4rem;
+		padding-top: 0.5rem;
+		order: -3;
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+	table.input tbody td:nth-last-child(2) {
+		@apply bg-brand-300 dark:bg-brand-800;
+		flex-basis: 2rem;
+		order: -2;
+		margin-bottom: 0.5rem;
+	}
+	table.input tbody td:nth-last-child(1) {
+		@apply bg-brand-300 dark:bg-brand-800;
+		flex-basis: 2rem;
+		order: -1;
+		margin-bottom: 0.5rem;
+	}
+	table.input tbody td {
+		@apply border-none;
+	}
+	table.input tbody td label {
+		@apply mr-2 font-bold;
+		font-size: 9pt;
+		font-variant: small-caps;
+	}
+	table.input tbody td input {
+		@apply mr-2;
+	}
+	table.input tbody td input[disabled] {
+		@apply mr-2 text-center;
+	}
+}
+
+/* Inline "label: value" settings forms. */
+form.settings > span > label {
+	@apply mr-2 font-bold;
+	font-size: 9pt;
+	font-variant: small-caps;
+}
+form.settings > span > input {
+	@apply mr-2;
+}

@@ -1,54 +1,60 @@
 <script lang="ts">
-import { page } from '$app/stores';
+import type { Snippet } from 'svelte';
+import { ModeWatcher } from 'mode-watcher';
 import { afterNavigate } from '$app/navigation';
+import AppBar from '#lib/AppBar.svelte';
+import AppSidebar from '#lib/AppSideBar.svelte';
+import * as Sheet from '#lib/components/ui/sheet/index.js';
+import '../app.css';
 
-import { Dialog, Drawer, Toast } from '@brainandbones/skeleton';
+let { children }: { children: Snippet } = $props();
 
-import AppBar from '$lib/AppBar.svelte';
-import AppSidebar from '$lib/AppSideBar.svelte';
+// the navigation drawer, which replaces the sidebar on small screens
+let drawerOpen = $state(false);
+let content: HTMLElement;
 
-import { storeRoute, storeDrawer } from '$lib/stores';
-
-import '../theme.postcss';
-import '../app.postcss';
-
-afterNavigate((params: any) => {
-	storeRoute.set($page.url.pathname);
-	const isNewPage: boolean =
-		params.from && params.to && params.from.routeId !== params.to.routeId;
-	const elemPage = document.querySelector('#page');
-	if (isNewPage && elemPage !== null) {
-		elemPage.scrollTop = 0;
-	}
+afterNavigate(({ from, to }) => {
+	if (from && to && from.route.id !== to.route.id) content.scrollTop = 0;
 });
 </script>
 
-<Dialog />
-<Toast />
-<Drawer open={storeDrawer} display="lg:hidden">
-	<AppSidebar embedded={true} />
-</Drawer>
+<ModeWatcher />
 
-<main id="app" class="min-h-screen h-screen flex flex-col overflow-auto md:overflow-hidden">
-	<header class=""><AppBar /></header>
-	<div class="flex-1 flex flex-row md:overflow-y-hidden">
-		<aside class="sidebar-left flex-none overflow-x-hidden overflow-y-auto">
-			<AppSidebar class="m-4 mb-20 hidden md:block w-[160px]" />
+<Sheet.Root bind:open={drawerOpen}>
+	<Sheet.Content side="left" class="w-64 pt-12">
+		<Sheet.Header class="sr-only">
+			<Sheet.Title>Navigation</Sheet.Title>
+			<Sheet.Description>The OpenPave.org calculators</Sheet.Description>
+		</Sheet.Header>
+		<AppSidebar class="mx-2" onnavigate={() => (drawerOpen = false)} />
+	</Sheet.Content>
+</Sheet.Root>
+
+<main id="app" class="flex h-screen min-h-screen flex-col overflow-auto md:overflow-hidden">
+	<header><AppBar onmenu={() => (drawerOpen = true)} /></header>
+	<div class="flex flex-1 flex-row md:overflow-y-hidden">
+		<aside class="flex-none overflow-x-hidden overflow-y-auto">
+			<AppSidebar class="m-4 mb-20 hidden w-[160px] md:flex" />
 		</aside>
-		<div class="flex-1 overflow-x-hidden md:overflow-y-scroll py-4 min-w-min px-[10%] justify-center">
-			<slot />
+		<div
+			bind:this={content}
+			class="min-w-min flex-1 justify-center overflow-x-hidden px-[10%] py-4 md:overflow-y-scroll"
+		>
+			{@render children()}
 		</div>
 	</div>
-	<footer
-		id="page-footer"
-		class="mb-4 px-4 h-8 border-t border-t-surface-300 dark:border-t-surface-900">
-		<div class="text-xs opacity-50 mx-4 py-4 flex justify-between">
-			<a href="https://www.openpave.org/" target="_blank" rel="noreferrer"
-				>&copy; 2022 Openpave.org</a>
+	<footer id="page-footer" class="mb-4 h-8 border-t px-4">
+		<div class="mx-4 flex justify-between py-4 text-xs opacity-50">
+			<a href="https://www.openpave.org/" target="_blank" rel="noreferrer">
+				&copy; 2022 Openpave.org
+			</a>
 			<a
 				href="https://github.com/openpave/src/blob/master/LICENSE"
 				target="_blank"
-				rel="noreferrer">ADDL License</a>
+				rel="noreferrer"
+			>
+				ADDL License
+			</a>
 		</div>
 	</footer>
 </main>

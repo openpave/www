@@ -1,9 +1,11 @@
-node_modules
-/build
-/.svelte-kit
-/package
-.env
-.env.*
-
-# Ignore files for PNPM, NPM and YARN
+# Package Managers
 package-lock.json
+
+# Build output
+/build/
+/.svelte-kit/
+
+# Generated or third-party files
+/static/
+/src/lib/openpave.js
+/src/lib/components/ui/

@@ -1,22 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
-		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml">
-		<link rel="manifest" crossorigin="use-credentials" href="%sveltekit.assets%/manifest.json" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<link
+			rel="manifest"
+			crossorigin="use-credentials"
+			href="%sveltekit.assets%/manifest.json"
+		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Openpave.org Calculators</title>
 		%sveltekit.head%
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-89H9N8H37S"></script>
 		<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
 
-		gtag('config', 'G-89H9N8H37S');
+			gtag('config', 'G-89H9N8H37S');
 		</script>
 	</head>
 	<body>

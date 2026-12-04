@@ -1,138 +1,90 @@
 <script lang="ts">
-import { onMount } from 'svelte';
-import type { Readable } from 'svelte/store';
-import { AccordionGroup, AccordionItem } from '@brainandbones/skeleton';
+import { onMount, untrack } from 'svelte';
 import { createForm } from 'felte';
-import LayerTable from '$lib/LayerTable.svelte';
-import LoadTable from '$lib/LoadTable.svelte';
-import PosTable from '$lib/PosTable.svelte';
-import ResultsTable, { fields } from './ResultsTable.svelte';
-import { storeControl } from '$lib/stores';
-import { LayerSchema, LoadSchema, PointSchema } from '$lib/stores';
-import type { LayerType, LoadType, PointType } from '$lib/stores';
-import type { FieldType, ResultType } from './ResultsTable.svelte';
+import * as Accordion from '#lib/components/ui/accordion/index.js';
+import LayerTable from '#lib/LayerTable.svelte';
+import LoadTable from '#lib/LoadTable.svelte';
+import PosTable from '#lib/PosTable.svelte';
+import ResultsTable, { fields, type FieldType, type ResultType } from './ResultsTable.svelte';
+import { addLoads, debouncePromise } from '#lib/calc.ts';
+import OP, { type OpenPave } from '#lib/openpave.js';
+import { LayerSchema, LoadSchema, PointSchema, storeControl } from '#lib/stores.ts';
+import type { ControlType, LayerType, LoadType, PointType } from '#lib/stores.ts';
 
-import OP from '$lib/openpave.js';
-let openpave: any = null;
+let openpave: OpenPave = $state.raw(null);
 onMount(async () => {
-	openpave = await OP();
+	const op = await OP();
+	// Fill in the OpenPave result type and direction for each result column.
 	let k: keyof FieldType;
 	for (k in fields) {
 		if (k.length < 3) continue;
 		switch (k.charAt(0)) {
 			case 'd':
-				fields[k].type = openpave.pavedata.type.deflct;
+				fields[k].type = op.pavedata.type.deflct;
 				break;
 			case 's':
-				fields[k].type = openpave.pavedata.type.stress;
+				fields[k].type = op.pavedata.type.stress;
 				break;
 			case 'e':
-				fields[k].type = openpave.pavedata.type.strain;
+				fields[k].type = op.pavedata.type.strain;
 				fields[k].scale = 1e6;
 				break;
 		}
-		switch (k.substring(1)) {
-			case 'xx':
-				fields[k].direction = openpave.pavedata.direction.xx;
-				break;
-			case 'yy':
-				fields[k].direction = openpave.pavedata.direction.yy;
-				break;
-			case 'zz':
-				fields[k].direction = openpave.pavedata.direction.zz;
-				break;
-			case 'xy':
-				fields[k].direction = openpave.pavedata.direction.xy;
-				break;
-			case 'xz':
-				fields[k].direction = openpave.pavedata.direction.xz;
-				break;
-			case 'yz':
-				fields[k].direction = openpave.pavedata.direction.yz;
-				break;
-			case 'p1':
-				fields[k].direction = openpave.pavedata.direction.p1;
-				break;
-			case 'p2':
-				fields[k].direction = openpave.pavedata.direction.p2;
-				break;
-			case 'p3':
-				fields[k].direction = openpave.pavedata.direction.p3;
-				break;
-			case 's1':
-				fields[k].direction = openpave.pavedata.direction.s1;
-				break;
-			case 's2':
-				fields[k].direction = openpave.pavedata.direction.s2;
-				break;
-			case 's3':
-				fields[k].direction = openpave.pavedata.direction.s3;
-				break;
-		}
+		// 'xx', 'yz', 'p1', 's3', ...
+		fields[k].direction = op.pavedata.direction[k.substring(1)];
 	}
+	openpave = op;
 });
 
-let layers: LayerType[];
-let loads: LoadType[];
-let points: PointType[];
-let results: ResultType[] = [];
-let layersReady: Readable<boolean>;
-let loadsReady: Readable<boolean>;
-let pointsReady: Readable<boolean>;
+let layers: LayerType[] | undefined = $state.raw();
+let loads: LoadType[] | undefined = $state.raw();
+let points: PointType[] | undefined = $state.raw();
+let results: ResultType[] = $state.raw([]);
+let layersReady = $state(false);
+let loadsReady = $state(false);
+let pointsReady = $state(false);
 
-if (!$storeControl || $storeControl.length === 0) {
-	storeControl.set([{ calc: 'default', vertical: false }]);
-}
+let open = $state(['layers', 'loads', 'positions', 'settings']);
+$effect(() => {
+	// Show the results as soon as there are some, and hide the empty panel otherwise.
+	const has = results.length > 0;
+	untrack(() => {
+		if (has && !open.includes('results')) open = [...open, 'results'];
+		else if (!has && open.includes('results')) open = open.filter((v) => v !== 'results');
+	});
+});
+
 const { form, data } = createForm({
-	onSubmit(values, context) {
-		// ...
-	},
+	onSubmit() {},
 	initialValues: $storeControl,
 });
 
-$: calc = $data.calc;
-$: vertical = $data.vertical;
-$: {
-	storeControl.set({ calc: calc, vertical: vertical });
-}
+$effect(() => {
+	storeControl.set({ calc: $data.calc, vertical: $data.vertical });
+});
 
 function computeResults(
 	layers: LayerType[],
 	loads: LoadType[],
 	points: PointType[],
-	ctrl: typeof $storeControl,
+	ctrl: Partial<ControlType>,
 ) {
-	let results: ResultType[] = [];
+	const results: ResultType[] = [];
 	if (!LayerSchema.isValidSync(layers)) return results;
 	if (!LoadSchema.isValidSync(loads)) return results;
 	if (!PointSchema.isValidSync(points)) return results;
-	let LE = new openpave.LEsystem();
-	for (let l of layers) {
+	const LE = new openpave.LEsystem();
+	for (const l of layers) {
 		LE.addlayer(l.t, 1000 * l.e /* MPa to kPa */, l.v, l.s);
 	}
-	for (let l of loads) {
-		let p = new openpave.point2d(l.x, l.y);
-		switch (l.c) {
-			default:
-			case 'l':
-				LE.addload(p, 0.0, l.p, l.a);
-				break;
-			case 'p':
-				LE.addload(p, 1e6 * l.l, 0.0, l.a);
-				break;
-			case 'a':
-				LE.addload(p, 1e6 * l.l, l.p, 0.0);
-				break;
-		}
-		p.delete();
-	}
-	for (let p of points) {
-		let z = new openpave.point3d(p.x, p.y, p.z);
+	addLoads(openpave, LE, loads);
+	for (const p of points) {
+		const z = new openpave.point3d(p.x, p.y, p.z);
 		if (p.l == 0) LE.addpoint(z);
 		else LE.addpoint(z, p.l - 1);
 		z.delete();
 	}
-	let rv: boolean = true;
+	let rv: boolean;
 	switch (ctrl.calc) {
 		case 'default':
 		default:
@@ -168,8 +120,8 @@ function computeResults(
 	}
 	if (rv) throw 'calculate() failed!';
 	for (let i = 0; i < points.length; i++) {
-		let p = points[i];
-		let z = new openpave.point3d(p.x, p.y, p.z);
+		const p = points[i];
+		const z = new openpave.point3d(p.x, p.y, p.z);
 		const d = p.l == 0 ? LE.result(z) : LE.result(z, p.l - 1);
 		let k: keyof ResultType;
 		const r = {} as ResultType;
@@ -192,34 +144,12 @@ function computeResults(
 		z.delete();
 	}
 	LE.delete();
-	return Promise.resolve(results);
+	return results;
 }
+const debounceCompute = debouncePromise(computeResults, 500);
 
-function debouncePromise<T extends (...args: any[]) => any>(fn: T, wait: number) {
-	let cancel = () => {};
-	type ReturnT = Awaited<ReturnType<T>>;
-	const ret = (...args: Parameters<T>): Promise<ReturnT> => {
-		cancel();
-		return new Promise((resolve, reject) => {
-			const timer = setTimeout(() => {
-				try {
-					let ret = fn(...args);
-					resolve(ret);
-				} catch (err) {
-					reject(err);
-				}
-			}, wait);
-			cancel = () => {
-				clearTimeout(timer);
-			};
-		});
-	};
-	return ret;
-}
-let debounceCompute = debouncePromise(computeResults, 500);
-
-$: {
-	if (openpave && openpave.ready && $layersReady && $loadsReady && $pointsReady) {
+$effect(() => {
+	if (openpave && layersReady && loadsReady && pointsReady && layers && loads && points) {
 		debounceCompute(layers, loads, points, $storeControl)
 			.then((r) => {
 				results = r;
@@ -228,66 +158,57 @@ $: {
 				results = [];
 			});
 	} else results = [];
-}
+});
 </script>
 
 <div id="app-layerelastic" class="max-w-[120ch] text-sm">
-	<AccordionGroup collapse={false}>
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Layers</svelte:fragment>
-			<svelte:fragment slot="content"
-				><LayerTable bind:layers bind:ready={layersReady} /></svelte:fragment>
-		</AccordionItem>
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Loads</svelte:fragment>
-			<svelte:fragment slot="content"
-				><LoadTable bind:loads bind:ready={loadsReady} /></svelte:fragment>
-		</AccordionItem>
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Positions</svelte:fragment>
-			<svelte:fragment slot="content"
-				><PosTable bind:positions={points} bind:ready={pointsReady} /></svelte:fragment>
-		</AccordionItem>
-		<AccordionItem open={!!(results && Array.isArray(results) && results.length > 0)}>
-			<svelte:fragment slot="summary">Results</svelte:fragment>
-			<svelte:fragment slot="content"><ResultsTable bind:results /></svelte:fragment>
-		</AccordionItem>
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Settings</svelte:fragment>
-			<svelte:fragment slot="content"
-				><form id="controls" use:form>
-					<div>
-						<input type="radio" id="exact" name="calc" value="exact" />
-						<label for="exact">Exact</label>
-					</div>
-					<div>
-						<input type="radio" id="default" name="calc" value="default" checked />
-						<label for="default">Default</label>
-					</div>
-					<div>
-						<input type="radio" id="fast" name="calc" value="fast" />
-						<label for="fast">Fast</label>
-					</div>
-					<div>
-						<input type="radio" id="quick" name="calc" value="quick" />
-						<label for="quick">Quick</label>
-					</div>
-					<div>
-						<input type="radio" id="met" name="calc" value="met" />
-						<label for="met">Boussinesq MET</label>
-					</div>
-					<div>
-						<input type="radio" id="num" name="calc" value="num" />
-						<label for="num">Numerical MET</label>
-					</div>
+	<Accordion.Root type="multiple" bind:value={open}>
+		<Accordion.Item value="layers">
+			<Accordion.Trigger>Layers</Accordion.Trigger>
+			<Accordion.Content>
+				<LayerTable bind:layers={layers} bind:ready={layersReady} />
+			</Accordion.Content>
+		</Accordion.Item>
+		<Accordion.Item value="loads">
+			<Accordion.Trigger>Loads</Accordion.Trigger>
+			<Accordion.Content>
+				<LoadTable bind:loads={loads} bind:ready={loadsReady} />
+			</Accordion.Content>
+		</Accordion.Item>
+		<Accordion.Item value="positions">
+			<Accordion.Trigger>Positions</Accordion.Trigger>
+			<Accordion.Content>
+				<PosTable bind:positions={points} bind:ready={pointsReady} />
+			</Accordion.Content>
+		</Accordion.Item>
+		<Accordion.Item value="results">
+			<Accordion.Trigger>Results</Accordion.Trigger>
+			<Accordion.Content>
+				<ResultsTable results={results} />
+			</Accordion.Content>
+		</Accordion.Item>
+		<Accordion.Item value="settings">
+			<Accordion.Trigger>Settings</Accordion.Trigger>
+			<Accordion.Content>
+				<form id="controls" use:form>
+					{#each [['exact', 'Exact'], ['default', 'Default'], ['fast', 'Fast'], ['quick', 'Quick'], ['met', 'Boussinesq MET'], ['num', 'Numerical MET']] as [value, label] (value)}
+						<div>
+							<input
+								type="radio"
+								id={value}
+								name="calc"
+								value={value}
+								checked={value === 'default'}
+							/>
+							<label for={value}>{label}</label>
+						</div>
+					{/each}
 					<div>
 						<input type="checkbox" id="vertical" name="vertical" value="vertical" />
 						<label for="vertical">Vertical Deflection Only</label>
 					</div>
-				</form></svelte:fragment>
-		</AccordionItem>
-	</AccordionGroup>
+				</form>
+			</Accordion.Content>
+		</Accordion.Item>
+	</Accordion.Root>
 </div>
-
-<style>
-</style>

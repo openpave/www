@@ -1,76 +1,55 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import type { Readable } from 'svelte/store';
-import { AccordionGroup, AccordionItem } from '@brainandbones/skeleton';
-import type * as yup from 'yup';
-import LayerTable from '$lib/LayerTable.svelte';
-import LoadTable from '$lib/LoadTable.svelte';
-import ResultsTable from './ResultsTable.svelte';
-import { storeControl } from '$lib/stores';
-import { LayerSchema, LoadSchema, storeBowl, BowlSchema } from '$lib/stores';
-import type { LayerType, LoadType, BowlType } from '$lib/stores';
+import * as Accordion from '#lib/components/ui/accordion/index.js';
+import BowlTable from '#lib/BowlTable.svelte';
+import LayerTable from '#lib/LayerTable.svelte';
+import LoadTable from '#lib/LoadTable.svelte';
+import { addLoads, debouncePromise } from '#lib/calc.ts';
+import OP, { type OpenPave } from '#lib/openpave.js';
+import { LayerSchema, LoadSchema, storeBowl } from '#lib/stores.ts';
+import type { BowlPointType, BowlType, LayerType, LoadType } from '#lib/stores.ts';
 
-import OP from '$lib/openpave.js';
-let openpave: any = null;
+let openpave: OpenPave = $state.raw(null);
 onMount(async () => {
 	openpave = await OP();
 });
 
-let layers: LayerType[];
-let loads: LoadType[];
-let layersReady: Readable<boolean>;
-let loadsReady: Readable<boolean>;
-let resultsReady: Readable<boolean>;
+let layers: LayerType[] | undefined = $state.raw();
+let loads: LoadType[] | undefined = $state.raw();
+let layersReady = $state(false);
+let loadsReady = $state(false);
+let bowlTable: BowlTable;
 
 type ResultType = {
 	dzz: number;
 };
 
+// snapshots of earlier attempts, kept on screen for comparison
 type FixedT = {
 	layers: LayerType[];
-	bowl: yup.InferType<typeof BowlSchema>;
+	bowl: BowlType;
 };
-let fixed: FixedT[] = [];
+let fixed: FixedT[] = $state([]);
+let open = $state(['loads', 'results']);
 
-function computeResults(
-	layers: LayerType[],
-	loads: LoadType[],
-	points: BowlType[],
-	ctrl: typeof $storeControl,
-) {
-	let results: ResultType[] = [];
+function computeResults(layers: LayerType[], loads: LoadType[], points: BowlPointType[]) {
+	const results: ResultType[] = [];
 	if (!LayerSchema.isValidSync(layers)) return results;
 	if (!LoadSchema.isValidSync(loads)) return results;
-	let LE = new openpave.LEsystem();
-	for (let l of layers) {
+	const LE = new openpave.LEsystem();
+	for (const l of layers) {
 		LE.addlayer(l.t, 1000 * l.e /* MPa to kPa */, l.v, l.s);
 	}
-	for (let l of loads) {
-		let p = new openpave.point2d(l.x, l.y);
-		switch (l.c) {
-			default:
-			case 'l':
-				LE.addload(p, 0.0, l.p, l.a);
-				break;
-			case 'p':
-				LE.addload(p, 1e6 * l.l, 0.0, l.a);
-				break;
-			case 'a':
-				LE.addload(p, 1e6 * l.l, l.p, 0.0);
-				break;
-		}
-		p.delete();
-	}
+	addLoads(openpave, LE, loads);
 	for (let i = 0; i < points.length; i++) {
-		let p = new openpave.point3d(points[i].pos, 0.0, 0.0);
+		const p = new openpave.point3d(points[i].pos, 0.0, 0.0);
 		LE.addpoint(p);
 		p.delete();
 	}
-	let rv: boolean = true;
-	rv = !LE.calculate(openpave.LEsystem.resulttype.disp);
+	const rv = !LE.calculate(openpave.LEsystem.resulttype.disp);
 	if (rv) throw 'calculate() failed!';
 	for (let i = 0; i < points.length; i++) {
-		let p = new openpave.point3d(points[i].pos, 0.0, 0.0);
+		const p = new openpave.point3d(points[i].pos, 0.0, 0.0);
 		const d = LE.result(p);
 		results.push({
 			dzz: d.result(openpave.pavedata.type.deflct, openpave.pavedata.direction.zz),
@@ -78,77 +57,60 @@ function computeResults(
 		p.delete();
 	}
 	LE.delete();
-	return Promise.resolve(results);
+	return results;
 }
+const debounceCompute = debouncePromise(computeResults, 500);
 
-function debouncePromise<T extends (...args: any[]) => any>(fn: T, wait: number) {
-	let cancel = () => {};
-	type ReturnT = Awaited<ReturnType<T>>;
-	const ret = (...args: Parameters<T>): Promise<ReturnT> => {
-		cancel();
-		return new Promise((resolve, reject) => {
-			const timer = setTimeout(() => {
-				try {
-					let ret = fn(...args);
-					resolve(ret);
-				} catch (err) {
-					reject(err);
-				}
-			}, wait);
-			cancel = () => {
-				clearTimeout(timer);
-			};
-		});
-	};
-	return ret;
-}
-let debounceCompute = debouncePromise(computeResults, 500);
-
-let setBowlFields: any;
-function updateBowl(r: any) {
+// Write the calculated deflections, and the error against the measured ones, into
+// the bowl table.
+function updateBowl(r: ResultType[]) {
+	const points = $storeBowl.points;
+	if (r.length !== points.length) return resetBowl();
 	let rms = 0.0;
-	for (let i = 0; i < $storeBowl.points.length; i++) {
-		rms += Math.pow($storeBowl.points[i].obs - r[i].dzz, 2);
-		if ($storeBowl.points[i].cal !== r[i].dzz) {
+	for (let i = 0; i < points.length; i++) {
+		rms += Math.pow(points[i].obs - r[i].dzz, 2);
+		const cal = r[i].dzz.toFixed(4);
+		const err = (points[i].obs - r[i].dzz).toFixed(4);
+		if (points[i].cal !== cal || points[i].err !== err) {
 			setTimeout(() => {
-				setBowlFields(`points[${i}].cal`, r[i].dzz.toFixed(4));
-			}, 0);
-			setTimeout(() => {
-				setBowlFields(`points[${i}].err`, ($storeBowl.points[i].obs - r[i].dzz).toFixed(4));
+				bowlTable.setFields(`points[${i}].cal`, cal);
+				bowlTable.setFields(`points[${i}].err`, err);
 			}, 0);
 		}
 	}
-	rms = Math.sqrt(rms);
-	if ($storeBowl.rms !== rms.toFixed(4))
+	const total = Math.sqrt(rms).toFixed(4);
+	if ($storeBowl.rms !== total)
 		setTimeout(() => {
-			setBowlFields(`rms`, rms.toFixed(4));
+			bowlTable.setFields(`rms`, total);
 		}, 0);
 }
 function resetBowl() {
-	for (let i = 0; i < $storeBowl.points.length; i++) {
-		if ($storeBowl.points[i].cal !== '')
+	const points = $storeBowl.points;
+	for (let i = 0; i < points.length; i++) {
+		if (points[i].cal !== '')
 			setTimeout(() => {
-				setBowlFields(`points[${i}].cal`, '');
+				bowlTable.setFields(`points[${i}].cal`, '');
 			}, 0);
-		if ($storeBowl.points[i].err !== '')
+		if (points[i].err !== '')
 			setTimeout(() => {
-				setBowlFields(`points[${i}].err`, '');
+				bowlTable.setFields(`points[${i}].err`, '');
 			}, 0);
 	}
 	if ($storeBowl.rms !== '')
 		setTimeout(() => {
-			setBowlFields(`rms`, '');
+			bowlTable.setFields(`rms`, '');
 		}, 0);
 }
 
 function fixate() {
-	fixed.push({ layers: layers, bowl: $storeBowl });
-	fixed = fixed; // trigger update
+	if (!layers) return;
+	const n = fixed.push({ layers: structuredClone(layers), bowl: structuredClone($storeBowl) });
+	open.push(`snapshot-${n}`);
 }
 
-$: {
-	if (openpave && openpave.ready && layersReady && loadsReady) {
-		debounceCompute(layers, loads, $storeBowl.points, $storeControl)
+$effect(() => {
+	if (openpave && layersReady && loadsReady && layers && loads) {
+		debounceCompute(layers, loads, $storeBowl.points)
 			.then((r) => {
 				updateBowl(r);
 			})
@@ -156,35 +118,33 @@ $: {
 				resetBowl();
 			});
 	} else resetBowl();
-}
+});
 </script>
 
 <div id="app-layerelastic" class="max-w-[120ch] text-sm">
-	<AccordionGroup collapse={false}>
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Loads</svelte:fragment>
-			<svelte:fragment slot="content"
-				><LoadTable bind:loads={loads} bind:ready={loadsReady} /></svelte:fragment>
-		</AccordionItem>
-		{#each fixed ?? [] as f, index}
-			<AccordionItem open={true}>
-				<svelte:fragment slot="summary">Snapshot {index+1}</svelte:fragment>
-				<svelte:fragment slot="content"
-					><LayerTable bind:layers={f.layers} fixed={true} /><ResultsTable
-						bind:bowl={f.bowl}
-						fixed={true} /></svelte:fragment>
-			</AccordionItem>
+	<Accordion.Root type="multiple" bind:value={open}>
+		<Accordion.Item value="loads">
+			<Accordion.Trigger>Loads</Accordion.Trigger>
+			<Accordion.Content>
+				<LoadTable bind:loads={loads} bind:ready={loadsReady} />
+			</Accordion.Content>
+		</Accordion.Item>
+		<!-- eslint-disable-next-line svelte/require-each-key -- snapshots are only ever appended -->
+		{#each fixed as f, index}
+			<Accordion.Item value="snapshot-{index + 1}">
+				<Accordion.Trigger>Snapshot {index + 1}</Accordion.Trigger>
+				<Accordion.Content>
+					<LayerTable layers={f.layers} fixed />
+					<BowlTable bowl={f.bowl} fixed />
+				</Accordion.Content>
+			</Accordion.Item>
 		{/each}
-		<AccordionItem open={true}>
-			<svelte:fragment slot="summary">Results</svelte:fragment>
-			<svelte:fragment slot="content"
-				><LayerTable bind:layers={layers} bind:ready={layersReady} /><ResultsTable
-					bind:setFields={setBowlFields}
-					on:fixate={fixate}
-					bind:ready={resultsReady} /></svelte:fragment>
-		</AccordionItem>
-	</AccordionGroup>
+		<Accordion.Item value="results">
+			<Accordion.Trigger>Results</Accordion.Trigger>
+			<Accordion.Content>
+				<LayerTable bind:layers={layers} bind:ready={layersReady} />
+				<BowlTable bind:this={bowlTable} onfixate={fixate} />
+			</Accordion.Content>
+		</Accordion.Item>
+	</Accordion.Root>
 </div>
-
-<style>
-</style>

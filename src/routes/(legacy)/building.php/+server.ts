@@ -2,6 +2,7 @@ import { redirect } from '@sveltejs/kit';
 
 export const prerender = true;
 
+// The old PHP site had a page here; send its visitors to the home page.
 export function GET() {
-		throw redirect(301, 'https://github.com/openpave/src/wiki/Building-OpenPave.org-Code');
+	redirect(301, '../');
 }

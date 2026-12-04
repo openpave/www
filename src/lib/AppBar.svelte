@@ -1,41 +1,43 @@
 <script lang="ts">
-import { AppBar, Divider, LightSwitch } from '@brainandbones/skeleton';
-import { base } from '$app/paths';
+import MenuIcon from '@lucide/svelte/icons/menu';
+import MoonIcon from '@lucide/svelte/icons/moon';
+import SunIcon from '@lucide/svelte/icons/sun';
+import { toggleMode } from 'mode-watcher';
+import { resolve } from '$app/paths';
+import { Button } from '#lib/components/ui/button/index.js';
 
-// Stores
-import { storeDrawer } from '$lib/stores';
-// Drawer Handler
-function drawerOpen(): void {
-	storeDrawer.set(true);
-}
+let {
+	onmenu,
+}: {
+	/** the navigation menu button was pressed (it is only shown on small screens) */
+	onmenu: () => void;
+} = $props();
 </script>
 
-<AppBar border="border-b border-b-surface-300 dark:border-b-surface-900" padding="px-4 py-4" space="space-x-4 h-16">
-	<svelte:fragment slot="lead">
-		<div
-			on:click={drawerOpen}
-			on:keypress={drawerOpen}
-			class="md:hidden mr-2 p-1 cursor-pointer">
-			<img
-				alt="Menu"
-				src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgIDxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0zLDZIMjFWOEgzVjZNMywxMUgyMVYxM0gzVjExTTMsMTZIMjFWMThIM1YxNloiIC8+Cjwvc3ZnPg==" />
-		</div>
-		<h1><a href="{base}/" class="font-bold smallcaps">Openpave.org</a></h1>
-	</svelte:fragment>
-
-	<svelte:fragment slot="trail">
-		<section class="flex space-x-4">
-			<LightSwitch />
-			<a
-				href="https://github.com/openpave"
-				target="_blank"
-				rel="noreferrer"
-				aria-label="GitHub"
-				class="opacity-80 hover:opacity-100">
-				<img
-					alt="Github"
-					src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgIDxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik0xMiwyQTEwLDEwIDAgMCwwIDIsMTJDMiwxNi40MiA0Ljg3LDIwLjE3IDguODQsMjEuNUM5LjM0LDIxLjU4IDkuNSwyMS4yNyA5LjUsMjFDOS41LDIwLjc3IDkuNSwyMC4xNCA5LjUsMTkuMzFDNi43MywxOS45MSA2LjE0LDE3Ljk3IDYuMTQsMTcuOTdDNS42OCwxNi44MSA1LjAzLDE2LjUgNS4wMywxNi41QzQuMTIsMTUuODggNS4xLDE1LjkgNS4xLDE1LjlDNi4xLDE1Ljk3IDYuNjMsMTYuOTMgNi42MywxNi45M0M3LjUsMTguNDUgOC45NywxOCA5LjU0LDE3Ljc2QzkuNjMsMTcuMTEgOS44OSwxNi42NyAxMC4xNywxNi40MkM3Ljk1LDE2LjE3IDUuNjIsMTUuMzEgNS42MiwxMS41QzUuNjIsMTAuMzkgNiw5LjUgNi42NSw4Ljc5QzYuNTUsOC41NCA2LjIsNy41IDYuNzUsNi4xNUM2Ljc1LDYuMTUgNy41OSw1Ljg4IDkuNSw3LjE3QzEwLjI5LDYuOTUgMTEuMTUsNi44NCAxMiw2Ljg0QzEyLjg1LDYuODQgMTMuNzEsNi45NSAxNC41LDcuMTdDMTYuNDEsNS44OCAxNy4yNSw2LjE1IDE3LjI1LDYuMTVDMTcuOCw3LjUgMTcuNDUsOC41NCAxNy4zNSw4Ljc5QzE4LDkuNSAxOC4zOCwxMC4zOSAxOC4zOCwxMS41QzE4LjM4LDE1LjMyIDE2LjA0LDE2LjE2IDEzLjgxLDE2LjQxQzE0LjE3LDE2LjcyIDE0LjUsMTcuMzMgMTQuNSwxOC4yNkMxNC41LDE5LjYgMTQuNSwyMC42OCAxNC41LDIxQzE0LjUsMjEuMjcgMTQuNjYsMjEuNTkgMTUuMTcsMjEuNUMxOS4xNCwyMC4xNiAyMiwxNi40MiAyMiwxMkExMCwxMCAwIDAsMCAxMiwyWiIgLz4KPC9zdmc+" />
-			</a>
-		</section>
-	</svelte:fragment>
-</AppBar>
+<div class="flex h-16 items-center gap-2 border-b px-4 shadow-md">
+	<Button variant="ghost" size="icon" class="md:hidden" aria-label="Menu" onclick={onmenu}>
+		<MenuIcon class="size-6" />
+	</Button>
+	<h1><a href={resolve('/')} class="font-bold">Openpave.org</a></h1>
+	<div class="ml-auto flex items-center gap-2">
+		<Button variant="ghost" size="icon" aria-label="Toggle dark mode" onclick={toggleMode}>
+			<SunIcon class="size-5 dark:hidden" />
+			<MoonIcon class="hidden size-5 dark:block" />
+		</Button>
+		<Button
+			variant="ghost"
+			size="icon"
+			href="https://github.com/openpave"
+			target="_blank"
+			rel="noreferrer"
+			aria-label="GitHub"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-6">
+				<path
+					fill="currentColor"
+					d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"
+				/>
+			</svg>
+		</Button>
+	</div>
+</div>

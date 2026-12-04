@@ -1,10 +1,9 @@
-import { writable, type Writable, get } from 'svelte/store';
-import { browser } from '$app/environment';
+import { writable, get } from 'svelte/store';
+import { browser } from '$app/env';
 import * as yup from 'yup';
 
-// Persists the mobile-only nav drawer 'open' state
-export const storeDrawer: Writable<boolean> = writable(false);
-export const storeRoute: Writable<string | undefined> = writable(undefined);
+// Everything the user enters is kept in localStorage, so that it survives a reload
+// and is shared between the calculators.
 
 function cleanArray<T extends yup.AnySchema>(v: string | null, schema: T): yup.InferType<T> {
 	const d = schema.getDefault();
@@ -17,7 +16,7 @@ function cleanArray<T extends yup.AnySchema>(v: string | null, schema: T): yup.I
 		return d;
 	}
 }
-function cleanObject(v: string | null) {
+function cleanObject<T extends object>(v: string | null): Partial<T> {
 	if (!v || v == '' || v == 'undefined') return {};
 	const o = JSON.parse(v);
 	if (!o) return {};
@@ -79,7 +78,8 @@ const Load = yup.object({
 	l: N.moreThan(0),
 	p: N.moreThan(0),
 	a: N.moreThan(0),
-	c: yup.mixed().oneOf(['', 'l', 'p', 'a']).default(''),
+	// which of load, pressure and radius is computed from the other two
+	c: yup.mixed<'' | 'l' | 'p' | 'a'>().oneOf(['', 'l', 'p', 'a']).default(''),
 });
 export const LoadSchema = yup
 	.array()
@@ -142,8 +142,9 @@ if (browser) {
 	});
 }
 
-const storedControl = browser ? cleanObject(localStorage.getItem('control')) : {};
-export const storeControl = writable(storedControl);
+export type ControlType = { calc: string; vertical: boolean };
+const storedControl = browser ? cleanObject<ControlType>(localStorage.getItem('control')) : {};
+export const storeControl = writable<Partial<ControlType>>(storedControl);
 if (browser) {
 	storeControl.subscribe((value) => {
 		localStorage.setItem('control', JSON.stringify(value));
@@ -158,17 +159,12 @@ const Bowl = yup.object({
 });
 
 export const BowlSchema = yup.object({
-	points: yup.array()
-		.of(Bowl)
-		.ensure()
-		.required()
-		.min(1)
-		.default([Bowl.getDefault()])
-		,
-	rms: yup.string().default('')
+	points: yup.array().of(Bowl).ensure().required().min(1).default([Bowl.getDefault()]),
+	rms: yup.string().default(''),
 });
 
-export type BowlType = yup.InferType<typeof Bowl>;
+export type BowlPointType = yup.InferType<typeof Bowl>;
+export type BowlType = yup.InferType<typeof BowlSchema>;
 
 const storedBowl = browser ? localStorage.getItem('bowl') : '';
 export const storeBowl = writable(cleanArray(storedBowl, BowlSchema));
@@ -178,8 +174,9 @@ if (browser) {
 	});
 }
 
-const storedBackcalc = browser ? cleanObject(localStorage.getItem('backcalc')) : {};
-export const storeBackcalc = writable(storedBackcalc);
+export type BackcalcType = { precision: number; noise: number; tolerance: number; max: number };
+const storedBackcalc = browser ? cleanObject<BackcalcType>(localStorage.getItem('backcalc')) : {};
+export const storeBackcalc = writable<Partial<BackcalcType>>(storedBackcalc);
 if (browser) {
 	storeBackcalc.subscribe((value) => {
 		localStorage.setItem('backcalc', JSON.stringify(value));

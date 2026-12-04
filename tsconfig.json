@@ -1,14 +1,9 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"allowJs": false,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
-		"resolveJsonModule": true,
-		"skipLibCheck": true,
-		"sourceMap": true,
 		"strict": true,
-		"strictNullChecks": true,
-		"strictFunctionTypes": false,
-	}
+		"types": ["$app/types", "node"]
+	},
+	"include": ["src", "vite.config.ts", "prettier.config.js", "eslint.config.js"],
+	"exclude": ["src/service-worker", "src/lib/openpave.js"]
 }

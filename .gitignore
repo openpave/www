@@ -1,9 +1,22 @@
 node_modules
-/build
+
+# Output
 /.svelte-kit
+/build
 /package
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
 .env
 .env.*
+!.env.example
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
 
 # Editor directories and files
 .vscode/*

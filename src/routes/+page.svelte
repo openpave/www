@@ -29,8 +29,10 @@
 	<p>
 		OpenPave.org was started in 2006, by Jeremy Lea, a graduate student from the University of
 		California, Davis. Jeremy has been involved in a number of open source projects, including <a
-			href="http://www.freebsd.org/">
-			FreeBSD</a>
+			href="http://www.freebsd.org/"
+		>
+			FreeBSD
+		</a>
 		and <a href="http://www.mozilla.org/">Mozilla and Firefox</a>, and saw the power of open
 		source to create really good quality code first hand. OpenPave.org was conceived as a
 		vehicle to distribute the pavement engineering code which he had written, in the hopes that
