@@ -19,8 +19,8 @@ export let Fields = [
 
 const { form, validate, data, isValid, setFields, addField, unsetField } = createForm({
 	onSubmit() {},
-	initialValues: (fixed ? bowl : $storeBowl),
-	debounce: [validator({ schema: BowlSchema }), reporter()],
+	initialValues: fixed ? bowl : $storeBowl,
+	extend: [validator({ schema: BowlSchema }), reporter()],
 });
 
 $: {

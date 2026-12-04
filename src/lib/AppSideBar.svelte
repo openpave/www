@@ -14,9 +14,9 @@ function onListItemClick(): void {
 
 const link = [
 	{ href: '/', label: 'Home' },
-	{ href: '/let', label: 'Layer Elastic' },
-	{ href: '/manual', label: 'Manual<br>Back-calculation' },
-	{ href: '/backcalc', label: 'Back-calculation' },
+	{ href: '/let/', label: 'Layer Elastic' },
+	{ href: '/manual/', label: 'Manual<br>Back-calculation' },
+	{ href: '/backcalc/', label: 'Back-calculation' },
 ];
 </script>
 

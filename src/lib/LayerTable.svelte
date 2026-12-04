@@ -15,7 +15,7 @@ const Fields = [
 	{ id: 's', label: 'Friction', min: 0, max: 1, step: 0.01 },
 ];
 
-export let layers: LayerType[] = $storeLayers;
+export let layers: LayerType[] = JSON.parse(JSON.stringify($storeLayers));
 export let fixed: boolean = false;
 
 function computeDepth(obj: any, index: number, self: any) {
@@ -37,7 +37,7 @@ const { form, validate, data, isValid, setFields, addField, unsetField } = creat
 	extend: [validator({ schema: yup.object({ layers: LayerSchema }) }), reporter()],
 	onSubmit() {},
 	initialValues: {
-		layers: layers,
+		layers: $storeLayers,
 	},
 	transform: (form: any) => {
 		const values = form.layers;
@@ -57,7 +57,7 @@ const { form, validate, data, isValid, setFields, addField, unsetField } = creat
 	},
 });
 
-$: layers = $data.layers;
+$: layers = JSON.parse(JSON.stringify($data.layers));
 $: {
 	if ($isValid && !fixed) {
 		storeLayers.set(layers);

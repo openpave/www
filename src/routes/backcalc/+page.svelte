@@ -26,14 +26,14 @@ let loadsReady: Readable<boolean>;
 let resultsReady: Readable<boolean>;
 
 const BackcalcCtrl = yup.object({
-	precision: yup.number(),
-	noise: yup.number(),
-	tolerance: yup.number(),
-	max: yup.number().integer().moreThan(2),
+	precision: yup.number().default(1e-4),
+	noise: yup.number().default(5e-4),
+	tolerance: yup.number().default(1e-6),
+	max: yup.number().integer().moreThan(2).default(6),
 });
 
-if (!$storeBackcalc || $storeBackcalc.length === 0) {
-	storeBackcalc.set([{ precision: 0.0001, noise: 0.0005, tolerance: 1e-6, max: 6 }]);
+if (!$storeBackcalc || $storeBackcalc.max == 0) {
+	storeBackcalc.set(BackcalcCtrl.getDefault());
 }
 const { form, validate, data, isValid } = createForm({
 	extend: [validator({ schema: BackcalcCtrl }), reporter()],
@@ -95,7 +95,7 @@ function computeResults(
 	let rms = 0.0;
 	for (let i = 0; i < points.length; i++) {
 		let p = Bowl.deflection(i);
-		points[i].cal = p.calculated.toFixed(3);
+		points[i].cal = p.calculated.toFixed(4);
 		let e = p.measured - p.calculated;
 		points[i].err = e.toFixed(4);
 		rms = rms + Math.pow(e, 2);
@@ -131,10 +131,10 @@ let debounceCompute = debouncePromise(computeResults, 500);
 let setLayerFields: any;
 let setBowlFields: any;
 function updateBowl(r: any) {
-	for (let i = 0; i < $storeLayers.length; i++) {
-		if ($storeLayers[i].e !== r.layers[i].e)
+	for (let i = 0; i < layers.length; i++) {
+		if (layers[i].e !== r.layers[i].e)
 			setTimeout(() => {
-				setLayerFields(`layers[${i}].e`, r.layer[i].e);
+				setLayerFields(`layers[${i}].e`, r.layers[i].e, true);
 			}, 0);
 	}
 	for (let i = 0; i < $storeBowl.points.length; i++) {
@@ -171,7 +171,7 @@ function resetBowl() {
 
 $: {
 	if (openpave && openpave.ready && $layersReady && $loadsReady && $resultsReady && $isValid) {
-		debounceCompute(layers, loads, $storeBowl.points, $storeBackcalc)
+		debounceCompute(structuredClone(layers), loads, structuredClone($storeBowl.points), $storeBackcalc)
 			.then((r) => {
 				updateBowl(r);
 			})

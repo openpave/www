@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "cross-env NODE_OPTIONS='--inspect' vite dev",
 		"build": "vite build",
-		"postbuild": "npx svelte-sitemap --ignore '200' --domain https://openpave.org/",
+		"postbuild": "npx svelte-sitemap --ignore '200' --domain https://www.openpave.org/",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
