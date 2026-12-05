@@ -1,80 +1,55 @@
 <script lang="ts">
-import { onMount, untrack } from 'svelte';
-import { createForm } from 'felte';
-import reporter from '@felte/reporter-tippy';
-import { validator } from '@felte/validator-yup';
-import InputTable, { type Field } from '#lib/InputTable.svelte';
 import { Button } from '#lib/components/ui/button/index.js';
-import { BowlSchema, storeBowl, type BowlType } from '#lib/stores.ts';
+import type { Form } from '#lib/forms.svelte.ts';
+import InputTable, { type Field } from '#lib/InputTable.svelte';
+import { newDeflection, noFit, type BowlFit, type BowlRow } from '#lib/model.ts';
+import { bowl } from '#lib/state.svelte.ts';
 
 /*
  * A deflection bowl: measured deflections at a number of offsets from the load,
- * beside the deflections calculated for the current layers and the error between
- * the two. The calculated columns are filled in by the page, through `setFields`.
+ * beside the deflections calculated by the page and the error between the two.
  */
 const fields: Field[] = [
 	{ id: 'pos', label: 'X Pos (mm)', step: 0.1 },
 	{ id: 'obs', label: 'Measured deflection (mm)', step: 0.0001 },
-	{ id: 'cal', label: 'Calculated deflection (mm)', min: 0, step: 0.0001, readonly: true },
-	{ id: 'err', label: 'Error (mm)', step: 0.0001, readonly: true },
+	{ id: 'cal', label: 'Calculated deflection (mm)', readonly: true },
+	{ id: 'err', label: 'Error (mm)', readonly: true },
 ];
 
 let {
-	bowl,
-	ready = $bindable(false),
+	form = bowl,
+	fit = noFit,
 	fixed = false,
 	onfixate,
 }: {
-	/** with `fixed`, the values to show */
-	bowl?: BowlType;
-	/** whether the current values are valid */
-	ready?: boolean;
-	/** show a snapshot that cannot be edited and is not saved */
+	/** the bowl to show; by default the one shared by the back-calculation pages */
+	form?: Form<BowlRow, unknown>;
+	/** the calculated deflections to show beside the measured ones */
+	fit?: BowlFit;
+	/** show it without allowing any editing */
 	fixed?: boolean;
 	/** if given, offer a button that asks for a snapshot of the current state */
 	onfixate?: () => void;
 } = $props();
-
-// A snapshot starts from the values it was given; otherwise from the saved ones.
-const initial = untrack(() => (fixed && bowl ? $state.snapshot(bowl) : $storeBowl));
-const felte = createForm({
-	onSubmit() {},
-	initialValues: initial,
-	extend: [validator({ schema: BowlSchema }), reporter()],
-});
-const { form, validate, data, isValid, addField, unsetField } = felte;
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const setFields = felte.setFields as (...args: any[]) => void;
-
-$effect(() => {
-	const current = structuredClone($data) as BowlType;
-	if ($isValid && !fixed) storeBowl.set(current);
-});
-$effect(() => {
-	ready = $isValid;
-});
-onMount(validate);
-
-function removePos(index: number) {
-	if ($data.points.length <= 1) return;
-	unsetField(`points.${index}`);
-}
-
-function addPos(index: number) {
-	addField(`points`, BowlSchema.getDefault().points[0], index);
-}
 </script>
 
-<form id="results" use:form>
+<form id="results" onsubmit={(event) => event.preventDefault()}>
 	<div class="results">
 		<InputTable
 			name="points"
 			rowLabel="Point"
 			fields={fields}
-			count={$data.points?.length ?? 0}
+			bind:rows={form.value.points}
 			fixed={fixed}
-			onadd={addPos}
-			onremove={removePos}
+			display={(row, id) =>
+				id === 'cal'
+					? (fit.cal[row] ?? '')
+					: id === 'err'
+						? (fit.err[row] ?? '')
+						: undefined}
+			error={(row, id) => form.error('points', row, id)}
+			onadd={(index) => form.value.points.splice(index, 0, newDeflection())}
+			onremove={(index) => form.value.points.splice(index, 1)}
 		>
 			{#snippet footer()}
 				<tr>
@@ -82,7 +57,7 @@ function addPos(index: number) {
 					{#each fields as fld (fld.id)}
 						<td class="border-none">
 							{#if fld.id === 'err'}
-								<input type="text" id="rms" name="rms" disabled />
+								<input type="text" id="rms" name="rms" value={fit.rms} disabled />
 							{:else if fld.id === 'pos' && !fixed && onfixate}
 								<Button
 									variant="secondary"

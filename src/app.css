@@ -4,7 +4,6 @@
 @import '@fontsource-variable/roboto';
 @import '@fontsource-variable/roboto/wght-italic.css';
 @import '@fontsource-variable/roboto-condensed';
-@import 'tippy.js/dist/tippy.css';
 
 @plugin '@tailwindcss/typography';
 

@@ -1,15 +1,14 @@
 <script lang="ts">
 import { onMount, untrack } from 'svelte';
-import { createForm } from 'felte';
 import * as Accordion from '#lib/components/ui/accordion/index.js';
 import LayerTable from '#lib/LayerTable.svelte';
 import LoadTable from '#lib/LoadTable.svelte';
 import PosTable from '#lib/PosTable.svelte';
 import ResultsTable, { fields, type FieldType, type ResultType } from './ResultsTable.svelte';
-import { addLoads, debouncePromise } from '#lib/calc.ts';
+import { addLayers, addLoads, debouncePromise } from '#lib/calc.ts';
+import type { Control, Layer, Load, Point } from '#lib/model.ts';
 import OP, { type OpenPave } from '#lib/openpave.js';
-import { LayerSchema, LoadSchema, PointSchema, storeControl } from '#lib/stores.ts';
-import type { ControlType, LayerType, LoadType, PointType } from '#lib/stores.ts';
+import { control, layers, loads, points } from '#lib/state.svelte.ts';
 
 let openpave: OpenPave = $state.raw(null);
 onMount(async () => {
@@ -36,13 +35,7 @@ onMount(async () => {
 	openpave = op;
 });
 
-let layers: LayerType[] | undefined = $state.raw();
-let loads: LoadType[] | undefined = $state.raw();
-let points: PointType[] | undefined = $state.raw();
 let results: ResultType[] = $state.raw([]);
-let layersReady = $state(false);
-let loadsReady = $state(false);
-let pointsReady = $state(false);
 
 let open = $state(['layers', 'loads', 'positions', 'settings']);
 $effect(() => {
@@ -54,29 +47,19 @@ $effect(() => {
 	});
 });
 
-const { form, data } = createForm({
-	onSubmit() {},
-	initialValues: $storeControl,
-});
+const methods = [
+	['exact', 'Exact'],
+	['default', 'Default'],
+	['fast', 'Fast'],
+	['quick', 'Quick'],
+	['met', 'Boussinesq MET'],
+	['num', 'Numerical MET'],
+];
 
-$effect(() => {
-	storeControl.set({ calc: $data.calc, vertical: $data.vertical });
-});
-
-function computeResults(
-	layers: LayerType[],
-	loads: LoadType[],
-	points: PointType[],
-	ctrl: Partial<ControlType>,
-) {
+function computeResults(layers: Layer[], loads: Load[], points: Point[], ctrl: Control) {
 	const results: ResultType[] = [];
-	if (!LayerSchema.isValidSync(layers)) return results;
-	if (!LoadSchema.isValidSync(loads)) return results;
-	if (!PointSchema.isValidSync(points)) return results;
 	const LE = new openpave.LEsystem();
-	for (const l of layers) {
-		LE.addlayer(l.t, 1000 * l.e /* MPa to kPa */, l.v, l.s);
-	}
+	addLayers(LE, layers);
 	addLoads(openpave, LE, loads);
 	for (const p of points) {
 		const z = new openpave.point3d(p.x, p.y, p.z);
@@ -119,8 +102,7 @@ function computeResults(
 			break;
 	}
 	if (rv) throw 'calculate() failed!';
-	for (let i = 0; i < points.length; i++) {
-		const p = points[i];
+	for (const p of points) {
 		const z = new openpave.point3d(p.x, p.y, p.z);
 		const d = p.l == 0 ? LE.result(z) : LE.result(z, p.l - 1);
 		let k: keyof ResultType;
@@ -130,7 +112,7 @@ function computeResults(
 				case 'x':
 				case 'y':
 				case 'z':
-					r[k] = points[i][k];
+					r[k] = p[k];
 					break;
 				case 'l':
 					r[k] = d.il + 1;
@@ -148,16 +130,21 @@ function computeResults(
 }
 const debounceCompute = debouncePromise(computeResults, 500);
 
+// Recalculate whenever anything changes, once everything is valid.
 $effect(() => {
-	if (openpave && layersReady && loadsReady && pointsReady && layers && loads && points) {
-		debounceCompute(layers, loads, points, $storeControl)
+	if (openpave && layers.data && loads.data && points.data && control.data) {
+		debounceCompute(layers.data, loads.data, points.data, control.data)
 			.then((r) => {
 				results = r;
 			})
 			.catch(() => {
 				results = [];
 			});
-	} else results = [];
+	} else {
+		// don't let a calculation that is still waiting bring back old results
+		debounceCompute.cancel();
+		results = [];
+	}
 });
 </script>
 
@@ -166,19 +153,19 @@ $effect(() => {
 		<Accordion.Item value="layers">
 			<Accordion.Trigger>Layers</Accordion.Trigger>
 			<Accordion.Content>
-				<LayerTable bind:layers={layers} bind:ready={layersReady} />
+				<LayerTable />
 			</Accordion.Content>
 		</Accordion.Item>
 		<Accordion.Item value="loads">
 			<Accordion.Trigger>Loads</Accordion.Trigger>
 			<Accordion.Content>
-				<LoadTable bind:loads={loads} bind:ready={loadsReady} />
+				<LoadTable />
 			</Accordion.Content>
 		</Accordion.Item>
 		<Accordion.Item value="positions">
 			<Accordion.Trigger>Positions</Accordion.Trigger>
 			<Accordion.Content>
-				<PosTable bind:positions={points} bind:ready={pointsReady} />
+				<PosTable />
 			</Accordion.Content>
 		</Accordion.Item>
 		<Accordion.Item value="results">
@@ -190,21 +177,26 @@ $effect(() => {
 		<Accordion.Item value="settings">
 			<Accordion.Trigger>Settings</Accordion.Trigger>
 			<Accordion.Content>
-				<form id="controls" use:form>
-					{#each [['exact', 'Exact'], ['default', 'Default'], ['fast', 'Fast'], ['quick', 'Quick'], ['met', 'Boussinesq MET'], ['num', 'Numerical MET']] as [value, label] (value)}
+				<form id="controls" onsubmit={(event) => event.preventDefault()}>
+					{#each methods as [value, label] (value)}
 						<div>
 							<input
 								type="radio"
 								id={value}
 								name="calc"
 								value={value}
-								checked={value === 'default'}
+								bind:group={control.value.calc}
 							/>
 							<label for={value}>{label}</label>
 						</div>
 					{/each}
 					<div>
-						<input type="checkbox" id="vertical" name="vertical" value="vertical" />
+						<input
+							type="checkbox"
+							id="vertical"
+							name="vertical"
+							bind:checked={control.value.vertical}
+						/>
 						<label for="vertical">Vertical Deflection Only</label>
 					</div>
 				</form>
