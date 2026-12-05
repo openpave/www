@@ -50,23 +50,26 @@ function backcalculate(layers: Layer[], loads: Load[], bowl: Bowl, ctrl: Backcal
 const debounceCompute = debouncePromise(backcalculate, 500);
 
 // Recalculate whenever anything changes, once everything is valid. The moduli that
-// are found replace the ones in the layer table, which is itself a change, so the
-// calculation runs again from there. Each run lands on very slightly different
-// moduli, so differences too small to mean anything are ignored; otherwise it
-// would never stop.
-const SETTLED = 1e-6;
+// are found replace the ones in the layer table. That is itself a change, but not
+// one to act on: the back-calculation has already converged, so `answered`
+// remembers what the inputs look like with its answer in place.
+let answered = '';
 $effect(() => {
-	if (openpave && layers.data && loads.data && bowl.data && backcalc.data) {
-		debounceCompute(layers.data, loads.data, bowl.data, backcalc.data)
+	const inputs = [layers.data, loads.data, bowl.data, backcalc.data] as const;
+	const [structure, load, measured, ctrl] = inputs;
+	if (openpave && structure && load && measured && ctrl) {
+		if (JSON.stringify(inputs) === answered) return;
+		debounceCompute(structure, load, measured, ctrl)
 			.then((r) => {
 				fit = r.fit;
 				if (r.moduli.length !== layers.value.length) return;
-				r.moduli.forEach((e, i) => {
-					const old = layers.value[i].e;
-					if (old === null || Math.abs(e - old) > SETTLED * Math.abs(old)) {
-						layers.value[i].e = e;
-					}
-				});
+				answered = JSON.stringify([
+					structure.map((layer, i) => ({ ...layer, e: r.moduli[i] })),
+					load,
+					measured,
+					ctrl,
+				]);
+				r.moduli.forEach((e, i) => (layers.value[i].e = e));
 			})
 			.catch(() => {
 				fit = noFit;
@@ -75,6 +78,7 @@ $effect(() => {
 		// don't let a calculation that is still waiting bring back an old fit
 		debounceCompute.cancel();
 		fit = noFit;
+		answered = '';
 	}
 });
 </script>
