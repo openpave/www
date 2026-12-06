@@ -12,24 +12,46 @@ let {
 } = $props();
 
 // The links have a trailing slash, as each page is served from its own directory.
-const links = [
-	{ route: '/', href: resolve('/'), label: 'Home' },
-	{ route: '/let', href: resolve('let/'), label: 'Layer Elastic' },
-	{ route: '/manual', href: resolve('manual/'), label: 'Manual<br>Back-calculation' },
-	{ route: '/backcalc', href: resolve('backcalc/'), label: 'Back-calculation' },
-];
+const groups = [
+	{
+		title: 'Calculators',
+		links: [
+			{ route: '/let', path: 'let/', label: 'Layer Elastic' },
+			{ route: '/manual', path: 'manual/', label: 'Manual<br>Back-calculation' },
+			{ route: '/backcalc', path: 'backcalc/', label: 'Back-calculation' },
+		],
+	},
+	{
+		title: 'OpenPave.org',
+		links: [
+			{ route: '/', path: '/', label: 'Home' },
+			{ route: '/downloads', path: 'downloads/', label: 'Downloads' },
+			{ route: '/about', path: 'about/', label: 'About' },
+			{ route: '/license', path: 'license/', label: 'License' },
+		],
+	},
+] as const;
 </script>
 
-<nav class="flex flex-col gap-1 {className}">
-	{#each links as { route, href, label } (route)}
-		<a
-			href={href}
-			aria-current={page.route.id === route ? 'page' : undefined}
-			class="rounded-md px-4 py-3 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"
-			onclick={onnavigate}
-		>
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -- labels are constants -->
-			{@html label}
-		</a>
+<nav class="flex flex-col gap-6 {className}">
+	{#each groups as { title, links } (title)}
+		<div class="flex flex-col gap-1">
+			<h2
+				class="px-4 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+			>
+				{title}
+			</h2>
+			{#each links as { route, path, label } (route)}
+				<a
+					href={resolve(path)}
+					aria-current={page.route.id === route ? 'page' : undefined}
+					class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"
+					onclick={onnavigate}
+				>
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- labels are constants -->
+					{@html label}
+				</a>
+			{/each}
+		</div>
 	{/each}
 </nav>

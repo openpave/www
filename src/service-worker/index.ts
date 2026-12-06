@@ -26,7 +26,10 @@ const PRECACHE = IMMUTABLE.filter(
 const PAGES = prerendered
 	.map((page) => resolve(page.path))
 	.filter((path) => !path.endsWith('.php'));
-const ASSETS = assets.map((file) => resolve(file.path));
+// (Nor are the downloads, which are no use to the site itself.)
+const ASSETS = assets
+	.filter((file) => !file.path.startsWith('downloads/'))
+	.map((file) => resolve(file.path));
 
 self.addEventListener('install', (event) => {
 	async function addFilesToCache() {

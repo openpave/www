@@ -284,3 +284,20 @@ form.settings > span > label {
 form.settings > span > input {
 	@apply mr-2;
 }
+
+/*
+ * The strip of text on the pages that are for reading. Like the original site, it
+ * is centred and its width follows the width of the window: narrow screens get all
+ * of it, and wide ones a comfortable line length with the rest as margin.
+ */
+article.page {
+	width: clamp(min(100%, 20rem), 30vw + 16rem, 46rem);
+	max-width: 100%;
+	margin-inline: auto;
+}
+
+/* Inline code is marked by its font; it does not need quoting as well. */
+.prose code::before,
+.prose code::after {
+	content: none;
+}
