@@ -5,17 +5,25 @@ import { browser } from '$app/env';
  * Something the user is editing, checked against a schema as they type.
  *
  * `value` is plain reactive state for inputs to bind to. It is allowed to be
- * invalid (half-typed numbers, empty inputs); `data` is the same thing once it
- * satisfies the schema, and is `undefined` until then.
+ * incomplete (empty inputs, which are `null`) or wrong; `data` is the same thing
+ * once it satisfies the schema, and is `undefined` until then. Only wrong values
+ * are reported by `error()`.
  */
 export class Form<Value, Data = Value> {
 	value = $state() as Value;
 	readonly #schema: () => z.ZodType<Data>;
 	readonly #result = $derived.by(() => this.#schema().safeParse($state.snapshot(this.value)));
-	// the first problem found with each field, keyed by its path joined with dots
+	// The first problem found with each field, keyed by its path joined with dots.
+	// A field that has not been filled in yet is incomplete, not wrong: it keeps
+	// the value from being valid, but is not reported as an error.
 	readonly #errors = $derived.by(() => {
 		const errors: Record<string, string> = {};
 		for (const issue of this.#result.error?.issues ?? []) {
+			let field: unknown = this.value;
+			for (const key of issue.path) {
+				field = (field as Record<PropertyKey, unknown> | null | undefined)?.[key];
+			}
+			if (field === null || field === undefined || field === '') continue;
 			errors[issue.path.join('.')] ??= issue.message;
 		}
 		return errors;
