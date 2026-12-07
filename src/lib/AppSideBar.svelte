@@ -1,36 +1,24 @@
 <script lang="ts">
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
+import { calculators, site } from '#lib/nav.ts';
 
 let {
 	class: className = '',
+	all = false,
 	onnavigate,
 }: {
 	class?: string;
+	/** list the pages about the site as well as the calculators */
+	all?: boolean;
 	/** a link was followed */
 	onnavigate?: () => void;
 } = $props();
 
-// The links have a trailing slash, as each page is served from its own directory.
-const groups = [
-	{
-		title: 'Calculators',
-		links: [
-			{ route: '/let', path: 'let/', label: 'Layer Elastic' },
-			{ route: '/manual', path: 'manual/', label: 'Manual<br>Back-calculation' },
-			{ route: '/backcalc', path: 'backcalc/', label: 'Back-calculation' },
-		],
-	},
-	{
-		title: 'OpenPave.org',
-		links: [
-			{ route: '/', path: '/', label: 'Home' },
-			{ route: '/downloads', path: 'downloads/', label: 'Downloads' },
-			{ route: '/about', path: 'about/', label: 'About' },
-			{ route: '/license', path: 'license/', label: 'License' },
-		],
-	},
-] as const;
+const groups = $derived([
+	{ title: 'Calculators', links: calculators },
+	...(all ? [{ title: 'OpenPave.org', links: site }] : []),
+]);
 </script>
 
 <nav class="flex flex-col gap-6 {className}">

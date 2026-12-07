@@ -83,7 +83,7 @@ $effect(() => {
 });
 </script>
 
-<div id="app-layerelastic" class="max-w-[120ch] text-sm">
+<div id="app-layerelastic" class="mx-auto max-w-[120ch] text-sm">
 	<Accordion.Root type="multiple" bind:value={open}>
 		<Accordion.Item value="layers">
 			<Accordion.Trigger>Layers</Accordion.Trigger>

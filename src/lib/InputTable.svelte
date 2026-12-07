@@ -66,7 +66,7 @@ let focused: string | null = $state(null);
 let hovered: string | null = $state(null);
 
 const button =
-	'border-brand-500/50 hover:bg-sun-500 disabled:bg-brand-500/10 text-sm font-bold disabled:opacity-100';
+	'border-brand-500/50 hover:bg-sun-400 hover:text-black disabled:bg-brand-500/10 text-sm font-bold disabled:opacity-100';
 </script>
 
 <table class="input">

@@ -3,21 +3,32 @@ import type { Snippet } from 'svelte';
 import { ModeWatcher } from 'mode-watcher';
 import { afterNavigate } from '$app/navigation';
 import { resolve } from '$app/paths';
+import { page } from '$app/state';
 import AppBar from '#lib/AppBar.svelte';
 import AppSidebar from '#lib/AppSideBar.svelte';
+import Banner from '#lib/Banner.svelte';
+import { isCalculator } from '#lib/nav.ts';
 import * as Sheet from '#lib/components/ui/sheet/index.js';
 import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import '../app.css';
 
 let { children }: { children: Snippet } = $props();
 
-// the navigation drawer, which replaces the sidebar on small screens
+// Every page scrolls as a whole, under a banner on a large screen and a compact bar
+// on a small one. The calculators also have a sidebar to move between them.
+const app = $derived(isCalculator(page.route.id));
+// the navigation drawer, which replaces the sidebar and the menu on small screens
 let drawerOpen = $state(false);
-let content: HTMLElement;
+let main: HTMLElement;
+let header: HTMLElement;
 const year = new Date().getFullYear();
 
 afterNavigate(({ from, to }) => {
-	if (from && to && from.route.id !== to.route.id) content.scrollTop = 0;
+	if (!from || !to || from.route.id === to.route.id) return;
+	// Start a new page at the top, except when moving between calculators with the
+	// banner already scrolled away: then it stays out of the way.
+	const between = isCalculator(from.route.id) && isCalculator(to.route.id);
+	main.scrollTop = between ? Math.min(main.scrollTop, header.offsetHeight) : 0;
 });
 </script>
 
@@ -29,25 +40,35 @@ afterNavigate(({ from, to }) => {
 			<Sheet.Title>Navigation</Sheet.Title>
 			<Sheet.Description>The OpenPave.org calculators</Sheet.Description>
 		</Sheet.Header>
-		<AppSidebar class="mx-2" onnavigate={() => (drawerOpen = false)} />
+		<AppSidebar class="mx-2" all onnavigate={() => (drawerOpen = false)} />
 	</Sheet.Content>
 </Sheet.Root>
 
 <Tooltip.Provider delayDuration={200}>
-	<main id="app" class="flex h-screen min-h-screen flex-col overflow-auto md:overflow-hidden">
-		<header><AppBar onmenu={() => (drawerOpen = true)} /></header>
-		<div class="flex flex-1 flex-row md:overflow-y-hidden">
-			<aside class="flex-none overflow-x-hidden overflow-y-auto">
-				<AppSidebar class="m-4 mb-20 hidden w-[160px] md:flex" />
-			</aside>
+	<main bind:this={main} id="app" class="flex h-screen min-h-screen flex-col overflow-auto">
+		<header bind:this={header} class="flex-none">
+			<div class="desk:hidden"><AppBar onmenu={() => (drawerOpen = true)} /></div>
+			<div class="hidden desk:block"><Banner /></div>
+		</header>
+		<div class="flex flex-1 flex-row justify-center">
+			{#if app}
+				<aside class="sticky top-0 hidden flex-none self-start desk:block">
+					<AppSidebar class="mx-4 my-8 w-[160px]" />
+				</aside>
+			{/if}
 			<div
-				bind:this={content}
-				class="min-w-min flex-1 justify-center overflow-x-hidden px-[10%] py-4 md:overflow-y-scroll"
+				class="min-w-0 overflow-x-hidden px-4 py-4 desk:py-8 {app
+					? 'flex-[0_1_62rem]'
+					: 'flex-1'}"
 			>
 				{@render children()}
 			</div>
+			{#if app}
+				<!-- balances the sidebar, so that the calculator is in the middle of the window -->
+				<div class="hidden w-[192px] shrink xl:block"></div>
+			{/if}
 		</div>
-		<footer id="page-footer" class="mb-4 h-8 border-t px-4">
+		<footer id="page-footer" class="mb-4 h-8 flex-none border-t px-4">
 			<div class="mx-4 flex justify-between py-4 text-xs opacity-50">
 				<span>&copy; 2006&ndash;{year} OpenPave.org</span>
 				<a href={resolve('license/')}>ADDL License</a>
@@ -58,6 +79,6 @@ afterNavigate(({ from, to }) => {
 
 <style>
 #page-footer {
-	box-shadow: 0px -10px 10px -10px rgb(0 0 0 / 0.1);
+	box-shadow: var(--elevation-footer);
 }
 </style>

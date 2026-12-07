@@ -62,7 +62,7 @@ let {
 								<Button
 									variant="secondary"
 									size="xs"
-									class="border-brand-500/50 text-sm font-bold hover:bg-sun-500"
+									class="border-brand-500/50 text-sm font-bold hover:bg-sun-400 hover:text-black"
 									onclick={onfixate}
 								>
 									snapshot
