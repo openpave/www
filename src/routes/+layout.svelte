@@ -7,7 +7,7 @@ import { page } from '$app/state';
 import AppBar from '#lib/AppBar.svelte';
 import AppSidebar from '#lib/AppSideBar.svelte';
 import Banner from '#lib/Banner.svelte';
-import { isCalculator } from '#lib/nav.ts';
+import { sectionOf } from '#lib/nav.ts';
 import * as Sheet from '#lib/components/ui/sheet/index.js';
 import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import '../app.css';
@@ -15,8 +15,9 @@ import '../app.css';
 let { children }: { children: Snippet } = $props();
 
 // Every page scrolls as a whole, under a banner on a large screen and a compact bar
-// on a small one. The calculators also have a sidebar to move between them.
-const app = $derived(isCalculator(page.route.id));
+// on a small one. The calculators and the documentation also have a sidebar to move
+// between their pages.
+const app = $derived(sectionOf(page.route.id) !== null);
 // the navigation drawer, which replaces the sidebar and the menu on small screens
 let drawerOpen = $state(false);
 let main: HTMLElement;
@@ -25,9 +26,10 @@ const year = new Date().getFullYear();
 
 afterNavigate(({ from, to }) => {
 	if (!from || !to || from.route.id === to.route.id) return;
-	// Start a new page at the top, except when moving between calculators with the
+	// Start a new page at the top, except when moving within a section with the
 	// banner already scrolled away: then it stays out of the way.
-	const between = isCalculator(from.route.id) && isCalculator(to.route.id);
+	const section = sectionOf(from.route.id);
+	const between = section !== null && section === sectionOf(to.route.id);
 	main.scrollTop = between ? Math.min(main.scrollTop, header.offsetHeight) : 0;
 });
 </script>

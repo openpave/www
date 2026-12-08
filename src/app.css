@@ -350,3 +350,9 @@ article.page {
 .prose code::after {
 	content: none;
 }
+
+/* Example code sits on the muted surface, in both modes, rather than on the
+   typography plugin's dark slate. */
+.prose pre {
+	@apply border bg-muted text-foreground;
+}

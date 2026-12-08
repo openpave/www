@@ -11,6 +11,19 @@ export const calculators = [
 	{ route: '/backcalc', path: 'backcalc/', label: 'Back-calculation' },
 ] as const;
 
+/** The documentation for the library, in each of the languages it can be used from. */
+export const docs = [
+	{ route: '/docs', path: 'docs/', label: 'Overview' },
+	{ route: '/docs/python', path: 'docs/python/', label: 'Python' },
+	{ route: '/docs/matlab', path: 'docs/matlab/', label: 'MATLAB and Octave' },
+	{ route: '/docs/excel', path: 'docs/excel/', label: 'Excel' },
+	{ route: '/docs/csharp', path: 'docs/csharp/', label: 'C#' },
+	{ route: '/docs/java', path: 'docs/java/', label: 'Java' },
+	{ route: '/docs/node', path: 'docs/node/', label: 'Node.js' },
+	{ route: '/docs/wasm', path: 'docs/wasm/', label: 'WebAssembly' },
+	{ route: '/docs/c', path: 'docs/c/', label: 'C API' },
+] as const;
+
 /** The pages about OpenPave.org itself. */
 export const site = [
 	{ route: '/', path: '/', label: 'Home' },
@@ -19,4 +32,12 @@ export const site = [
 	{ route: '/license', path: 'license/', label: 'License' },
 ] as const;
 
-export const isCalculator = (route: string | null) => calculators.some((c) => c.route === route);
+/** The parts of the site whose pages have a sidebar to move between them. */
+export const sections = [
+	{ title: 'Calculators', links: calculators },
+	{ title: 'Documentation', links: docs },
+] as const;
+
+/** The section that a page belongs to, if it is in one. */
+export const sectionOf = (route: string | null) =>
+	sections.find((s) => s.links.some((l) => l.route === route)) ?? null;

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { asset, resolve } from '$app/paths';
 import { page } from '$app/state';
-import { isCalculator, site } from '#lib/nav.ts';
+import { sectionOf, sections, site } from '#lib/nav.ts';
 import SiteLinks from '#lib/SiteLinks.svelte';
 
 /*
@@ -13,12 +13,14 @@ import SiteLinks from '#lib/SiteLinks.svelte';
 const menu = [
 	...site.slice(0, 1),
 	{ route: '/let', path: 'let/', label: 'Calculators' },
+	{ route: '/docs', path: 'docs/', label: 'Docs' },
 	...site.slice(1),
 ] as const;
 
-// the calculators share one entry in the menu
+// the pages of a section share one entry in the menu: that of its first page
 const current = (route: string) =>
-	page.route.id === route || (route === '/let' && isCalculator(page.route.id));
+	page.route.id === route ||
+	sections.some((s) => s.links[0].route === route && sectionOf(page.route.id) === s);
 </script>
 
 <div
@@ -26,20 +28,20 @@ const current = (route: string) =>
 	style:background-image="url('{asset('openpave-topbar.png')}')"
 >
 	<div class="strip relative h-full">
-		<a href={resolve('/')} class="absolute top-0 left-0 hidden min-[1100px]:block">
+		<a href={resolve('/')} class="absolute top-0 left-0 hidden min-[1210px]:block">
 			<img src={asset('openpave.svg')} alt="OpenPave.org" width="500" height="198" />
 		</a>
 	</div>
 	<!-- where there is no room for the logo beside the menu, the name alone -->
 	<a
 		href={resolve('/')}
-		class="name absolute top-3 left-4 flex h-10 items-center text-xl font-bold min-[1100px]:hidden"
+		class="name absolute top-3 left-4 flex h-10 items-center text-xl font-bold min-[1210px]:hidden"
 	>
 		OpenPave.org
 	</a>
 	<div class="menu absolute top-3 right-4 flex h-10 items-center gap-2 rounded-lg px-2">
 		<nav aria-label="Site">
-			<ul class="flex items-center">
+			<ul class="flex items-center gap-1">
 				{#each menu as { route, path, label } (route)}
 					<li>
 						<a

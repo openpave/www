@@ -1,7 +1,7 @@
 <script lang="ts">
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
-import { calculators, site } from '#lib/nav.ts';
+import { sectionOf, sections, site } from '#lib/nav.ts';
 
 let {
 	class: className = '',
@@ -9,16 +9,17 @@ let {
 	onnavigate,
 }: {
 	class?: string;
-	/** list the pages about the site as well as the calculators */
+	/** list every page of the site, rather than only the section that is showing */
 	all?: boolean;
 	/** a link was followed */
 	onnavigate?: () => void;
 } = $props();
 
-const groups = $derived([
-	{ title: 'Calculators', links: calculators },
-	...(all ? [{ title: 'OpenPave.org', links: site }] : []),
-]);
+const groups = $derived.by(() => {
+	if (all) return [...sections, { title: 'OpenPave.org', links: site }];
+	const section = sectionOf(page.route.id);
+	return section ? [section] : [];
+});
 </script>
 
 <nav class="flex flex-col gap-6 {className}">
