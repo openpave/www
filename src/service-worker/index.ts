@@ -11,12 +11,16 @@ const CACHE = `cache${version}`;
 // built). A given URL never changes, so these can always be served from the cache.
 const IMMUTABLE = immutable.map((file) => resolve(file.path));
 
-// Fetch them all up front, apart from source maps and the fonts for scripts that
-// the site does not use (those are still cached if a browser ever asks for one).
+// Fetch them all up front, apart from source maps and the fonts that are not
+// needed: the ones for scripts that the site does not use, and the older .woff
+// copies, which no browser with a service worker asks for (those are still cached
+// if a browser ever does ask for one). The names are like
+// `fira-sans-latin-400-normal.<hash>.woff2`, and `latin-ext` is not `latin`.
 const PRECACHE = IMMUTABLE.filter(
 	(path) =>
 		!path.endsWith('.map') &&
-		(!path.endsWith('.woff2') || path.includes('-latin-') || path.includes('-greek-')),
+		!path.endsWith('.woff') &&
+		(!path.endsWith('.woff2') || /-(latin|greek)-\d/.test(path)),
 );
 
 // Everything else: the contents of `static` and the prerendered pages. These are
