@@ -17,6 +17,8 @@ onMount(async () => {
 
 // how well the back-calculated structure reproduces the measured bowl
 let fit: BowlFit = $state.raw(noFit);
+// whether the search for them converged, in words
+let status = $state('');
 let open = $state(['layers', 'loads', 'results', 'settings']);
 
 const settings = [
@@ -40,12 +42,13 @@ function backcalculate(layers: Layer[], loads: Load[], bowl: Bowl, ctrl: Backcal
 		p.delete();
 	}
 	system.setup(ctrl.precision, ctrl.noise, ctrl.tolerance, ctrl.max);
-	// The moduli are used even if the back-calculation did not converge.
-	system.backcalc();
+	// The moduli are used even if the back-calculation did not converge: they are
+	// the best that it found, and the page says which it was.
+	const converged: boolean = system.backcalc();
 	const moduli = layers.map((_, i) => system.layer(i).emod / 1000.0);
 	const deflections = bowl.points.map((_, i) => system.deflection(i).calculated);
 	system.delete();
-	return { moduli, fit: fitBowl(bowl, deflections) };
+	return { moduli, converged, fit: fitBowl(bowl, deflections) };
 }
 const debounceCompute = debouncePromise(backcalculate, 500);
 
@@ -62,6 +65,9 @@ $effect(() => {
 		debounceCompute(structure, load, measured, ctrl)
 			.then((r) => {
 				fit = r.fit;
+				status = r.converged
+					? 'The search converged.'
+					: `The search did not converge within ${ctrl.max} iterations. These are the best moduli that it found.`;
 				if (r.moduli.length !== layers.value.length) return;
 				answered = JSON.stringify([
 					structure.map((layer, i) => ({ ...layer, e: r.moduli[i] })),
@@ -73,13 +79,17 @@ $effect(() => {
 			})
 			.catch(() => {
 				fit = noFit;
+				status = '';
 			});
 	} else {
-		// don't let a calculation that is still waiting bring back an old fit
-		debounceCompute.cancel();
 		fit = noFit;
+		status = '';
 		answered = '';
 	}
+	// Don't let a calculation that is still waiting run once its inputs have
+	// changed, or once the page has been left: its answer would be written into
+	// the layer table, which the other pages share.
+	return () => debounceCompute.cancel();
 });
 </script>
 
@@ -101,6 +111,9 @@ $effect(() => {
 			<Accordion.Trigger>Results</Accordion.Trigger>
 			<Accordion.Content>
 				<BowlTable fit={fit} />
+				<p id="converged" class="mt-2 min-h-5 text-muted-foreground" role="status">
+					{status}
+				</p>
 			</Accordion.Content>
 		</Accordion.Item>
 		<Accordion.Item value="settings">

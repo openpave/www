@@ -51,8 +51,19 @@ function computeDeflections(layers: Layer[], loads: Load[], bowl: Bowl) {
 }
 const debounceCompute = debouncePromise(computeDeflections, 500);
 
+// The inputs that `fit` was calculated from. A snapshot is only offered while they
+// are still the ones on the page, so that it never pairs new inputs with an old fit.
+type Inputs = { structure: Layer[]; load: Load[]; measured: Bowl };
+let fitted = $state.raw<Inputs | null>(null);
+const current = $derived(
+	fitted !== null &&
+		fitted.structure === layers.data &&
+		fitted.load === loads.data &&
+		fitted.measured === bowl.data,
+);
+
 function fixate() {
-	if (!layers.data) return;
+	if (!current || !layers.data) return;
 	const snapshot: Snapshot = {
 		layers: new Form(() => Layers, structuredClone(layers.data)),
 		bowl: new Form(() => Bowl, $state.snapshot(bowl.value)),
@@ -64,19 +75,24 @@ function fixate() {
 
 // Recalculate whenever anything changes, once everything is valid.
 $effect(() => {
-	if (openpave && layers.data && loads.data && bowl.data) {
-		debounceCompute(layers.data, loads.data, bowl.data)
+	const [structure, load, measured] = [layers.data, loads.data, bowl.data];
+	if (openpave && structure && load && measured) {
+		debounceCompute(structure, load, measured)
 			.then((r) => {
 				fit = r;
+				fitted = { structure, load, measured };
 			})
 			.catch(() => {
 				fit = noFit;
+				fitted = null;
 			});
 	} else {
-		// don't let a calculation that is still waiting bring back an old fit
-		debounceCompute.cancel();
 		fit = noFit;
+		fitted = null;
 	}
+	// don't let a calculation that is still waiting bring back an old fit, or run
+	// once the page has been left
+	return () => debounceCompute.cancel();
 });
 </script>
 
@@ -102,7 +118,7 @@ $effect(() => {
 			<Accordion.Trigger>Results</Accordion.Trigger>
 			<Accordion.Content>
 				<LayerTable />
-				<BowlTable fit={fit} onfixate={fixate} />
+				<BowlTable fit={fit} onfixate={fixate} canfixate={current} />
 			</Accordion.Content>
 		</Accordion.Item>
 	</Accordion.Root>

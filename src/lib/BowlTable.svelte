@@ -21,6 +21,7 @@ let {
 	fit = noFit,
 	fixed = false,
 	onfixate,
+	canfixate = true,
 }: {
 	/** the bowl to show; by default the one shared by the back-calculation pages */
 	form?: Form<BowlRow, unknown>;
@@ -30,6 +31,8 @@ let {
 	fixed?: boolean;
 	/** if given, offer a button that asks for a snapshot of the current state */
 	onfixate?: () => void;
+	/** whether `fit` belongs to what is in the tables now, so that it can be kept */
+	canfixate?: boolean;
 } = $props();
 </script>
 
@@ -63,6 +66,7 @@ let {
 									variant="secondary"
 									size="xs"
 									class="border-brand-500/50 text-sm font-bold hover:bg-sun-400 hover:text-black"
+									disabled={!canfixate}
 									onclick={onfixate}
 								>
 									snapshot

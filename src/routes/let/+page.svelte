@@ -141,10 +141,11 @@ $effect(() => {
 				results = [];
 			});
 	} else {
-		// don't let a calculation that is still waiting bring back old results
-		debounceCompute.cancel();
 		results = [];
 	}
+	// don't let a calculation that is still waiting bring back old results, or run
+	// once the page has been left
+	return () => debounceCompute.cancel();
 });
 </script>
 
