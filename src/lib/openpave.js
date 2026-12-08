@@ -1,16 +1,1853 @@
+// This code implements the `-sMODULARIZE` settings by taking the generated
+// JS program code (INNER_JS_CODE) and wrapping it in a factory function.
 
-var OP = (() => {
-  var _scriptDir = import.meta.url;
-  
-  return (
-function(OP) {
-  OP = OP || {};
-
-var Module=typeof OP!="undefined"?OP:{};var readyPromiseResolve,readyPromiseReject;Module["ready"]=new Promise(function(resolve,reject){readyPromiseResolve=resolve;readyPromiseReject=reject});["___getTypeName","__embind_initialize_bindings","_fflush","onRuntimeInitialized"].forEach(prop=>{if(!Object.getOwnPropertyDescriptor(Module["ready"],prop)){Object.defineProperty(Module["ready"],prop,{get:()=>abort("You are getting "+prop+" on the Promise object, instead of the instance. Use .then() to get called back with the instance, see the MODULARIZE docs in src/settings.js"),set:()=>abort("You are setting "+prop+" on the Promise object, instead of the instance. Use .then() to get called back with the instance, see the MODULARIZE docs in src/settings.js")})}});var moduleOverrides=Object.assign({},Module);var arguments_=[];var thisProgram="./this.program";var quit_=(status,toThrow)=>{throw toThrow};var ENVIRONMENT_IS_WEB=typeof window=="object";var ENVIRONMENT_IS_WORKER=typeof importScripts=="function";var ENVIRONMENT_IS_NODE=typeof process=="object"&&typeof process.versions=="object"&&typeof process.versions.node=="string";var ENVIRONMENT_IS_SHELL=!ENVIRONMENT_IS_WEB&&!ENVIRONMENT_IS_NODE&&!ENVIRONMENT_IS_WORKER;if(Module["ENVIRONMENT"]){throw new Error("Module.ENVIRONMENT has been deprecated. To force the environment, use the ENVIRONMENT compile-time option (for example, -sENVIRONMENT=web or -sENVIRONMENT=node)")}var scriptDirectory="";function locateFile(path){if(Module["locateFile"]){return Module["locateFile"](path,scriptDirectory)}return scriptDirectory+path}var read_,readAsync,readBinary,setWindowTitle;function logExceptionOnExit(e){if(e instanceof ExitStatus)return;let toLog=e;if(e&&typeof e=="object"&&e.stack){toLog=[e,e.stack]}err("exiting due to exception: "+toLog)}var fs;var nodePath;var requireNodeFS;if(ENVIRONMENT_IS_NODE){if(!(typeof process=="object"&&typeof require=="function"))throw new Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");if(ENVIRONMENT_IS_WORKER){scriptDirectory=require("path").dirname(scriptDirectory)+"/"}else{scriptDirectory=__dirname+"/"}requireNodeFS=()=>{if(!nodePath){fs=require("fs");nodePath=require("path")}};read_=function shell_read(filename,binary){requireNodeFS();filename=nodePath["normalize"](filename);return fs.readFileSync(filename,binary?undefined:"utf8")};readBinary=filename=>{var ret=read_(filename,true);if(!ret.buffer){ret=new Uint8Array(ret)}assert(ret.buffer);return ret};readAsync=(filename,onload,onerror)=>{requireNodeFS();filename=nodePath["normalize"](filename);fs.readFile(filename,function(err,data){if(err)onerror(err);else onload(data.buffer)})};if(process["argv"].length>1){thisProgram=process["argv"][1].replace(/\\/g,"/")}arguments_=process["argv"].slice(2);process["on"]("uncaughtException",function(ex){if(!(ex instanceof ExitStatus)){throw ex}});process["on"]("unhandledRejection",function(reason){throw reason});quit_=(status,toThrow)=>{if(keepRuntimeAlive()){process["exitCode"]=status;throw toThrow}logExceptionOnExit(toThrow);process["exit"](status)};Module["inspect"]=function(){return"[Emscripten Module object]"}}else if(ENVIRONMENT_IS_SHELL){if(typeof process=="object"&&typeof require==="function"||typeof window=="object"||typeof importScripts=="function")throw new Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");if(typeof read!="undefined"){read_=function shell_read(f){return read(f)}}readBinary=function readBinary(f){let data;if(typeof readbuffer=="function"){return new Uint8Array(readbuffer(f))}data=read(f,"binary");assert(typeof data=="object");return data};readAsync=function readAsync(f,onload,onerror){setTimeout(()=>onload(readBinary(f)),0)};if(typeof scriptArgs!="undefined"){arguments_=scriptArgs}else if(typeof arguments!="undefined"){arguments_=arguments}if(typeof quit=="function"){quit_=(status,toThrow)=>{logExceptionOnExit(toThrow);quit(status)}}if(typeof print!="undefined"){if(typeof console=="undefined")console={};console.log=print;console.warn=console.error=typeof printErr!="undefined"?printErr:print}}else if(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER){if(ENVIRONMENT_IS_WORKER){scriptDirectory=self.location.href}else if(typeof document!="undefined"&&document.currentScript){scriptDirectory=document.currentScript.src}if(_scriptDir){scriptDirectory=_scriptDir}if(scriptDirectory.indexOf("blob:")!==0){scriptDirectory=scriptDirectory.substr(0,scriptDirectory.replace(/[?#].*/,"").lastIndexOf("/")+1)}else{scriptDirectory=""}if(!(typeof window=="object"||typeof importScripts=="function"))throw new Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");{read_=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.send(null);return xhr.responseText};if(ENVIRONMENT_IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.responseType="arraybuffer";xhr.send(null);return new Uint8Array(xhr.response)}}readAsync=(url,onload,onerror)=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,true);xhr.responseType="arraybuffer";xhr.onload=()=>{if(xhr.status==200||xhr.status==0&&xhr.response){onload(xhr.response);return}onerror()};xhr.onerror=onerror;xhr.send(null)}}setWindowTitle=title=>document.title=title}else{throw new Error("environment detection error")}var out=Module["print"]||console.log.bind(console);var err=Module["printErr"]||console.warn.bind(console);Object.assign(Module,moduleOverrides);moduleOverrides=null;checkIncomingModuleAPI();if(Module["arguments"])arguments_=Module["arguments"];legacyModuleProp("arguments","arguments_");if(Module["thisProgram"])thisProgram=Module["thisProgram"];legacyModuleProp("thisProgram","thisProgram");if(Module["quit"])quit_=Module["quit"];legacyModuleProp("quit","quit_");assert(typeof Module["memoryInitializerPrefixURL"]=="undefined","Module.memoryInitializerPrefixURL option was removed, use Module.locateFile instead");assert(typeof Module["pthreadMainPrefixURL"]=="undefined","Module.pthreadMainPrefixURL option was removed, use Module.locateFile instead");assert(typeof Module["cdInitializerPrefixURL"]=="undefined","Module.cdInitializerPrefixURL option was removed, use Module.locateFile instead");assert(typeof Module["filePackagePrefixURL"]=="undefined","Module.filePackagePrefixURL option was removed, use Module.locateFile instead");assert(typeof Module["read"]=="undefined","Module.read option was removed (modify read_ in JS)");assert(typeof Module["readAsync"]=="undefined","Module.readAsync option was removed (modify readAsync in JS)");assert(typeof Module["readBinary"]=="undefined","Module.readBinary option was removed (modify readBinary in JS)");assert(typeof Module["setWindowTitle"]=="undefined","Module.setWindowTitle option was removed (modify setWindowTitle in JS)");assert(typeof Module["TOTAL_MEMORY"]=="undefined","Module.TOTAL_MEMORY has been renamed Module.INITIAL_MEMORY");legacyModuleProp("read","read_");legacyModuleProp("readAsync","readAsync");legacyModuleProp("readBinary","readBinary");legacyModuleProp("setWindowTitle","setWindowTitle");assert(!ENVIRONMENT_IS_WORKER,"worker environment detected but not enabled at build time.  Add 'worker' to `-sENVIRONMENT` to enable.");assert(!ENVIRONMENT_IS_SHELL,"shell environment detected but not enabled at build time.  Add 'shell' to `-sENVIRONMENT` to enable.");var POINTER_SIZE=4;function legacyModuleProp(prop,newName){if(!Object.getOwnPropertyDescriptor(Module,prop)){Object.defineProperty(Module,prop,{configurable:true,get:function(){abort("Module."+prop+" has been replaced with plain "+newName+" (the initial value can be provided on Module, but after startup the value is only looked for on a local variable of that name)")}})}}function ignoredModuleProp(prop){if(Object.getOwnPropertyDescriptor(Module,prop)){abort("`Module."+prop+"` was supplied but `"+prop+"` not included in INCOMING_MODULE_JS_API")}}function isExportedByForceFilesystem(name){return name==="FS_createPath"||name==="FS_createDataFile"||name==="FS_createPreloadedFile"||name==="FS_unlink"||name==="addRunDependency"||name==="FS_createLazyFile"||name==="FS_createDevice"||name==="removeRunDependency"}function missingLibrarySymbol(sym){if(typeof globalThis!=="undefined"&&!Object.getOwnPropertyDescriptor(globalThis,sym)){Object.defineProperty(globalThis,sym,{configurable:true,get:function(){var msg="`"+sym+"` is a library symbol and not included by default; add it to your library.js __deps or to DEFAULT_LIBRARY_FUNCS_TO_INCLUDE on the command line";if(isExportedByForceFilesystem(sym)){msg+=". Alternatively, forcing filesystem support (-sFORCE_FILESYSTEM) can export this for you"}warnOnce(msg);return undefined}})}}function unexportedRuntimeSymbol(sym){if(!Object.getOwnPropertyDescriptor(Module,sym)){Object.defineProperty(Module,sym,{configurable:true,get:function(){var msg="'"+sym+"' was not exported. add it to EXPORTED_RUNTIME_METHODS (see the FAQ)";if(isExportedByForceFilesystem(sym)){msg+=". Alternatively, forcing filesystem support (-sFORCE_FILESYSTEM) can export this for you"}abort(msg)}})}}var tempRet0=0;var setTempRet0=value=>{tempRet0=value};var getTempRet0=()=>tempRet0;var wasmBinary;if(Module["wasmBinary"])wasmBinary=Module["wasmBinary"];legacyModuleProp("wasmBinary","wasmBinary");var noExitRuntime=Module["noExitRuntime"]||true;legacyModuleProp("noExitRuntime","noExitRuntime");if(typeof WebAssembly!="object"){abort("no native wasm support detected")}var wasmMemory;var ABORT=false;var EXITSTATUS;function assert(condition,text){if(!condition){abort("Assertion failed"+(text?": "+text:""))}}var UTF8Decoder=typeof TextDecoder!="undefined"?new TextDecoder("utf8"):undefined;function UTF8ArrayToString(heapOrArray,idx,maxBytesToRead){var endIdx=idx+maxBytesToRead;var endPtr=idx;while(heapOrArray[endPtr]&&!(endPtr>=endIdx))++endPtr;if(endPtr-idx>16&&heapOrArray.buffer&&UTF8Decoder){return UTF8Decoder.decode(heapOrArray.subarray(idx,endPtr))}var str="";while(idx<endPtr){var u0=heapOrArray[idx++];if(!(u0&128)){str+=String.fromCharCode(u0);continue}var u1=heapOrArray[idx++]&63;if((u0&224)==192){str+=String.fromCharCode((u0&31)<<6|u1);continue}var u2=heapOrArray[idx++]&63;if((u0&240)==224){u0=(u0&15)<<12|u1<<6|u2}else{if((u0&248)!=240)warnOnce("Invalid UTF-8 leading byte 0x"+u0.toString(16)+" encountered when deserializing a UTF-8 string in wasm memory to a JS string!");u0=(u0&7)<<18|u1<<12|u2<<6|heapOrArray[idx++]&63}if(u0<65536){str+=String.fromCharCode(u0)}else{var ch=u0-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}}return str}function UTF8ToString(ptr,maxBytesToRead){return ptr?UTF8ArrayToString(HEAPU8,ptr,maxBytesToRead):""}function stringToUTF8Array(str,heap,outIdx,maxBytesToWrite){if(!(maxBytesToWrite>0))return 0;var startIdx=outIdx;var endIdx=outIdx+maxBytesToWrite-1;for(var i=0;i<str.length;++i){var u=str.charCodeAt(i);if(u>=55296&&u<=57343){var u1=str.charCodeAt(++i);u=65536+((u&1023)<<10)|u1&1023}if(u<=127){if(outIdx>=endIdx)break;heap[outIdx++]=u}else if(u<=2047){if(outIdx+1>=endIdx)break;heap[outIdx++]=192|u>>6;heap[outIdx++]=128|u&63}else if(u<=65535){if(outIdx+2>=endIdx)break;heap[outIdx++]=224|u>>12;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}else{if(outIdx+3>=endIdx)break;if(u>1114111)warnOnce("Invalid Unicode code point 0x"+u.toString(16)+" encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).");heap[outIdx++]=240|u>>18;heap[outIdx++]=128|u>>12&63;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}}heap[outIdx]=0;return outIdx-startIdx}function stringToUTF8(str,outPtr,maxBytesToWrite){assert(typeof maxBytesToWrite=="number","stringToUTF8(str, outPtr, maxBytesToWrite) is missing the third parameter that specifies the length of the output buffer!");return stringToUTF8Array(str,HEAPU8,outPtr,maxBytesToWrite)}function lengthBytesUTF8(str){var len=0;for(var i=0;i<str.length;++i){var c=str.charCodeAt(i);if(c<=127){len++}else if(c<=2047){len+=2}else if(c>=55296&&c<=57343){len+=4;++i}else{len+=3}}return len}var buffer,HEAP8,HEAPU8,HEAP16,HEAPU16,HEAP32,HEAPU32,HEAPF32,HEAP64,HEAPU64,HEAPF64;function updateGlobalBufferAndViews(buf){buffer=buf;Module["HEAP8"]=HEAP8=new Int8Array(buf);Module["HEAP16"]=HEAP16=new Int16Array(buf);Module["HEAP32"]=HEAP32=new Int32Array(buf);Module["HEAPU8"]=HEAPU8=new Uint8Array(buf);Module["HEAPU16"]=HEAPU16=new Uint16Array(buf);Module["HEAPU32"]=HEAPU32=new Uint32Array(buf);Module["HEAPF32"]=HEAPF32=new Float32Array(buf);Module["HEAPF64"]=HEAPF64=new Float64Array(buf);Module["HEAP64"]=HEAP64=new BigInt64Array(buf);Module["HEAPU64"]=HEAPU64=new BigUint64Array(buf)}var TOTAL_STACK=5242880;if(Module["TOTAL_STACK"])assert(TOTAL_STACK===Module["TOTAL_STACK"],"the stack size can no longer be determined at runtime");var INITIAL_MEMORY=Module["INITIAL_MEMORY"]||16777216;legacyModuleProp("INITIAL_MEMORY","INITIAL_MEMORY");assert(INITIAL_MEMORY>=TOTAL_STACK,"INITIAL_MEMORY should be larger than TOTAL_STACK, was "+INITIAL_MEMORY+"! (TOTAL_STACK="+TOTAL_STACK+")");assert(typeof Int32Array!="undefined"&&typeof Float64Array!=="undefined"&&Int32Array.prototype.subarray!=undefined&&Int32Array.prototype.set!=undefined,"JS engine does not provide full typed array support");assert(!Module["wasmMemory"],"Use of `wasmMemory` detected.  Use -sIMPORTED_MEMORY to define wasmMemory externally");assert(INITIAL_MEMORY==16777216,"Detected runtime INITIAL_MEMORY setting.  Use -sIMPORTED_MEMORY to define wasmMemory dynamically");var wasmTable;function writeStackCookie(){var max=_emscripten_stack_get_end();assert((max&3)==0);HEAP32[max>>2]=34821223;HEAP32[max+4>>2]=2310721022;HEAPU32[0]=1668509029}function checkStackCookie(){if(ABORT)return;var max=_emscripten_stack_get_end();var cookie1=HEAPU32[max>>2];var cookie2=HEAPU32[max+4>>2];if(cookie1!=34821223||cookie2!=2310721022){abort("Stack overflow! Stack cookie has been overwritten at 0x"+max.toString(16)+", expected hex dwords 0x89BACDFE and 0x2135467, but received 0x"+cookie2.toString(16)+" 0x"+cookie1.toString(16))}if(HEAPU32[0]!==1668509029)abort("Runtime error: The application has corrupted its heap memory area (address zero)!")}(function(){var h16=new Int16Array(1);var h8=new Int8Array(h16.buffer);h16[0]=25459;if(h8[0]!==115||h8[1]!==99)throw"Runtime error: expected the system to be little-endian! (Run with -sSUPPORT_BIG_ENDIAN to bypass)"})();var __ATPRERUN__=[];var __ATINIT__=[];var __ATPOSTRUN__=[];var runtimeInitialized=false;function keepRuntimeAlive(){return noExitRuntime}function preRun(){if(Module["preRun"]){if(typeof Module["preRun"]=="function")Module["preRun"]=[Module["preRun"]];while(Module["preRun"].length){addOnPreRun(Module["preRun"].shift())}}callRuntimeCallbacks(__ATPRERUN__)}function initRuntime(){assert(!runtimeInitialized);runtimeInitialized=true;checkStackCookie();callRuntimeCallbacks(__ATINIT__)}function postRun(){checkStackCookie();if(Module["postRun"]){if(typeof Module["postRun"]=="function")Module["postRun"]=[Module["postRun"]];while(Module["postRun"].length){addOnPostRun(Module["postRun"].shift())}}callRuntimeCallbacks(__ATPOSTRUN__)}function addOnPreRun(cb){__ATPRERUN__.unshift(cb)}function addOnInit(cb){__ATINIT__.unshift(cb)}function addOnPostRun(cb){__ATPOSTRUN__.unshift(cb)}assert(Math.imul,"This browser does not support Math.imul(), build with LEGACY_VM_SUPPORT or POLYFILL_OLD_MATH_FUNCTIONS to add in a polyfill");assert(Math.fround,"This browser does not support Math.fround(), build with LEGACY_VM_SUPPORT or POLYFILL_OLD_MATH_FUNCTIONS to add in a polyfill");assert(Math.clz32,"This browser does not support Math.clz32(), build with LEGACY_VM_SUPPORT or POLYFILL_OLD_MATH_FUNCTIONS to add in a polyfill");assert(Math.trunc,"This browser does not support Math.trunc(), build with LEGACY_VM_SUPPORT or POLYFILL_OLD_MATH_FUNCTIONS to add in a polyfill");var runDependencies=0;var runDependencyWatcher=null;var dependenciesFulfilled=null;var runDependencyTracking={};function addRunDependency(id){runDependencies++;if(Module["monitorRunDependencies"]){Module["monitorRunDependencies"](runDependencies)}if(id){assert(!runDependencyTracking[id]);runDependencyTracking[id]=1;if(runDependencyWatcher===null&&typeof setInterval!="undefined"){runDependencyWatcher=setInterval(function(){if(ABORT){clearInterval(runDependencyWatcher);runDependencyWatcher=null;return}var shown=false;for(var dep in runDependencyTracking){if(!shown){shown=true;err("still waiting on run dependencies:")}err("dependency: "+dep)}if(shown){err("(end of list)")}},1e4)}}else{err("warning: run dependency added without ID")}}function removeRunDependency(id){runDependencies--;if(Module["monitorRunDependencies"]){Module["monitorRunDependencies"](runDependencies)}if(id){assert(runDependencyTracking[id]);delete runDependencyTracking[id]}else{err("warning: run dependency removed without ID")}if(runDependencies==0){if(runDependencyWatcher!==null){clearInterval(runDependencyWatcher);runDependencyWatcher=null}if(dependenciesFulfilled){var callback=dependenciesFulfilled;dependenciesFulfilled=null;callback()}}}function abort(what){{if(Module["onAbort"]){Module["onAbort"](what)}}what="Aborted("+what+")";err(what);ABORT=true;EXITSTATUS=1;var e=new WebAssembly.RuntimeError(what);readyPromiseReject(e);throw e}var FS={error:function(){abort("Filesystem support (FS) was not included. The problem is that you are using files from JS, but files were not used from C/C++, so filesystem support was not auto-included. You can force-include filesystem support with -sFORCE_FILESYSTEM")},init:function(){FS.error()},createDataFile:function(){FS.error()},createPreloadedFile:function(){FS.error()},createLazyFile:function(){FS.error()},open:function(){FS.error()},mkdev:function(){FS.error()},registerDevice:function(){FS.error()},analyzePath:function(){FS.error()},loadFilesFromDB:function(){FS.error()},ErrnoError:function ErrnoError(){FS.error()}};Module["FS_createDataFile"]=FS.createDataFile;Module["FS_createPreloadedFile"]=FS.createPreloadedFile;var dataURIPrefix="data:application/octet-stream;base64,";function isDataURI(filename){return filename.startsWith(dataURIPrefix)}function isFileURI(filename){return filename.startsWith("file://")}function createExportWrapper(name,fixedasm){return function(){var displayName=name;var asm=fixedasm;if(!fixedasm){asm=Module["asm"]}assert(runtimeInitialized,"native function `"+displayName+"` called before runtime initialization");if(!asm[name]){assert(asm[name],"exported native function `"+displayName+"` not found")}return asm[name].apply(null,arguments)}}var wasmBinaryFile;if(Module["locateFile"]){wasmBinaryFile="openpave.wasm";if(!isDataURI(wasmBinaryFile)){wasmBinaryFile=locateFile(wasmBinaryFile)}}else{wasmBinaryFile=new URL("openpave.wasm",import.meta.url).toString()}function getBinary(file){try{if(file==wasmBinaryFile&&wasmBinary){return new Uint8Array(wasmBinary)}if(readBinary){return readBinary(file)}throw"both async and sync fetching of the wasm failed"}catch(err){abort(err)}}function getBinaryPromise(){if(!wasmBinary&&(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER)){if(typeof fetch=="function"){return fetch(wasmBinaryFile,{credentials:"same-origin"}).then(function(response){if(!response["ok"]){throw"failed to load wasm binary file at '"+wasmBinaryFile+"'"}return response["arrayBuffer"]()}).catch(function(){return getBinary(wasmBinaryFile)})}}return Promise.resolve().then(function(){return getBinary(wasmBinaryFile)})}function createWasm(){var info={"env":asmLibraryArg,"wasi_snapshot_preview1":asmLibraryArg};function receiveInstance(instance,module){var exports=instance.exports;Module["asm"]=exports;wasmMemory=Module["asm"]["memory"];assert(wasmMemory,"memory not found in wasm exports");updateGlobalBufferAndViews(wasmMemory.buffer);wasmTable=Module["asm"]["__indirect_function_table"];assert(wasmTable,"table not found in wasm exports");addOnInit(Module["asm"]["__wasm_call_ctors"]);removeRunDependency("wasm-instantiate")}addRunDependency("wasm-instantiate");var trueModule=Module;function receiveInstantiationResult(result){assert(Module===trueModule,"the Module object should not be replaced during async compilation - perhaps the order of HTML elements is wrong?");trueModule=null;receiveInstance(result["instance"])}function instantiateArrayBuffer(receiver){return getBinaryPromise().then(function(binary){return WebAssembly.instantiate(binary,info)}).then(function(instance){return instance}).then(receiver,function(reason){err("failed to asynchronously prepare wasm: "+reason);if(isFileURI(wasmBinaryFile)){err("warning: Loading from a file URI ("+wasmBinaryFile+") is not supported in most browsers. See https://emscripten.org/docs/getting_started/FAQ.html#how-do-i-run-a-local-webserver-for-testing-why-does-my-program-stall-in-downloading-or-preparing")}abort(reason)})}function instantiateAsync(){if(!wasmBinary&&typeof WebAssembly.instantiateStreaming=="function"&&!isDataURI(wasmBinaryFile)&&!ENVIRONMENT_IS_NODE&&typeof fetch=="function"){return fetch(wasmBinaryFile,{credentials:"same-origin"}).then(function(response){var result=WebAssembly.instantiateStreaming(response,info);return result.then(receiveInstantiationResult,function(reason){err("wasm streaming compile failed: "+reason);err("falling back to ArrayBuffer instantiation");return instantiateArrayBuffer(receiveInstantiationResult)})})}else{return instantiateArrayBuffer(receiveInstantiationResult)}}if(Module["instantiateWasm"]){try{var exports=Module["instantiateWasm"](info,receiveInstance);return exports}catch(e){err("Module.instantiateWasm callback failed with error: "+e);return false}}instantiateAsync().catch(readyPromiseReject);return{}}var ASM_CONSTS={21244:()=>{Module["pavedata"]["type"]=Module["pavedata.type"];delete Module["pavedata.type"];Module["pavedata"]["direction"]=Module["pavedata.direction"];delete Module["pavedata.direction"];Module["LEsystem"]["resulttype"]=Module["LEsystem.resulttype"];delete Module["LEsystem.resulttype"]}};function ExitStatus(status){this.name="ExitStatus";this.message="Program terminated with exit("+status+")";this.status=status}function callRuntimeCallbacks(callbacks){while(callbacks.length>0){callbacks.shift()(Module)}}function demangle(func){warnOnce("warning: build with -sDEMANGLE_SUPPORT to link in libcxxabi demangling");return func}function demangleAll(text){var regex=/\b_Z[\w\d_]+/g;return text.replace(regex,function(x){var y=demangle(x);return x===y?x:y+" ["+x+"]"})}function jsStackTrace(){var error=new Error;if(!error.stack){try{throw new Error}catch(e){error=e}if(!error.stack){return"(no stack trace available)"}}return error.stack.toString()}function warnOnce(text){if(!warnOnce.shown)warnOnce.shown={};if(!warnOnce.shown[text]){warnOnce.shown[text]=1;if(ENVIRONMENT_IS_NODE)text="warning: "+text;err(text)}}function writeArrayToMemory(array,buffer){assert(array.length>=0,"writeArrayToMemory array must have a length (should be an array or typed array)");HEAP8.set(array,buffer)}function ___assert_fail(condition,filename,line,func){abort("Assertion failed: "+UTF8ToString(condition)+", at: "+[filename?UTF8ToString(filename):"unknown filename",line,func?UTF8ToString(func):"unknown function"])}function ___cxa_allocate_exception(size){return _malloc(size+24)+24}var exceptionCaught=[];function exception_addRef(info){info.add_ref()}var uncaughtExceptionCount=0;function ___cxa_begin_catch(ptr){var info=new ExceptionInfo(ptr);if(!info.get_caught()){info.set_caught(true);uncaughtExceptionCount--}info.set_rethrown(false);exceptionCaught.push(info);exception_addRef(info);return info.get_exception_ptr()}var exceptionLast=0;function ExceptionInfo(excPtr){this.excPtr=excPtr;this.ptr=excPtr-24;this.set_type=function(type){HEAPU32[this.ptr+4>>2]=type};this.get_type=function(){return HEAPU32[this.ptr+4>>2]};this.set_destructor=function(destructor){HEAPU32[this.ptr+8>>2]=destructor};this.get_destructor=function(){return HEAPU32[this.ptr+8>>2]};this.set_refcount=function(refcount){HEAP32[this.ptr>>2]=refcount};this.set_caught=function(caught){caught=caught?1:0;HEAP8[this.ptr+12>>0]=caught};this.get_caught=function(){return HEAP8[this.ptr+12>>0]!=0};this.set_rethrown=function(rethrown){rethrown=rethrown?1:0;HEAP8[this.ptr+13>>0]=rethrown};this.get_rethrown=function(){return HEAP8[this.ptr+13>>0]!=0};this.init=function(type,destructor){this.set_adjusted_ptr(0);this.set_type(type);this.set_destructor(destructor);this.set_refcount(0);this.set_caught(false);this.set_rethrown(false)};this.add_ref=function(){var value=HEAP32[this.ptr>>2];HEAP32[this.ptr>>2]=value+1};this.release_ref=function(){var prev=HEAP32[this.ptr>>2];HEAP32[this.ptr>>2]=prev-1;assert(prev>0);return prev===1};this.set_adjusted_ptr=function(adjustedPtr){HEAPU32[this.ptr+16>>2]=adjustedPtr};this.get_adjusted_ptr=function(){return HEAPU32[this.ptr+16>>2]};this.get_exception_ptr=function(){var isPointer=___cxa_is_pointer_type(this.get_type());if(isPointer){return HEAPU32[this.excPtr>>2]}var adjusted=this.get_adjusted_ptr();if(adjusted!==0)return adjusted;return this.excPtr}}function ___resumeException(ptr){if(!exceptionLast){exceptionLast=ptr}throw ptr}function ___cxa_find_matching_catch_2(){var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}var typeArray=Array.prototype.slice.call(arguments);for(var i=0;i<typeArray.length;i++){var caughtType=typeArray[i];if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown}function ___cxa_find_matching_catch_3(){var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}var typeArray=Array.prototype.slice.call(arguments);for(var i=0;i<typeArray.length;i++){var caughtType=typeArray[i];if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown}function ___cxa_free_exception(ptr){try{return _free(new ExceptionInfo(ptr).ptr)}catch(e){err("exception during __cxa_free_exception: "+e)}}function ___cxa_throw(ptr,type,destructor){var info=new ExceptionInfo(ptr);info.init(type,destructor);exceptionLast=ptr;uncaughtExceptionCount++;throw ptr}function embindRepr(v){if(v===null){return"null"}var t=typeof v;if(t==="object"||t==="array"||t==="function"){return v.toString()}else{return""+v}}function embind_init_charCodes(){var codes=new Array(256);for(var i=0;i<256;++i){codes[i]=String.fromCharCode(i)}embind_charCodes=codes}var embind_charCodes=undefined;function readLatin1String(ptr){var ret="";var c=ptr;while(HEAPU8[c]){ret+=embind_charCodes[HEAPU8[c++]]}return ret}var awaitingDependencies={};var registeredTypes={};var typeDependencies={};var char_0=48;var char_9=57;function makeLegalFunctionName(name){if(undefined===name){return"_unknown"}name=name.replace(/[^a-zA-Z0-9_]/g,"$");var f=name.charCodeAt(0);if(f>=char_0&&f<=char_9){return"_"+name}return name}function createNamedFunction(name,body){name=makeLegalFunctionName(name);return function(){"use strict";return body.apply(this,arguments)}}function extendError(baseErrorType,errorName){var errorClass=createNamedFunction(errorName,function(message){this.name=errorName;this.message=message;var stack=new Error(message).stack;if(stack!==undefined){this.stack=this.toString()+"\n"+stack.replace(/^Error(:[^\n]*)?\n/,"")}});errorClass.prototype=Object.create(baseErrorType.prototype);errorClass.prototype.constructor=errorClass;errorClass.prototype.toString=function(){if(this.message===undefined){return this.name}else{return this.name+": "+this.message}};return errorClass}var BindingError=undefined;function throwBindingError(message){throw new BindingError(message)}var InternalError=undefined;function throwInternalError(message){throw new InternalError(message)}function whenDependentTypesAreResolved(myTypes,dependentTypes,getTypeConverters){myTypes.forEach(function(type){typeDependencies[type]=dependentTypes});function onComplete(typeConverters){var myTypeConverters=getTypeConverters(typeConverters);if(myTypeConverters.length!==myTypes.length){throwInternalError("Mismatched type converter count")}for(var i=0;i<myTypes.length;++i){registerType(myTypes[i],myTypeConverters[i])}}var typeConverters=new Array(dependentTypes.length);var unregisteredTypes=[];var registered=0;dependentTypes.forEach((dt,i)=>{if(registeredTypes.hasOwnProperty(dt)){typeConverters[i]=registeredTypes[dt]}else{unregisteredTypes.push(dt);if(!awaitingDependencies.hasOwnProperty(dt)){awaitingDependencies[dt]=[]}awaitingDependencies[dt].push(()=>{typeConverters[i]=registeredTypes[dt];++registered;if(registered===unregisteredTypes.length){onComplete(typeConverters)}})}});if(0===unregisteredTypes.length){onComplete(typeConverters)}}function registerType(rawType,registeredInstance,options={}){if(!("argPackAdvance"in registeredInstance)){throw new TypeError("registerType registeredInstance requires argPackAdvance")}var name=registeredInstance.name;if(!rawType){throwBindingError('type "'+name+'" must have a positive integer typeid pointer')}if(registeredTypes.hasOwnProperty(rawType)){if(options.ignoreDuplicateRegistrations){return}else{throwBindingError("Cannot register type '"+name+"' twice")}}registeredTypes[rawType]=registeredInstance;delete typeDependencies[rawType];if(awaitingDependencies.hasOwnProperty(rawType)){var callbacks=awaitingDependencies[rawType];delete awaitingDependencies[rawType];callbacks.forEach(cb=>cb())}}function integerReadValueFromPointer(name,shift,signed){switch(shift){case 0:return signed?function readS8FromPointer(pointer){return HEAP8[pointer]}:function readU8FromPointer(pointer){return HEAPU8[pointer]};case 1:return signed?function readS16FromPointer(pointer){return HEAP16[pointer>>1]}:function readU16FromPointer(pointer){return HEAPU16[pointer>>1]};case 2:return signed?function readS32FromPointer(pointer){return HEAP32[pointer>>2]}:function readU32FromPointer(pointer){return HEAPU32[pointer>>2]};case 3:return signed?function readS64FromPointer(pointer){return HEAP64[pointer>>3]}:function readU64FromPointer(pointer){return HEAPU64[pointer>>3]};default:throw new TypeError("Unknown integer type: "+name)}}function __embind_register_bigint(primitiveType,name,size,minRange,maxRange){name=readLatin1String(name);var shift=getShiftFromSize(size);var isUnsignedType=name.indexOf("u")!=-1;if(isUnsignedType){maxRange=(1n<<64n)-1n}registerType(primitiveType,{name:name,"fromWireType":function(value){return value},"toWireType":function(destructors,value){if(typeof value!="bigint"&&typeof value!="number"){throw new TypeError('Cannot convert "'+embindRepr(value)+'" to '+this.name)}if(value<minRange||value>maxRange){throw new TypeError('Passing a number "'+embindRepr(value)+'" from JS side to C/C++ side to an argument of type "'+name+'", which is outside the valid range ['+minRange+", "+maxRange+"]!")}return value},"argPackAdvance":8,"readValueFromPointer":integerReadValueFromPointer(name,shift,!isUnsignedType),destructorFunction:null})}function getShiftFromSize(size){switch(size){case 1:return 0;case 2:return 1;case 4:return 2;case 8:return 3;default:throw new TypeError("Unknown type size: "+size)}}function __embind_register_bool(rawType,name,size,trueValue,falseValue){var shift=getShiftFromSize(size);name=readLatin1String(name);registerType(rawType,{name:name,"fromWireType":function(wt){return!!wt},"toWireType":function(destructors,o){return o?trueValue:falseValue},"argPackAdvance":8,"readValueFromPointer":function(pointer){var heap;if(size===1){heap=HEAP8}else if(size===2){heap=HEAP16}else if(size===4){heap=HEAP32}else{throw new TypeError("Unknown boolean type size: "+name)}return this["fromWireType"](heap[pointer>>shift])},destructorFunction:null})}function ClassHandle_isAliasOf(other){if(!(this instanceof ClassHandle)){return false}if(!(other instanceof ClassHandle)){return false}var leftClass=this.$$.ptrType.registeredClass;var left=this.$$.ptr;var rightClass=other.$$.ptrType.registeredClass;var right=other.$$.ptr;while(leftClass.baseClass){left=leftClass.upcast(left);leftClass=leftClass.baseClass}while(rightClass.baseClass){right=rightClass.upcast(right);rightClass=rightClass.baseClass}return leftClass===rightClass&&left===right}function shallowCopyInternalPointer(o){return{count:o.count,deleteScheduled:o.deleteScheduled,preservePointerOnDelete:o.preservePointerOnDelete,ptr:o.ptr,ptrType:o.ptrType,smartPtr:o.smartPtr,smartPtrType:o.smartPtrType}}function throwInstanceAlreadyDeleted(obj){function getInstanceTypeName(handle){return handle.$$.ptrType.registeredClass.name}throwBindingError(getInstanceTypeName(obj)+" instance already deleted")}var finalizationRegistry=false;function detachFinalizer(handle){}function runDestructor($$){if($$.smartPtr){$$.smartPtrType.rawDestructor($$.smartPtr)}else{$$.ptrType.registeredClass.rawDestructor($$.ptr)}}function releaseClassHandle($$){$$.count.value-=1;var toDelete=0===$$.count.value;if(toDelete){runDestructor($$)}}function downcastPointer(ptr,ptrClass,desiredClass){if(ptrClass===desiredClass){return ptr}if(undefined===desiredClass.baseClass){return null}var rv=downcastPointer(ptr,ptrClass,desiredClass.baseClass);if(rv===null){return null}return desiredClass.downcast(rv)}var registeredPointers={};function getInheritedInstanceCount(){return Object.keys(registeredInstances).length}function getLiveInheritedInstances(){var rv=[];for(var k in registeredInstances){if(registeredInstances.hasOwnProperty(k)){rv.push(registeredInstances[k])}}return rv}var deletionQueue=[];function flushPendingDeletes(){while(deletionQueue.length){var obj=deletionQueue.pop();obj.$$.deleteScheduled=false;obj["delete"]()}}var delayFunction=undefined;function setDelayFunction(fn){delayFunction=fn;if(deletionQueue.length&&delayFunction){delayFunction(flushPendingDeletes)}}function init_embind(){Module["getInheritedInstanceCount"]=getInheritedInstanceCount;Module["getLiveInheritedInstances"]=getLiveInheritedInstances;Module["flushPendingDeletes"]=flushPendingDeletes;Module["setDelayFunction"]=setDelayFunction}var registeredInstances={};function getBasestPointer(class_,ptr){if(ptr===undefined){throwBindingError("ptr should not be undefined")}while(class_.baseClass){ptr=class_.upcast(ptr);class_=class_.baseClass}return ptr}function getInheritedInstance(class_,ptr){ptr=getBasestPointer(class_,ptr);return registeredInstances[ptr]}function makeClassHandle(prototype,record){if(!record.ptrType||!record.ptr){throwInternalError("makeClassHandle requires ptr and ptrType")}var hasSmartPtrType=!!record.smartPtrType;var hasSmartPtr=!!record.smartPtr;if(hasSmartPtrType!==hasSmartPtr){throwInternalError("Both smartPtrType and smartPtr must be specified")}record.count={value:1};return attachFinalizer(Object.create(prototype,{$$:{value:record}}))}function RegisteredPointer_fromWireType(ptr){var rawPointer=this.getPointee(ptr);if(!rawPointer){this.destructor(ptr);return null}var registeredInstance=getInheritedInstance(this.registeredClass,rawPointer);if(undefined!==registeredInstance){if(0===registeredInstance.$$.count.value){registeredInstance.$$.ptr=rawPointer;registeredInstance.$$.smartPtr=ptr;return registeredInstance["clone"]()}else{var rv=registeredInstance["clone"]();this.destructor(ptr);return rv}}function makeDefaultHandle(){if(this.isSmartPointer){return makeClassHandle(this.registeredClass.instancePrototype,{ptrType:this.pointeeType,ptr:rawPointer,smartPtrType:this,smartPtr:ptr})}else{return makeClassHandle(this.registeredClass.instancePrototype,{ptrType:this,ptr:ptr})}}var actualType=this.registeredClass.getActualType(rawPointer);var registeredPointerRecord=registeredPointers[actualType];if(!registeredPointerRecord){return makeDefaultHandle.call(this)}var toType;if(this.isConst){toType=registeredPointerRecord.constPointerType}else{toType=registeredPointerRecord.pointerType}var dp=downcastPointer(rawPointer,this.registeredClass,toType.registeredClass);if(dp===null){return makeDefaultHandle.call(this)}if(this.isSmartPointer){return makeClassHandle(toType.registeredClass.instancePrototype,{ptrType:toType,ptr:dp,smartPtrType:this,smartPtr:ptr})}else{return makeClassHandle(toType.registeredClass.instancePrototype,{ptrType:toType,ptr:dp})}}function attachFinalizer(handle){if("undefined"===typeof FinalizationRegistry){attachFinalizer=handle=>handle;return handle}finalizationRegistry=new FinalizationRegistry(info=>{console.warn(info.leakWarning.stack.replace(/^Error: /,""));releaseClassHandle(info.$$)});attachFinalizer=handle=>{var $$=handle.$$;var hasSmartPtr=!!$$.smartPtr;if(hasSmartPtr){var info={$$:$$};var cls=$$.ptrType.registeredClass;info.leakWarning=new Error("Embind found a leaked C++ instance "+cls.name+" <0x"+$$.ptr.toString(16)+">.\n"+"We'll free it automatically in this case, but this functionality is not reliable across various environments.\n"+"Make sure to invoke .delete() manually once you're done with the instance instead.\n"+"Originally allocated");if("captureStackTrace"in Error){Error.captureStackTrace(info.leakWarning,RegisteredPointer_fromWireType)}finalizationRegistry.register(handle,info,handle)}return handle};detachFinalizer=handle=>finalizationRegistry.unregister(handle);return attachFinalizer(handle)}function ClassHandle_clone(){if(!this.$$.ptr){throwInstanceAlreadyDeleted(this)}if(this.$$.preservePointerOnDelete){this.$$.count.value+=1;return this}else{var clone=attachFinalizer(Object.create(Object.getPrototypeOf(this),{$$:{value:shallowCopyInternalPointer(this.$$)}}));clone.$$.count.value+=1;clone.$$.deleteScheduled=false;return clone}}function ClassHandle_delete(){if(!this.$$.ptr){throwInstanceAlreadyDeleted(this)}if(this.$$.deleteScheduled&&!this.$$.preservePointerOnDelete){throwBindingError("Object already scheduled for deletion")}detachFinalizer(this);releaseClassHandle(this.$$);if(!this.$$.preservePointerOnDelete){this.$$.smartPtr=undefined;this.$$.ptr=undefined}}function ClassHandle_isDeleted(){return!this.$$.ptr}function ClassHandle_deleteLater(){if(!this.$$.ptr){throwInstanceAlreadyDeleted(this)}if(this.$$.deleteScheduled&&!this.$$.preservePointerOnDelete){throwBindingError("Object already scheduled for deletion")}deletionQueue.push(this);if(deletionQueue.length===1&&delayFunction){delayFunction(flushPendingDeletes)}this.$$.deleteScheduled=true;return this}function init_ClassHandle(){ClassHandle.prototype["isAliasOf"]=ClassHandle_isAliasOf;ClassHandle.prototype["clone"]=ClassHandle_clone;ClassHandle.prototype["delete"]=ClassHandle_delete;ClassHandle.prototype["isDeleted"]=ClassHandle_isDeleted;ClassHandle.prototype["deleteLater"]=ClassHandle_deleteLater}function ClassHandle(){}function ensureOverloadTable(proto,methodName,humanName){if(undefined===proto[methodName].overloadTable){var prevFunc=proto[methodName];proto[methodName]=function(){if(!proto[methodName].overloadTable.hasOwnProperty(arguments.length)){throwBindingError("Function '"+humanName+"' called with an invalid number of arguments ("+arguments.length+") - expects one of ("+proto[methodName].overloadTable+")!")}return proto[methodName].overloadTable[arguments.length].apply(this,arguments)};proto[methodName].overloadTable=[];proto[methodName].overloadTable[prevFunc.argCount]=prevFunc}}function exposePublicSymbol(name,value,numArguments){if(Module.hasOwnProperty(name)){if(undefined===numArguments||undefined!==Module[name].overloadTable&&undefined!==Module[name].overloadTable[numArguments]){throwBindingError("Cannot register public name '"+name+"' twice")}ensureOverloadTable(Module,name,name);if(Module.hasOwnProperty(numArguments)){throwBindingError("Cannot register multiple overloads of a function with the same number of arguments ("+numArguments+")!")}Module[name].overloadTable[numArguments]=value}else{Module[name]=value;if(undefined!==numArguments){Module[name].numArguments=numArguments}}}function RegisteredClass(name,constructor,instancePrototype,rawDestructor,baseClass,getActualType,upcast,downcast){this.name=name;this.constructor=constructor;this.instancePrototype=instancePrototype;this.rawDestructor=rawDestructor;this.baseClass=baseClass;this.getActualType=getActualType;this.upcast=upcast;this.downcast=downcast;this.pureVirtualFunctions=[]}function upcastPointer(ptr,ptrClass,desiredClass){while(ptrClass!==desiredClass){if(!ptrClass.upcast){throwBindingError("Expected null or instance of "+desiredClass.name+", got an instance of "+ptrClass.name)}ptr=ptrClass.upcast(ptr);ptrClass=ptrClass.baseClass}return ptr}function constNoSmartPtrRawPointerToWireType(destructors,handle){if(handle===null){if(this.isReference){throwBindingError("null is not a valid "+this.name)}return 0}if(!handle.$$){throwBindingError('Cannot pass "'+embindRepr(handle)+'" as a '+this.name)}if(!handle.$$.ptr){throwBindingError("Cannot pass deleted object as a pointer of type "+this.name)}var handleClass=handle.$$.ptrType.registeredClass;var ptr=upcastPointer(handle.$$.ptr,handleClass,this.registeredClass);return ptr}function genericPointerToWireType(destructors,handle){var ptr;if(handle===null){if(this.isReference){throwBindingError("null is not a valid "+this.name)}if(this.isSmartPointer){ptr=this.rawConstructor();if(destructors!==null){destructors.push(this.rawDestructor,ptr)}return ptr}else{return 0}}if(!handle.$$){throwBindingError('Cannot pass "'+embindRepr(handle)+'" as a '+this.name)}if(!handle.$$.ptr){throwBindingError("Cannot pass deleted object as a pointer of type "+this.name)}if(!this.isConst&&handle.$$.ptrType.isConst){throwBindingError("Cannot convert argument of type "+(handle.$$.smartPtrType?handle.$$.smartPtrType.name:handle.$$.ptrType.name)+" to parameter type "+this.name)}var handleClass=handle.$$.ptrType.registeredClass;ptr=upcastPointer(handle.$$.ptr,handleClass,this.registeredClass);if(this.isSmartPointer){if(undefined===handle.$$.smartPtr){throwBindingError("Passing raw pointer to smart pointer is illegal")}switch(this.sharingPolicy){case 0:if(handle.$$.smartPtrType===this){ptr=handle.$$.smartPtr}else{throwBindingError("Cannot convert argument of type "+(handle.$$.smartPtrType?handle.$$.smartPtrType.name:handle.$$.ptrType.name)+" to parameter type "+this.name)}break;case 1:ptr=handle.$$.smartPtr;break;case 2:if(handle.$$.smartPtrType===this){ptr=handle.$$.smartPtr}else{var clonedHandle=handle["clone"]();ptr=this.rawShare(ptr,Emval.toHandle(function(){clonedHandle["delete"]()}));if(destructors!==null){destructors.push(this.rawDestructor,ptr)}}break;default:throwBindingError("Unsupporting sharing policy")}}return ptr}function nonConstNoSmartPtrRawPointerToWireType(destructors,handle){if(handle===null){if(this.isReference){throwBindingError("null is not a valid "+this.name)}return 0}if(!handle.$$){throwBindingError('Cannot pass "'+embindRepr(handle)+'" as a '+this.name)}if(!handle.$$.ptr){throwBindingError("Cannot pass deleted object as a pointer of type "+this.name)}if(handle.$$.ptrType.isConst){throwBindingError("Cannot convert argument of type "+handle.$$.ptrType.name+" to parameter type "+this.name)}var handleClass=handle.$$.ptrType.registeredClass;var ptr=upcastPointer(handle.$$.ptr,handleClass,this.registeredClass);return ptr}function simpleReadValueFromPointer(pointer){return this["fromWireType"](HEAP32[pointer>>2])}function RegisteredPointer_getPointee(ptr){if(this.rawGetPointee){ptr=this.rawGetPointee(ptr)}return ptr}function RegisteredPointer_destructor(ptr){if(this.rawDestructor){this.rawDestructor(ptr)}}function RegisteredPointer_deleteObject(handle){if(handle!==null){handle["delete"]()}}function init_RegisteredPointer(){RegisteredPointer.prototype.getPointee=RegisteredPointer_getPointee;RegisteredPointer.prototype.destructor=RegisteredPointer_destructor;RegisteredPointer.prototype["argPackAdvance"]=8;RegisteredPointer.prototype["readValueFromPointer"]=simpleReadValueFromPointer;RegisteredPointer.prototype["deleteObject"]=RegisteredPointer_deleteObject;RegisteredPointer.prototype["fromWireType"]=RegisteredPointer_fromWireType}function RegisteredPointer(name,registeredClass,isReference,isConst,isSmartPointer,pointeeType,sharingPolicy,rawGetPointee,rawConstructor,rawShare,rawDestructor){this.name=name;this.registeredClass=registeredClass;this.isReference=isReference;this.isConst=isConst;this.isSmartPointer=isSmartPointer;this.pointeeType=pointeeType;this.sharingPolicy=sharingPolicy;this.rawGetPointee=rawGetPointee;this.rawConstructor=rawConstructor;this.rawShare=rawShare;this.rawDestructor=rawDestructor;if(!isSmartPointer&&registeredClass.baseClass===undefined){if(isConst){this["toWireType"]=constNoSmartPtrRawPointerToWireType;this.destructorFunction=null}else{this["toWireType"]=nonConstNoSmartPtrRawPointerToWireType;this.destructorFunction=null}}else{this["toWireType"]=genericPointerToWireType}}function replacePublicSymbol(name,value,numArguments){if(!Module.hasOwnProperty(name)){throwInternalError("Replacing nonexistant public symbol")}if(undefined!==Module[name].overloadTable&&undefined!==numArguments){Module[name].overloadTable[numArguments]=value}else{Module[name]=value;Module[name].argCount=numArguments}}var wasmTableMirror=[];function getWasmTableEntry(funcPtr){var func=wasmTableMirror[funcPtr];if(!func){if(funcPtr>=wasmTableMirror.length)wasmTableMirror.length=funcPtr+1;wasmTableMirror[funcPtr]=func=wasmTable.get(funcPtr)}assert(wasmTable.get(funcPtr)==func,"JavaScript-side Wasm function table mirror is out of date!");return func}function embind__requireFunction(signature,rawFunction){signature=readLatin1String(signature);function makeDynCaller(){return getWasmTableEntry(rawFunction)}var fp=makeDynCaller();if(typeof fp!="function"){throwBindingError("unknown function pointer with signature "+signature+": "+rawFunction)}return fp}var UnboundTypeError=undefined;function getTypeName(type){var ptr=___getTypeName(type);var rv=readLatin1String(ptr);_free(ptr);return rv}function throwUnboundTypeError(message,types){var unboundTypes=[];var seen={};function visit(type){if(seen[type]){return}if(registeredTypes[type]){return}if(typeDependencies[type]){typeDependencies[type].forEach(visit);return}unboundTypes.push(type);seen[type]=true}types.forEach(visit);throw new UnboundTypeError(message+": "+unboundTypes.map(getTypeName).join([", "]))}function __embind_register_class(rawType,rawPointerType,rawConstPointerType,baseClassRawType,getActualTypeSignature,getActualType,upcastSignature,upcast,downcastSignature,downcast,name,destructorSignature,rawDestructor){name=readLatin1String(name);getActualType=embind__requireFunction(getActualTypeSignature,getActualType);if(upcast){upcast=embind__requireFunction(upcastSignature,upcast)}if(downcast){downcast=embind__requireFunction(downcastSignature,downcast)}rawDestructor=embind__requireFunction(destructorSignature,rawDestructor);var legalFunctionName=makeLegalFunctionName(name);exposePublicSymbol(legalFunctionName,function(){throwUnboundTypeError("Cannot construct "+name+" due to unbound types",[baseClassRawType])});whenDependentTypesAreResolved([rawType,rawPointerType,rawConstPointerType],baseClassRawType?[baseClassRawType]:[],function(base){base=base[0];var baseClass;var basePrototype;if(baseClassRawType){baseClass=base.registeredClass;basePrototype=baseClass.instancePrototype}else{basePrototype=ClassHandle.prototype}var constructor=createNamedFunction(legalFunctionName,function(){if(Object.getPrototypeOf(this)!==instancePrototype){throw new BindingError("Use 'new' to construct "+name)}if(undefined===registeredClass.constructor_body){throw new BindingError(name+" has no accessible constructor")}var body=registeredClass.constructor_body[arguments.length];if(undefined===body){throw new BindingError("Tried to invoke ctor of "+name+" with invalid number of parameters ("+arguments.length+") - expected ("+Object.keys(registeredClass.constructor_body).toString()+") parameters instead!")}return body.apply(this,arguments)});var instancePrototype=Object.create(basePrototype,{constructor:{value:constructor}});constructor.prototype=instancePrototype;var registeredClass=new RegisteredClass(name,constructor,instancePrototype,rawDestructor,baseClass,getActualType,upcast,downcast);var referenceConverter=new RegisteredPointer(name,registeredClass,true,false,false);var pointerConverter=new RegisteredPointer(name+"*",registeredClass,false,false,false);var constPointerConverter=new RegisteredPointer(name+" const*",registeredClass,false,true,false);registeredPointers[rawType]={pointerType:pointerConverter,constPointerType:constPointerConverter};replacePublicSymbol(legalFunctionName,constructor);return[referenceConverter,pointerConverter,constPointerConverter]})}function heap32VectorToArray(count,firstElement){var array=[];for(var i=0;i<count;i++){array.push(HEAPU32[firstElement+i*4>>2])}return array}function runDestructors(destructors){while(destructors.length){var ptr=destructors.pop();var del=destructors.pop();del(ptr)}}function craftInvokerFunction(humanName,argTypes,classType,cppInvokerFunc,cppTargetFunc){var argCount=argTypes.length;if(argCount<2){throwBindingError("argTypes array size mismatch! Must at least get return value and 'this' types!")}var isClassMethodFunc=argTypes[1]!==null&&classType!==null;var needsDestructorStack=false;for(var i=1;i<argTypes.length;++i){if(argTypes[i]!==null&&argTypes[i].destructorFunction===undefined){needsDestructorStack=true;break}}var returns=argTypes[0].name!=="void";var expectedArgCount=argCount-2;var argsWired=new Array(expectedArgCount);var invokerFuncArgs=[];var destructors=[];return function(){if(arguments.length!==expectedArgCount){throwBindingError("function "+humanName+" called with "+arguments.length+" arguments, expected "+expectedArgCount+" args!")}destructors.length=0;var thisWired;invokerFuncArgs.length=isClassMethodFunc?2:1;invokerFuncArgs[0]=cppTargetFunc;if(isClassMethodFunc){thisWired=argTypes[1]["toWireType"](destructors,this);invokerFuncArgs[1]=thisWired}for(var i=0;i<expectedArgCount;++i){argsWired[i]=argTypes[i+2]["toWireType"](destructors,arguments[i]);invokerFuncArgs.push(argsWired[i])}var rv=cppInvokerFunc.apply(null,invokerFuncArgs);function onDone(rv){if(needsDestructorStack){runDestructors(destructors)}else{for(var i=isClassMethodFunc?1:2;i<argTypes.length;i++){var param=i===1?thisWired:argsWired[i-2];if(argTypes[i].destructorFunction!==null){argTypes[i].destructorFunction(param)}}}if(returns){return argTypes[0]["fromWireType"](rv)}}return onDone(rv)}}function __embind_register_class_constructor(rawClassType,argCount,rawArgTypesAddr,invokerSignature,invoker,rawConstructor){assert(argCount>0);var rawArgTypes=heap32VectorToArray(argCount,rawArgTypesAddr);invoker=embind__requireFunction(invokerSignature,invoker);whenDependentTypesAreResolved([],[rawClassType],function(classType){classType=classType[0];var humanName="constructor "+classType.name;if(undefined===classType.registeredClass.constructor_body){classType.registeredClass.constructor_body=[]}if(undefined!==classType.registeredClass.constructor_body[argCount-1]){throw new BindingError("Cannot register multiple constructors with identical number of parameters ("+(argCount-1)+") for class '"+classType.name+"'! Overload resolution is currently only performed using the parameter count, not actual type info!")}classType.registeredClass.constructor_body[argCount-1]=()=>{throwUnboundTypeError("Cannot construct "+classType.name+" due to unbound types",rawArgTypes)};whenDependentTypesAreResolved([],rawArgTypes,function(argTypes){argTypes.splice(1,0,null);classType.registeredClass.constructor_body[argCount-1]=craftInvokerFunction(humanName,argTypes,null,invoker,rawConstructor);return[]});return[]})}function __embind_register_class_function(rawClassType,methodName,argCount,rawArgTypesAddr,invokerSignature,rawInvoker,context,isPureVirtual){var rawArgTypes=heap32VectorToArray(argCount,rawArgTypesAddr);methodName=readLatin1String(methodName);rawInvoker=embind__requireFunction(invokerSignature,rawInvoker);whenDependentTypesAreResolved([],[rawClassType],function(classType){classType=classType[0];var humanName=classType.name+"."+methodName;if(methodName.startsWith("@@")){methodName=Symbol[methodName.substring(2)]}if(isPureVirtual){classType.registeredClass.pureVirtualFunctions.push(methodName)}function unboundTypesHandler(){throwUnboundTypeError("Cannot call "+humanName+" due to unbound types",rawArgTypes)}var proto=classType.registeredClass.instancePrototype;var method=proto[methodName];if(undefined===method||undefined===method.overloadTable&&method.className!==classType.name&&method.argCount===argCount-2){unboundTypesHandler.argCount=argCount-2;unboundTypesHandler.className=classType.name;proto[methodName]=unboundTypesHandler}else{ensureOverloadTable(proto,methodName,humanName);proto[methodName].overloadTable[argCount-2]=unboundTypesHandler}whenDependentTypesAreResolved([],rawArgTypes,function(argTypes){var memberFunction=craftInvokerFunction(humanName,argTypes,classType,rawInvoker,context);if(undefined===proto[methodName].overloadTable){memberFunction.argCount=argCount-2;proto[methodName]=memberFunction}else{proto[methodName].overloadTable[argCount-2]=memberFunction}return[]});return[]})}function validateThis(this_,classType,humanName){if(!(this_ instanceof Object)){throwBindingError(humanName+' with invalid "this": '+this_)}if(!(this_ instanceof classType.registeredClass.constructor)){throwBindingError(humanName+' incompatible with "this" of type '+this_.constructor.name)}if(!this_.$$.ptr){throwBindingError("cannot call emscripten binding method "+humanName+" on deleted object")}return upcastPointer(this_.$$.ptr,this_.$$.ptrType.registeredClass,classType.registeredClass)}function __embind_register_class_property(classType,fieldName,getterReturnType,getterSignature,getter,getterContext,setterArgumentType,setterSignature,setter,setterContext){fieldName=readLatin1String(fieldName);getter=embind__requireFunction(getterSignature,getter);whenDependentTypesAreResolved([],[classType],function(classType){classType=classType[0];var humanName=classType.name+"."+fieldName;var desc={get:function(){throwUnboundTypeError("Cannot access "+humanName+" due to unbound types",[getterReturnType,setterArgumentType])},enumerable:true,configurable:true};if(setter){desc.set=()=>{throwUnboundTypeError("Cannot access "+humanName+" due to unbound types",[getterReturnType,setterArgumentType])}}else{desc.set=v=>{throwBindingError(humanName+" is a read-only property")}}Object.defineProperty(classType.registeredClass.instancePrototype,fieldName,desc);whenDependentTypesAreResolved([],setter?[getterReturnType,setterArgumentType]:[getterReturnType],function(types){var getterReturnType=types[0];var desc={get:function(){var ptr=validateThis(this,classType,humanName+" getter");return getterReturnType["fromWireType"](getter(getterContext,ptr))},enumerable:true};if(setter){setter=embind__requireFunction(setterSignature,setter);var setterArgumentType=types[1];desc.set=function(v){var ptr=validateThis(this,classType,humanName+" setter");var destructors=[];setter(setterContext,ptr,setterArgumentType["toWireType"](destructors,v));runDestructors(destructors)}}Object.defineProperty(classType.registeredClass.instancePrototype,fieldName,desc);return[]});return[]})}var emval_free_list=[];var emval_handle_array=[{},{value:undefined},{value:null},{value:true},{value:false}];function __emval_decref(handle){if(handle>4&&0===--emval_handle_array[handle].refcount){emval_handle_array[handle]=undefined;emval_free_list.push(handle)}}function count_emval_handles(){var count=0;for(var i=5;i<emval_handle_array.length;++i){if(emval_handle_array[i]!==undefined){++count}}return count}function get_first_emval(){for(var i=5;i<emval_handle_array.length;++i){if(emval_handle_array[i]!==undefined){return emval_handle_array[i]}}return null}function init_emval(){Module["count_emval_handles"]=count_emval_handles;Module["get_first_emval"]=get_first_emval}var Emval={toValue:handle=>{if(!handle){throwBindingError("Cannot use deleted val. handle = "+handle)}return emval_handle_array[handle].value},toHandle:value=>{switch(value){case undefined:return 1;case null:return 2;case true:return 3;case false:return 4;default:{var handle=emval_free_list.length?emval_free_list.pop():emval_handle_array.length;emval_handle_array[handle]={refcount:1,value:value};return handle}}}};function __embind_register_emval(rawType,name){name=readLatin1String(name);registerType(rawType,{name:name,"fromWireType":function(handle){var rv=Emval.toValue(handle);__emval_decref(handle);return rv},"toWireType":function(destructors,value){return Emval.toHandle(value)},"argPackAdvance":8,"readValueFromPointer":simpleReadValueFromPointer,destructorFunction:null})}function enumReadValueFromPointer(name,shift,signed){switch(shift){case 0:return function(pointer){var heap=signed?HEAP8:HEAPU8;return this["fromWireType"](heap[pointer])};case 1:return function(pointer){var heap=signed?HEAP16:HEAPU16;return this["fromWireType"](heap[pointer>>1])};case 2:return function(pointer){var heap=signed?HEAP32:HEAPU32;return this["fromWireType"](heap[pointer>>2])};default:throw new TypeError("Unknown integer type: "+name)}}function __embind_register_enum(rawType,name,size,isSigned){var shift=getShiftFromSize(size);name=readLatin1String(name);function ctor(){}ctor.values={};registerType(rawType,{name:name,constructor:ctor,"fromWireType":function(c){return this.constructor.values[c]},"toWireType":function(destructors,c){return c.value},"argPackAdvance":8,"readValueFromPointer":enumReadValueFromPointer(name,shift,isSigned),destructorFunction:null});exposePublicSymbol(name,ctor)}function requireRegisteredType(rawType,humanName){var impl=registeredTypes[rawType];if(undefined===impl){throwBindingError(humanName+" has unknown type "+getTypeName(rawType))}return impl}function __embind_register_enum_value(rawEnumType,name,enumValue){var enumType=requireRegisteredType(rawEnumType,"enum");name=readLatin1String(name);var Enum=enumType.constructor;var Value=Object.create(enumType.constructor.prototype,{value:{value:enumValue},constructor:{value:createNamedFunction(enumType.name+"_"+name,function(){})}});Enum.values[enumValue]=Value;Enum[name]=Value}function floatReadValueFromPointer(name,shift){switch(shift){case 2:return function(pointer){return this["fromWireType"](HEAPF32[pointer>>2])};case 3:return function(pointer){return this["fromWireType"](HEAPF64[pointer>>3])};default:throw new TypeError("Unknown float type: "+name)}}function __embind_register_float(rawType,name,size){var shift=getShiftFromSize(size);name=readLatin1String(name);registerType(rawType,{name:name,"fromWireType":function(value){return value},"toWireType":function(destructors,value){if(typeof value!="number"&&typeof value!="boolean"){throw new TypeError('Cannot convert "'+embindRepr(value)+'" to '+this.name)}return value},"argPackAdvance":8,"readValueFromPointer":floatReadValueFromPointer(name,shift),destructorFunction:null})}function __embind_register_integer(primitiveType,name,size,minRange,maxRange){name=readLatin1String(name);if(maxRange===-1){maxRange=4294967295}var shift=getShiftFromSize(size);var fromWireType=value=>value;if(minRange===0){var bitshift=32-8*size;fromWireType=value=>value<<bitshift>>>bitshift}var isUnsignedType=name.includes("unsigned");var checkAssertions=(value,toTypeName)=>{if(typeof value!="number"&&typeof value!="boolean"){throw new TypeError('Cannot convert "'+embindRepr(value)+'" to '+toTypeName)}if(value<minRange||value>maxRange){throw new TypeError('Passing a number "'+embindRepr(value)+'" from JS side to C/C++ side to an argument of type "'+name+'", which is outside the valid range ['+minRange+", "+maxRange+"]!")}};var toWireType;if(isUnsignedType){toWireType=function(destructors,value){checkAssertions(value,this.name);return value>>>0}}else{toWireType=function(destructors,value){checkAssertions(value,this.name);return value}}registerType(primitiveType,{name:name,"fromWireType":fromWireType,"toWireType":toWireType,"argPackAdvance":8,"readValueFromPointer":integerReadValueFromPointer(name,shift,minRange!==0),destructorFunction:null})}function __embind_register_memory_view(rawType,dataTypeIndex,name){var typeMapping=[Int8Array,Uint8Array,Int16Array,Uint16Array,Int32Array,Uint32Array,Float32Array,Float64Array,BigInt64Array,BigUint64Array];var TA=typeMapping[dataTypeIndex];function decodeMemoryView(handle){handle=handle>>2;var heap=HEAPU32;var size=heap[handle];var data=heap[handle+1];return new TA(buffer,data,size)}name=readLatin1String(name);registerType(rawType,{name:name,"fromWireType":decodeMemoryView,"argPackAdvance":8,"readValueFromPointer":decodeMemoryView},{ignoreDuplicateRegistrations:true})}function __embind_register_std_string(rawType,name){name=readLatin1String(name);var stdStringIsUTF8=name==="std::string";registerType(rawType,{name:name,"fromWireType":function(value){var length=HEAPU32[value>>2];var payload=value+4;var str;if(stdStringIsUTF8){var decodeStartPtr=payload;for(var i=0;i<=length;++i){var currentBytePtr=payload+i;if(i==length||HEAPU8[currentBytePtr]==0){var maxRead=currentBytePtr-decodeStartPtr;var stringSegment=UTF8ToString(decodeStartPtr,maxRead);if(str===undefined){str=stringSegment}else{str+=String.fromCharCode(0);str+=stringSegment}decodeStartPtr=currentBytePtr+1}}}else{var a=new Array(length);for(var i=0;i<length;++i){a[i]=String.fromCharCode(HEAPU8[payload+i])}str=a.join("")}_free(value);return str},"toWireType":function(destructors,value){if(value instanceof ArrayBuffer){value=new Uint8Array(value)}var length;var valueIsOfTypeString=typeof value=="string";if(!(valueIsOfTypeString||value instanceof Uint8Array||value instanceof Uint8ClampedArray||value instanceof Int8Array)){throwBindingError("Cannot pass non-string to std::string")}if(stdStringIsUTF8&&valueIsOfTypeString){length=lengthBytesUTF8(value)}else{length=value.length}var base=_malloc(4+length+1);var ptr=base+4;HEAPU32[base>>2]=length;if(stdStringIsUTF8&&valueIsOfTypeString){stringToUTF8(value,ptr,length+1)}else{if(valueIsOfTypeString){for(var i=0;i<length;++i){var charCode=value.charCodeAt(i);if(charCode>255){_free(ptr);throwBindingError("String has UTF-16 code units that do not fit in 8 bits")}HEAPU8[ptr+i]=charCode}}else{for(var i=0;i<length;++i){HEAPU8[ptr+i]=value[i]}}}if(destructors!==null){destructors.push(_free,base)}return base},"argPackAdvance":8,"readValueFromPointer":simpleReadValueFromPointer,destructorFunction:function(ptr){_free(ptr)}})}var UTF16Decoder=typeof TextDecoder!="undefined"?new TextDecoder("utf-16le"):undefined;function UTF16ToString(ptr,maxBytesToRead){assert(ptr%2==0,"Pointer passed to UTF16ToString must be aligned to two bytes!");var endPtr=ptr;var idx=endPtr>>1;var maxIdx=idx+maxBytesToRead/2;while(!(idx>=maxIdx)&&HEAPU16[idx])++idx;endPtr=idx<<1;if(endPtr-ptr>32&&UTF16Decoder){return UTF16Decoder.decode(HEAPU8.subarray(ptr,endPtr))}else{var str="";for(var i=0;!(i>=maxBytesToRead/2);++i){var codeUnit=HEAP16[ptr+i*2>>1];if(codeUnit==0)break;str+=String.fromCharCode(codeUnit)}return str}}function stringToUTF16(str,outPtr,maxBytesToWrite){assert(outPtr%2==0,"Pointer passed to stringToUTF16 must be aligned to two bytes!");assert(typeof maxBytesToWrite=="number","stringToUTF16(str, outPtr, maxBytesToWrite) is missing the third parameter that specifies the length of the output buffer!");if(maxBytesToWrite===undefined){maxBytesToWrite=2147483647}if(maxBytesToWrite<2)return 0;maxBytesToWrite-=2;var startPtr=outPtr;var numCharsToWrite=maxBytesToWrite<str.length*2?maxBytesToWrite/2:str.length;for(var i=0;i<numCharsToWrite;++i){var codeUnit=str.charCodeAt(i);HEAP16[outPtr>>1]=codeUnit;outPtr+=2}HEAP16[outPtr>>1]=0;return outPtr-startPtr}function lengthBytesUTF16(str){return str.length*2}function UTF32ToString(ptr,maxBytesToRead){assert(ptr%4==0,"Pointer passed to UTF32ToString must be aligned to four bytes!");var i=0;var str="";while(!(i>=maxBytesToRead/4)){var utf32=HEAP32[ptr+i*4>>2];if(utf32==0)break;++i;if(utf32>=65536){var ch=utf32-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}else{str+=String.fromCharCode(utf32)}}return str}function stringToUTF32(str,outPtr,maxBytesToWrite){assert(outPtr%4==0,"Pointer passed to stringToUTF32 must be aligned to four bytes!");assert(typeof maxBytesToWrite=="number","stringToUTF32(str, outPtr, maxBytesToWrite) is missing the third parameter that specifies the length of the output buffer!");if(maxBytesToWrite===undefined){maxBytesToWrite=2147483647}if(maxBytesToWrite<4)return 0;var startPtr=outPtr;var endPtr=startPtr+maxBytesToWrite-4;for(var i=0;i<str.length;++i){var codeUnit=str.charCodeAt(i);if(codeUnit>=55296&&codeUnit<=57343){var trailSurrogate=str.charCodeAt(++i);codeUnit=65536+((codeUnit&1023)<<10)|trailSurrogate&1023}HEAP32[outPtr>>2]=codeUnit;outPtr+=4;if(outPtr+4>endPtr)break}HEAP32[outPtr>>2]=0;return outPtr-startPtr}function lengthBytesUTF32(str){var len=0;for(var i=0;i<str.length;++i){var codeUnit=str.charCodeAt(i);if(codeUnit>=55296&&codeUnit<=57343)++i;len+=4}return len}function __embind_register_std_wstring(rawType,charSize,name){name=readLatin1String(name);var decodeString,encodeString,getHeap,lengthBytesUTF,shift;if(charSize===2){decodeString=UTF16ToString;encodeString=stringToUTF16;lengthBytesUTF=lengthBytesUTF16;getHeap=()=>HEAPU16;shift=1}else if(charSize===4){decodeString=UTF32ToString;encodeString=stringToUTF32;lengthBytesUTF=lengthBytesUTF32;getHeap=()=>HEAPU32;shift=2}registerType(rawType,{name:name,"fromWireType":function(value){var length=HEAPU32[value>>2];var HEAP=getHeap();var str;var decodeStartPtr=value+4;for(var i=0;i<=length;++i){var currentBytePtr=value+4+i*charSize;if(i==length||HEAP[currentBytePtr>>shift]==0){var maxReadBytes=currentBytePtr-decodeStartPtr;var stringSegment=decodeString(decodeStartPtr,maxReadBytes);if(str===undefined){str=stringSegment}else{str+=String.fromCharCode(0);str+=stringSegment}decodeStartPtr=currentBytePtr+charSize}}_free(value);return str},"toWireType":function(destructors,value){if(!(typeof value=="string")){throwBindingError("Cannot pass non-string to C++ string type "+name)}var length=lengthBytesUTF(value);var ptr=_malloc(4+length+charSize);HEAPU32[ptr>>2]=length>>shift;encodeString(value,ptr+4,length+charSize);if(destructors!==null){destructors.push(_free,ptr)}return ptr},"argPackAdvance":8,"readValueFromPointer":simpleReadValueFromPointer,destructorFunction:function(ptr){_free(ptr)}})}function __embind_register_void(rawType,name){name=readLatin1String(name);registerType(rawType,{isVoid:true,name:name,"argPackAdvance":0,"fromWireType":function(){return undefined},"toWireType":function(destructors,o){return undefined}})}function _abort(){abort("native code called abort()")}var readAsmConstArgsArray=[];function readAsmConstArgs(sigPtr,buf){assert(Array.isArray(readAsmConstArgsArray));assert(buf%16==0);readAsmConstArgsArray.length=0;var ch;buf>>=2;while(ch=HEAPU8[sigPtr++]){var chr=String.fromCharCode(ch);var validChars=["d","f","i"];validChars.push("j");assert(validChars.includes(chr),"Invalid character "+ch+'("'+chr+'") in readAsmConstArgs! Use only ['+validChars+'], and do not specify "v" for void return argument.');buf+=ch!=105&buf;readAsmConstArgsArray.push(ch==105?HEAP32[buf]:(ch==106?HEAP64:HEAPF64)[buf++>>1]);++buf}return readAsmConstArgsArray}function _emscripten_asm_const_int(code,sigPtr,argbuf){var args=readAsmConstArgs(sigPtr,argbuf);if(!ASM_CONSTS.hasOwnProperty(code))abort("No EM_ASM constant found at address "+code);return ASM_CONSTS[code].apply(null,args)}function _emscripten_memcpy_big(dest,src,num){HEAPU8.copyWithin(dest,src,src+num)}function getHeapMax(){return 2147483648}function emscripten_realloc_buffer(size){try{wasmMemory.grow(size-buffer.byteLength+65535>>>16);updateGlobalBufferAndViews(wasmMemory.buffer);return 1}catch(e){err("emscripten_realloc_buffer: Attempted to grow heap from "+buffer.byteLength+" bytes to "+size+" bytes, but got error: "+e)}}function _emscripten_resize_heap(requestedSize){var oldSize=HEAPU8.length;requestedSize=requestedSize>>>0;assert(requestedSize>oldSize);var maxHeapSize=getHeapMax();if(requestedSize>maxHeapSize){err("Cannot enlarge memory, asked to go up to "+requestedSize+" bytes, but the limit is "+maxHeapSize+" bytes!");return false}let alignUp=(x,multiple)=>x+(multiple-x%multiple)%multiple;for(var cutDown=1;cutDown<=4;cutDown*=2){var overGrownHeapSize=oldSize*(1+.2/cutDown);overGrownHeapSize=Math.min(overGrownHeapSize,requestedSize+100663296);var newSize=Math.min(maxHeapSize,alignUp(Math.max(requestedSize,overGrownHeapSize),65536));var replacement=emscripten_realloc_buffer(newSize);if(replacement){return true}}err("Failed to grow the heap from "+oldSize+" bytes to "+newSize+" bytes, not enough memory!");return false}var SYSCALLS={varargs:undefined,get:function(){assert(SYSCALLS.varargs!=undefined);SYSCALLS.varargs+=4;var ret=HEAP32[SYSCALLS.varargs-4>>2];return ret},getStr:function(ptr){var ret=UTF8ToString(ptr);return ret}};function _fd_close(fd){abort("fd_close called without SYSCALLS_REQUIRE_FILESYSTEM")}var MAX_INT53=9007199254740992;var MIN_INT53=-9007199254740992;function _fd_seek(fd,offset,whence,newOffset){return 70}var printCharBuffers=[null,[],[]];function printChar(stream,curr){var buffer=printCharBuffers[stream];assert(buffer);if(curr===0||curr===10){(stream===1?out:err)(UTF8ArrayToString(buffer,0));buffer.length=0}else{buffer.push(curr)}}function flush_NO_FILESYSTEM(){_fflush(0);if(printCharBuffers[1].length)printChar(1,10);if(printCharBuffers[2].length)printChar(2,10)}function _fd_write(fd,iov,iovcnt,pnum){var num=0;for(var i=0;i<iovcnt;i++){var ptr=HEAPU32[iov>>2];var len=HEAPU32[iov+4>>2];iov+=8;for(var j=0;j<len;j++){printChar(fd,HEAPU8[ptr+j])}num+=len}HEAPU32[pnum>>2]=num;return 0}function _getTempRet0(){return getTempRet0()}function uleb128Encode(n,target){assert(n<16384);if(n<128){target.push(n)}else{target.push(n%128|128,n>>7)}}function sigToWasmTypes(sig){var typeNames={"i":"i32","j":"i64","f":"f32","d":"f64","p":"i32"};var type={parameters:[],results:sig[0]=="v"?[]:[typeNames[sig[0]]]};for(var i=1;i<sig.length;++i){assert(sig[i]in typeNames,"invalid signature char: "+sig[i]);type.parameters.push(typeNames[sig[i]])}return type}function convertJsFunctionToWasm(func,sig){if(typeof WebAssembly.Function=="function"){return new WebAssembly.Function(sigToWasmTypes(sig),func)}var typeSectionBody=[1,96];var sigRet=sig.slice(0,1);var sigParam=sig.slice(1);var typeCodes={"i":127,"p":127,"j":126,"f":125,"d":124};uleb128Encode(sigParam.length,typeSectionBody);for(var i=0;i<sigParam.length;++i){assert(sigParam[i]in typeCodes,"invalid signature char: "+sigParam[i]);typeSectionBody.push(typeCodes[sigParam[i]])}if(sigRet=="v"){typeSectionBody.push(0)}else{typeSectionBody.push(1,typeCodes[sigRet])}var bytes=[0,97,115,109,1,0,0,0,1];uleb128Encode(typeSectionBody.length,bytes);bytes.push.apply(bytes,typeSectionBody);bytes.push(2,7,1,1,101,1,102,0,0,7,5,1,1,102,0,0);var module=new WebAssembly.Module(new Uint8Array(bytes));var instance=new WebAssembly.Instance(module,{"e":{"f":func}});var wrappedFunc=instance.exports["f"];return wrappedFunc}function updateTableMap(offset,count){if(functionsInTableMap){for(var i=offset;i<offset+count;i++){var item=getWasmTableEntry(i);if(item){functionsInTableMap.set(item,i)}}}}var functionsInTableMap=undefined;var freeTableIndexes=[];function getEmptyTableSlot(){if(freeTableIndexes.length){return freeTableIndexes.pop()}try{wasmTable.grow(1)}catch(err){if(!(err instanceof RangeError)){throw err}throw"Unable to grow wasm table. Set ALLOW_TABLE_GROWTH."}return wasmTable.length-1}function setWasmTableEntry(idx,func){wasmTable.set(idx,func);wasmTableMirror[idx]=wasmTable.get(idx)}var ALLOC_STACK=1;function writeAsciiToMemory(str,buffer,dontAddNull){for(var i=0;i<str.length;++i){assert(str.charCodeAt(i)===(str.charCodeAt(i)&255));HEAP8[buffer++>>0]=str.charCodeAt(i)}if(!dontAddNull)HEAP8[buffer>>0]=0}function getCFunc(ident){var func=Module["_"+ident];assert(func,"Cannot call unknown function "+ident+", make sure it is exported");return func}function ccall(ident,returnType,argTypes,args,opts){var toC={"string":str=>{var ret=0;if(str!==null&&str!==undefined&&str!==0){var len=(str.length<<2)+1;ret=stackAlloc(len);stringToUTF8(str,ret,len)}return ret},"array":arr=>{var ret=stackAlloc(arr.length);writeArrayToMemory(arr,ret);return ret}};function convertReturnValue(ret){if(returnType==="string"){return UTF8ToString(ret)}if(returnType==="boolean")return Boolean(ret);return ret}var func=getCFunc(ident);var cArgs=[];var stack=0;assert(returnType!=="array",'Return type should not be "array".');if(args){for(var i=0;i<args.length;i++){var converter=toC[argTypes[i]];if(converter){if(stack===0)stack=stackSave();cArgs[i]=converter(args[i])}else{cArgs[i]=args[i]}}}var ret=func.apply(null,cArgs);function onDone(ret){if(stack!==0)stackRestore(stack);return convertReturnValue(ret)}ret=onDone(ret);return ret}embind_init_charCodes();BindingError=Module["BindingError"]=extendError(Error,"BindingError");InternalError=Module["InternalError"]=extendError(Error,"InternalError");init_ClassHandle();init_embind();init_RegisteredPointer();UnboundTypeError=Module["UnboundTypeError"]=extendError(Error,"UnboundTypeError");init_emval();var ASSERTIONS=true;function checkIncomingModuleAPI(){ignoredModuleProp("fetchSettings")}var asmLibraryArg={"__assert_fail":___assert_fail,"__cxa_allocate_exception":___cxa_allocate_exception,"__cxa_begin_catch":___cxa_begin_catch,"__cxa_find_matching_catch_2":___cxa_find_matching_catch_2,"__cxa_find_matching_catch_3":___cxa_find_matching_catch_3,"__cxa_free_exception":___cxa_free_exception,"__cxa_throw":___cxa_throw,"__resumeException":___resumeException,"_embind_register_bigint":__embind_register_bigint,"_embind_register_bool":__embind_register_bool,"_embind_register_class":__embind_register_class,"_embind_register_class_constructor":__embind_register_class_constructor,"_embind_register_class_function":__embind_register_class_function,"_embind_register_class_property":__embind_register_class_property,"_embind_register_emval":__embind_register_emval,"_embind_register_enum":__embind_register_enum,"_embind_register_enum_value":__embind_register_enum_value,"_embind_register_float":__embind_register_float,"_embind_register_integer":__embind_register_integer,"_embind_register_memory_view":__embind_register_memory_view,"_embind_register_std_string":__embind_register_std_string,"_embind_register_std_wstring":__embind_register_std_wstring,"_embind_register_void":__embind_register_void,"abort":_abort,"emscripten_asm_const_int":_emscripten_asm_const_int,"emscripten_memcpy_big":_emscripten_memcpy_big,"emscripten_resize_heap":_emscripten_resize_heap,"fd_close":_fd_close,"fd_seek":_fd_seek,"fd_write":_fd_write,"getTempRet0":_getTempRet0,"invoke_dd":invoke_dd,"invoke_di":invoke_di,"invoke_diii":invoke_diii,"invoke_diiid":invoke_diiid,"invoke_diiiii":invoke_diiiii,"invoke_ii":invoke_ii,"invoke_iii":invoke_iii,"invoke_iiii":invoke_iiii,"invoke_iiiii":invoke_iiiii,"invoke_v":invoke_v,"invoke_vi":invoke_vi,"invoke_vii":invoke_vii,"invoke_viii":invoke_viii,"invoke_viiii":invoke_viiii};var asm=createWasm();var ___wasm_call_ctors=Module["___wasm_call_ctors"]=createExportWrapper("__wasm_call_ctors");var _free=Module["_free"]=createExportWrapper("free");var _malloc=Module["_malloc"]=createExportWrapper("malloc");var ___getTypeName=Module["___getTypeName"]=createExportWrapper("__getTypeName");var __embind_initialize_bindings=Module["__embind_initialize_bindings"]=createExportWrapper("_embind_initialize_bindings");var ___errno_location=Module["___errno_location"]=createExportWrapper("__errno_location");var _fflush=Module["_fflush"]=createExportWrapper("fflush");var _setThrew=Module["_setThrew"]=createExportWrapper("setThrew");var _emscripten_stack_init=Module["_emscripten_stack_init"]=function(){return(_emscripten_stack_init=Module["_emscripten_stack_init"]=Module["asm"]["emscripten_stack_init"]).apply(null,arguments)};var _emscripten_stack_get_free=Module["_emscripten_stack_get_free"]=function(){return(_emscripten_stack_get_free=Module["_emscripten_stack_get_free"]=Module["asm"]["emscripten_stack_get_free"]).apply(null,arguments)};var _emscripten_stack_get_base=Module["_emscripten_stack_get_base"]=function(){return(_emscripten_stack_get_base=Module["_emscripten_stack_get_base"]=Module["asm"]["emscripten_stack_get_base"]).apply(null,arguments)};var _emscripten_stack_get_end=Module["_emscripten_stack_get_end"]=function(){return(_emscripten_stack_get_end=Module["_emscripten_stack_get_end"]=Module["asm"]["emscripten_stack_get_end"]).apply(null,arguments)};var stackSave=Module["stackSave"]=createExportWrapper("stackSave");var stackRestore=Module["stackRestore"]=createExportWrapper("stackRestore");var stackAlloc=Module["stackAlloc"]=createExportWrapper("stackAlloc");var ___cxa_can_catch=Module["___cxa_can_catch"]=createExportWrapper("__cxa_can_catch");var ___cxa_is_pointer_type=Module["___cxa_is_pointer_type"]=createExportWrapper("__cxa_is_pointer_type");function invoke_iii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_di(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viii(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vi(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dd(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiii(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vii(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ii(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiid(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_v(index){var sp=stackSave();try{getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}var unexportedRuntimeSymbols=["run","UTF8ArrayToString","UTF8ToString","stringToUTF8Array","stringToUTF8","lengthBytesUTF8","addOnPreRun","addOnInit","addOnPreMain","addOnExit","addOnPostRun","addRunDependency","removeRunDependency","FS_createFolder","FS_createPath","FS_createDataFile","FS_createPreloadedFile","FS_createLazyFile","FS_createLink","FS_createDevice","FS_unlink","getLEB","getFunctionTables","alignFunctionTables","registerFunctions","prettyPrint","getCompilerSetting","print","printErr","getTempRet0","setTempRet0","callMain","abort","keepRuntimeAlive","wasmMemory","stackSave","stackRestore","stackAlloc","writeStackCookie","checkStackCookie","ptrToString","zeroMemory","stringToNewUTF8","exitJS","getHeapMax","emscripten_realloc_buffer","ENV","ERRNO_CODES","ERRNO_MESSAGES","setErrNo","inetPton4","inetNtop4","inetPton6","inetNtop6","readSockaddr","writeSockaddr","DNS","getHostByName","Protocols","Sockets","getRandomDevice","warnOnce","traverseStack","UNWIND_CACHE","convertPCtoSourceLocation","readAsmConstArgsArray","readAsmConstArgs","mainThreadEM_ASM","jstoi_q","jstoi_s","getExecutableName","listenOnce","autoResumeAudioContext","getDynCaller","dynCall","handleException","runtimeKeepalivePush","runtimeKeepalivePop","callUserCallback","maybeExit","safeSetTimeout","asmjsMangle","asyncLoad","alignMemory","mmapAlloc","writeI53ToI64","writeI53ToI64Clamped","writeI53ToI64Signaling","writeI53ToU64Clamped","writeI53ToU64Signaling","readI53FromI64","readI53FromU64","convertI32PairToI53","convertI32PairToI53Checked","convertU32PairToI53","MAX_INT53","MIN_INT53","bigintToI53Checked","getCFunc","ccall","cwrap","uleb128Encode","sigToWasmTypes","convertJsFunctionToWasm","freeTableIndexes","functionsInTableMap","getEmptyTableSlot","updateTableMap","addFunction","removeFunction","reallyNegative","unSign","strLen","reSign","formatString","setValue","getValue","PATH","PATH_FS","intArrayFromString","intArrayToString","AsciiToString","stringToAscii","UTF16Decoder","UTF16ToString","stringToUTF16","lengthBytesUTF16","UTF32ToString","stringToUTF32","lengthBytesUTF32","allocateUTF8","allocateUTF8OnStack","writeStringToMemory","writeArrayToMemory","writeAsciiToMemory","SYSCALLS","getSocketFromFD","getSocketAddress","JSEvents","registerKeyEventCallback","specialHTMLTargets","maybeCStringToJsString","findEventTarget","findCanvasEventTarget","getBoundingClientRect","fillMouseEventData","registerMouseEventCallback","registerWheelEventCallback","registerUiEventCallback","registerFocusEventCallback","fillDeviceOrientationEventData","registerDeviceOrientationEventCallback","fillDeviceMotionEventData","registerDeviceMotionEventCallback","screenOrientation","fillOrientationChangeEventData","registerOrientationChangeEventCallback","fillFullscreenChangeEventData","registerFullscreenChangeEventCallback","JSEvents_requestFullscreen","JSEvents_resizeCanvasForFullscreen","registerRestoreOldStyle","hideEverythingExceptGivenElement","restoreHiddenElements","setLetterbox","currentFullscreenStrategy","restoreOldWindowedStyle","softFullscreenResizeWebGLRenderTarget","doRequestFullscreen","fillPointerlockChangeEventData","registerPointerlockChangeEventCallback","registerPointerlockErrorEventCallback","requestPointerLock","fillVisibilityChangeEventData","registerVisibilityChangeEventCallback","registerTouchEventCallback","fillGamepadEventData","registerGamepadEventCallback","registerBeforeUnloadEventCallback","fillBatteryEventData","battery","registerBatteryEventCallback","setCanvasElementSize","getCanvasElementSize","demangle","demangleAll","jsStackTrace","stackTrace","ExitStatus","getEnvStrings","checkWasiClock","flush_NO_FILESYSTEM","dlopenMissingError","setImmediateWrapped","clearImmediateWrapped","polyfillSetImmediate","uncaughtExceptionCount","exceptionLast","exceptionCaught","ExceptionInfo","exception_addRef","exception_decRef","getExceptionMessageCommon","incrementExceptionRefcount","decrementExceptionRefcount","getExceptionMessage","Browser","setMainLoop","wget","tempFixedLengthArray","miniTempWebGLFloatBuffers","heapObjectForWebGLType","heapAccessShiftForWebGLHeap","GL","emscriptenWebGLGet","computeUnpackAlignedImageSize","emscriptenWebGLGetTexPixelData","emscriptenWebGLGetUniform","webglGetUniformLocation","webglPrepareUniformLocationsBeforeFirstUse","webglGetLeftBracePos","emscriptenWebGLGetVertexAttrib","writeGLArray","AL","SDL_unicode","SDL_ttfContext","SDL_audio","SDL","SDL_gfx","GLUT","EGL","GLFW_Window","GLFW","GLEW","IDBStore","runAndAbortIfError","ALLOC_NORMAL","ALLOC_STACK","allocate","InternalError","BindingError","UnboundTypeError","PureVirtualError","init_embind","throwInternalError","throwBindingError","throwUnboundTypeError","ensureOverloadTable","exposePublicSymbol","replacePublicSymbol","extendError","createNamedFunction","embindRepr","registeredInstances","getBasestPointer","registerInheritedInstance","unregisterInheritedInstance","getInheritedInstance","getInheritedInstanceCount","getLiveInheritedInstances","registeredTypes","awaitingDependencies","typeDependencies","registeredPointers","registerType","whenDependentTypesAreResolved","embind_charCodes","embind_init_charCodes","readLatin1String","getTypeName","heap32VectorToArray","requireRegisteredType","getShiftFromSize","integerReadValueFromPointer","enumReadValueFromPointer","floatReadValueFromPointer","simpleReadValueFromPointer","runDestructors","new_","craftInvokerFunction","embind__requireFunction","tupleRegistrations","structRegistrations","genericPointerToWireType","constNoSmartPtrRawPointerToWireType","nonConstNoSmartPtrRawPointerToWireType","init_RegisteredPointer","RegisteredPointer","RegisteredPointer_getPointee","RegisteredPointer_destructor","RegisteredPointer_deleteObject","RegisteredPointer_fromWireType","runDestructor","releaseClassHandle","finalizationRegistry","detachFinalizer_deps","detachFinalizer","attachFinalizer","makeClassHandle","init_ClassHandle","ClassHandle","ClassHandle_isAliasOf","throwInstanceAlreadyDeleted","ClassHandle_clone","ClassHandle_delete","deletionQueue","ClassHandle_isDeleted","ClassHandle_deleteLater","flushPendingDeletes","delayFunction","setDelayFunction","RegisteredClass","shallowCopyInternalPointer","downcastPointer","upcastPointer","validateThis","char_0","char_9","makeLegalFunctionName","emval_handle_array","emval_free_list","emval_symbols","init_emval","count_emval_handles","get_first_emval","getStringOrSymbol","Emval","emval_newers","craftEmvalAllocator","emval_get_global","emval_lookupTypes","emval_allocateDestructors","emval_methodCallers","emval_addMethodCaller","emval_registeredMethods"];unexportedRuntimeSymbols.forEach(unexportedRuntimeSymbol);var missingLibrarySymbols=["ptrToString","zeroMemory","stringToNewUTF8","exitJS","setErrNo","inetPton4","inetNtop4","inetPton6","inetNtop6","readSockaddr","writeSockaddr","getHostByName","getRandomDevice","traverseStack","convertPCtoSourceLocation","mainThreadEM_ASM","jstoi_q","jstoi_s","getExecutableName","listenOnce","autoResumeAudioContext","getDynCaller","dynCall","runtimeKeepalivePush","runtimeKeepalivePop","callUserCallback","maybeExit","safeSetTimeout","asmjsMangle","asyncLoad","alignMemory","mmapAlloc","writeI53ToI64","writeI53ToI64Clamped","writeI53ToI64Signaling","writeI53ToU64Clamped","writeI53ToU64Signaling","readI53FromI64","readI53FromU64","convertI32PairToI53","convertI32PairToI53Checked","convertU32PairToI53","reallyNegative","unSign","strLen","reSign","formatString","getSocketFromFD","getSocketAddress","registerKeyEventCallback","maybeCStringToJsString","findEventTarget","findCanvasEventTarget","getBoundingClientRect","fillMouseEventData","registerMouseEventCallback","registerWheelEventCallback","registerUiEventCallback","registerFocusEventCallback","fillDeviceOrientationEventData","registerDeviceOrientationEventCallback","fillDeviceMotionEventData","registerDeviceMotionEventCallback","screenOrientation","fillOrientationChangeEventData","registerOrientationChangeEventCallback","fillFullscreenChangeEventData","registerFullscreenChangeEventCallback","JSEvents_requestFullscreen","JSEvents_resizeCanvasForFullscreen","registerRestoreOldStyle","hideEverythingExceptGivenElement","restoreHiddenElements","setLetterbox","softFullscreenResizeWebGLRenderTarget","doRequestFullscreen","fillPointerlockChangeEventData","registerPointerlockChangeEventCallback","registerPointerlockErrorEventCallback","requestPointerLock","fillVisibilityChangeEventData","registerVisibilityChangeEventCallback","registerTouchEventCallback","fillGamepadEventData","registerGamepadEventCallback","registerBeforeUnloadEventCallback","fillBatteryEventData","battery","registerBatteryEventCallback","setCanvasElementSize","getCanvasElementSize","getEnvStrings","checkWasiClock","setImmediateWrapped","clearImmediateWrapped","polyfillSetImmediate","exception_decRef","getExceptionMessageCommon","incrementExceptionRefcount","decrementExceptionRefcount","getExceptionMessage","setMainLoop","heapObjectForWebGLType","heapAccessShiftForWebGLHeap","emscriptenWebGLGet","computeUnpackAlignedImageSize","emscriptenWebGLGetTexPixelData","emscriptenWebGLGetUniform","webglGetUniformLocation","webglPrepareUniformLocationsBeforeFirstUse","webglGetLeftBracePos","emscriptenWebGLGetVertexAttrib","writeGLArray","SDL_unicode","SDL_ttfContext","SDL_audio","GLFW_Window","runAndAbortIfError","registerInheritedInstance","unregisterInheritedInstance","getStringOrSymbol","craftEmvalAllocator","emval_get_global","emval_lookupTypes","emval_allocateDestructors","emval_addMethodCaller"];missingLibrarySymbols.forEach(missingLibrarySymbol);var calledRun;dependenciesFulfilled=function runCaller(){if(!calledRun)run();if(!calledRun)dependenciesFulfilled=runCaller};function stackCheckInit(){_emscripten_stack_init();writeStackCookie()}function run(args){args=args||arguments_;if(runDependencies>0){return}stackCheckInit();preRun();if(runDependencies>0){return}function doRun(){if(calledRun)return;calledRun=true;Module["calledRun"]=true;if(ABORT)return;initRuntime();readyPromiseResolve(Module);if(Module["onRuntimeInitialized"])Module["onRuntimeInitialized"]();assert(!Module["_main"],'compiled without a main, but one is present. if you added it from JS, use Module["onRuntimeInitialized"]');postRun()}if(Module["setStatus"]){Module["setStatus"]("Running...");setTimeout(function(){setTimeout(function(){Module["setStatus"]("")},1);doRun()},1)}else{doRun()}checkStackCookie()}if(Module["preInit"]){if(typeof Module["preInit"]=="function")Module["preInit"]=[Module["preInit"]];while(Module["preInit"].length>0){Module["preInit"].pop()()}}run();
-
-
-  return OP.ready
-}
-);
+// When targeting node and ES6 we use `await import ..` in the generated code
+// so the outer function needs to be marked as async.
+async function OP(moduleArg = {}) {
+  var Module = moduleArg;
+(function() {
+  function a(d) {
+    d = d.split("-")[0];
+    for (d = d.split(".").slice(0, 3); d.length < 3;) {
+      d.push("00");
+    }
+    d = d.map(e => e.padStart(2, "0"));
+    return d.join("");
+  }
+  if (typeof process !== "undefined" && !process.versions?.ka && typeof Deno === "undefined") {
+    var b = process.versions?.node ? a(process.versions.node) : 2147483647;
+    if (b < 180300) {
+      throw Error(`This emscripten-generated code requires node v18.3.0 (detected v${[b / 1E4 | 0, (b / 100 | 0) % 100, b % 100].join(".")})`);
+    }
+  }
+  if (b = typeof navigator !== "undefined" && navigator.userAgent) {
+    var c = b.includes("Safari/") && !b.includes("Chrome/") && b.match(/Version\/(\d+\.?\d*\.?\d*)/) ? a(b.match(/Version\/(\d+\.?\d*\.?\d*)/)[1]) : 2147483647;
+    if (c < 150400) {
+      throw Error(`This emscripten-generated code requires Safari v15.4.0 (detected v${c})`);
+    }
+    c = b.match(/Firefox\/(\d+(?:\.\d+)?)/) ? parseFloat(b.match(/Firefox\/(\d+(?:\.\d+)?)/)[1]) : 2147483647;
+    if (c < 92) {
+      throw Error(`This emscripten-generated code requires Firefox v92 (detected v${c})`);
+    }
+    b = b.match(/Chrome\/(\d+(?:\.\d+)?)/) ? parseFloat(b.match(/Chrome\/(\d+(?:\.\d+)?)/)[1]) : 2147483647;
+    if (b < 93) {
+      throw Error(`This emscripten-generated code requires Chrome v93 (detected v${b})`);
+    }
+  }
 })();
+var aa = !!globalThis.window, ba = !!globalThis.WorkerGlobalScope, ca = globalThis.process?.versions?.node && globalThis.process?.type != "renderer", da = !aa && !ca && !ba;
+if (ca) {
+  let {createRequire:a} = await import("node:module");
+  var ea = a(import.meta.url);
+}
+var fa = import.meta.url, ha = "", ia, ja;
+if (ca) {
+  if (!globalThis.process?.versions?.node || globalThis.process?.type == "renderer") {
+    throw Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");
+  }
+  var ka = ea("node:fs");
+  fa.startsWith("file:") && (ha = ea("node:path").dirname(ea("node:url").fileURLToPath(fa)) + "/");
+  ja = a => {
+    a = la(a) ? new URL(a) : a;
+    a = ka.readFileSync(a);
+    l(Buffer.isBuffer(a));
+    return a;
+  };
+  ia = async a => {
+    a = la(a) ? new URL(a) : a;
+    a = ka.readFileSync(a, void 0);
+    l(Buffer.isBuffer(a));
+    return a;
+  };
+  process.argv.slice(2);
+} else if (!da) {
+  if (aa || ba) {
+    try {
+      ha = (new URL(".", fa)).href;
+    } catch {
+    }
+    if (!globalThis.window && !globalThis.WorkerGlobalScope) {
+      throw Error("not compiled for this environment (did you build to HTML and try to run it not on the web, or set ENVIRONMENT to something - like node - and run it someplace else - like on the web?)");
+    }
+    ia = async a => {
+      l(!la(a), "readAsync does not work with file:// URLs");
+      a = await fetch(a, {credentials:"same-origin"});
+      if (a.ok) {
+        return a.arrayBuffer();
+      }
+      throw Error(a.status + " : " + a.url);
+    };
+  } else {
+    throw Error("environment detection error");
+  }
+}
+var ma = console.log.bind(console), u = console.error.bind(console);
+l(!ba, "worker environment detected but not enabled at build time (add `worker` to `-sENVIRONMENT` to enable)");
+l(!da, "shell environment detected but not enabled at build time (add `shell` to `-sENVIRONMENT` to enable)");
+globalThis.WebAssembly || u("no native wasm support detected");
+var na = !1;
+function l(a, b) {
+  a || y("Assertion failed" + (b ? ": " + b : ""));
+}
+var la = a => a.startsWith("file://");
+class z extends Error {
+}
+class oa extends z {
+  constructor(a) {
+    super(a);
+    var b = this.N = a;
+    a = C();
+    var c = pa(4), d = pa(4);
+    qa(b, c, d);
+    b = D[c >> 2];
+    d = D[d >> 2];
+    c = E(b);
+    F(b);
+    if (d) {
+      var e = E(d);
+      F(d);
+    }
+    G(a);
+    [this.name, this.message] = [c, e];
+  }
+}
+var ra = new Int16Array(1), sa = new Int8Array(ra.buffer);
+ra[0] = 25459;
+sa[0] === 115 && sa[1] === 99 || y("Runtime error: expected the system to be little-endian! (Run with -sSUPPORT_BIG_ENDIAN to bypass)");
+function ta(a) {
+  var b = Module[a], c = `Attempt to modify \`Module.${a}\` after it has already been processed.  This can happen, for example, when code is injected via '--post-js' rather than '--pre-js'`;
+  Array.isArray(b) && (b = new Proxy(b, {set() {
+    y(c);
+    return !1;
+  }, defineProperty() {
+    y(c);
+    return !1;
+  }, deleteProperty() {
+    y(c);
+    return !1;
+  }}));
+  Object.defineProperty(Module, a, {configurable:!0, get() {
+    return b;
+  }, set() {
+    y(c);
+  }});
+}
+function H(a) {
+  return () => l(!1, `call to '${a}' via reference taken before Wasm module initialization`);
+}
+function I(a) {
+  Object.getOwnPropertyDescriptor(Module, a) && y(`\`Module.${a}\` was supplied but \`${a}\` not included in INCOMING_MODULE_JS_API`);
+}
+function ua(a) {
+  Object.getOwnPropertyDescriptor(Module, a) || Object.defineProperty(Module, a, {configurable:!0, get() {
+    var b = `'${a}' was not exported. add it to EXPORTED_RUNTIME_METHODS (see the Emscripten FAQ)`;
+    a !== "FS_createPath" && a !== "FS_createDataFile" && a !== "FS_createPreloadedFile" && a !== "FS_preloadFile" && a !== "FS_unlink" && a !== "addRunDependency" && a !== "FS_createLazyFile" && a !== "FS_createDevice" && a !== "removeRunDependency" || (b += ". Alternatively, forcing filesystem support (-sFORCE_FILESYSTEM) can export this for you");
+    y(b);
+  }});
+}
+function va() {
+  var a = wa();
+  l((a & 3) == 0);
+  a == 0 && (a += 4);
+  D[a >> 2] = 34821223;
+  D[a + 4 >> 2] = 2310721022;
+  D[0] = 1668509029;
+}
+function xa(a) {
+  return "0x" + (a >>> 0).toString(16).padStart(8, "0");
+}
+function ya() {
+  if (!na) {
+    var a = wa();
+    a == 0 && (a += 4);
+    var b = D[a >> 2], c = D[a + 4 >> 2];
+    b == 34821223 && c == 2310721022 || y(`Stack overflow! Stack cookie has been overwritten at ${za(a)}, expected hex dwords ${xa(2310721022)} and ${xa(34821223)}, but received ${xa(c)} ${xa(b)}`);
+    D[0] != 1668509029 && y("Runtime error: The application has corrupted its heap memory area (address zero)!");
+  }
+}
+var Aa = !1;
+function Ba() {
+  if (!K?.buffer?.resizable) {
+    var a = Ca.buffer;
+    K = new Int8Array(a);
+    Da = new Int16Array(a);
+    L = new Uint8Array(a);
+    M = new Uint16Array(a);
+    Ea = new Int32Array(a);
+    D = new Uint32Array(a);
+    Fa = new Float32Array(a);
+    Ga = new Float64Array(a);
+    Ha = new BigInt64Array(a);
+    Ia = new BigUint64Array(a);
+  }
+}
+l(globalThis.Int32Array && globalThis.Float64Array && Int32Array.prototype.subarray && Int32Array.prototype.set, "JS engine does not provide full typed array support");
+function Ja() {
+  var a = Module.preRun;
+  a && (typeof a === "function" && (a = [a]), Ka.push(...a));
+  ta("preRun");
+  for (a = Ka; a.length > 0;) {
+    a.shift()(Module);
+  }
+}
+function La() {
+  ya();
+  var a = Module.postRun;
+  a && (typeof a === "function" && (a = [a]), Ma.push(...a));
+  ta("postRun");
+  for (a = Ma; a.length > 0;) {
+    a.shift()(Module);
+  }
+}
+function y(a) {
+  Module.onAbort?.(a);
+  a = `Aborted(${a})`;
+  u(a);
+  na = !0;
+  throw new WebAssembly.RuntimeError(a);
+}
+function Na() {
+  y("Filesystem support (FS) was not included. The problem is that you are using files from JS, but files were not used from C/C++, so filesystem support was not auto-included. You can force-include filesystem support with -sFORCE_FILESYSTEM");
+}
+function O(a, b, c) {
+  l(b);
+  return (...d) => {
+    l(Aa, `native function \`${a}\` called before runtime initialization`);
+    l(d.length <= c, `native function \`${a}\` called with ${d.length} args but expects ${c}`);
+    return b(...d);
+  };
+}
+var Oa;
+async function Pa(a) {
+  try {
+    return await ia(a);
+  } catch {
+  }
+  if (ja) {
+    a = ja(a);
+  } else {
+    throw "both async and sync fetching of the wasm failed";
+  }
+  return a;
+}
+async function Qa(a, b) {
+  try {
+    var c = await Pa(a);
+    return await WebAssembly.instantiate(c, b);
+  } catch (d) {
+    u(`failed to asynchronously prepare wasm: ${d}`), la(a) && u(`warning: Loading from a file URI (${a}) is not supported in most browsers. See https://emscripten.org/docs/getting_started/FAQ.html#how-do-i-run-a-local-webserver-for-testing-why-does-my-program-stall-in-downloading-or-preparing`), y(d);
+  }
+}
+async function Ra(a) {
+  var b = Oa;
+  if (!ca) {
+    try {
+      var c = fetch(b, {credentials:"same-origin"});
+      return await WebAssembly.instantiateStreaming(c, a);
+    } catch (d) {
+      u(`wasm streaming compile failed: ${d}`), u("falling back to ArrayBuffer instantiation");
+    }
+  }
+  return Qa(b, a);
+}
+var Ea, K, D, Ma = [], Ka = [];
+function za(a) {
+  l(typeof a === "number", `ptrToString expects a number, got ${typeof a}`);
+  return "0x" + (a >>> 0).toString(16).padStart(8, "0");
+}
+var Sa = a => G(a), Wa = () => C(), Ya = a => {
+  Xa ||= {};
+  Xa[a] || (Xa[a] = 1, ca && (a = "warning: " + a), u(a));
+}, Xa, L, Za = globalThis.TextDecoder && new TextDecoder(), $a = (a, b, c, d) => {
+  c = b + c;
+  if (d) {
+    return c;
+  }
+  for (; a[b] && !(b >= c);) {
+    ++b;
+  }
+  return b;
+}, ab = (a, b = 0, c, d) => {
+  c = $a(a, b, c, d);
+  if (c - b > 16 && a.buffer && Za) {
+    return Za.decode(a.subarray(b, c));
+  }
+  for (d = ""; b < c;) {
+    var e = a[b++];
+    if (e & 128) {
+      var f = a[b++] & 63;
+      if ((e & 224) == 192) {
+        d += String.fromCharCode((e & 31) << 6 | f);
+      } else {
+        var g = a[b++] & 63;
+        (e & 240) == 224 ? e = (e & 15) << 12 | f << 6 | g : ((e & 248) != 240 && Ya(`Invalid UTF-8 leading byte ${za(e)} encountered when deserializing a UTF-8 string in wasm memory to a JS string!`), e = (e & 7) << 18 | f << 12 | g << 6 | a[b++] & 63);
+        e < 65536 ? d += String.fromCharCode(e) : (e -= 65536, d += String.fromCharCode(55296 | e >> 10, 56320 | e & 1023));
+      }
+    } else {
+      d += String.fromCharCode(e);
+    }
+  }
+  return d;
+}, bb = {}, E = (a, b, c) => {
+  l(typeof a === "number", `UTF8ToString expects a number (got ${typeof a})`);
+  var d = b == null && a >= 65536 && a < 99692;
+  if (d) {
+    var e = bb[a];
+    if (e != null) {
+      return e;
+    }
+  }
+  e = a ? ab(L, a, b, c) : "";
+  d && (bb[a] = e);
+  return e;
+};
+class cb {
+  constructor(a) {
+    this.N = a;
+    this.i = a - 24;
+  }
+  init(a, b) {
+    D[this.i + 16 >> 2] = 0;
+    D[this.i + 4 >> 2] = a;
+    D[this.i + 8 >> 2] = b;
+  }
+}
+var db = [], eb = 0, fb = null, ib = a => {
+  var b = fb?.N;
+  if (!b) {
+    return gb(0), 0;
+  }
+  var c = new cb(b);
+  D[c.i + 16 >> 2] = b;
+  var d = D[c.i + 4 >> 2];
+  if (!d) {
+    return gb(0), b;
+  }
+  for (var e of a) {
+    if (!e || e === d) {
+      break;
+    }
+    if (hb(e, d, c.i + 16)) {
+      return gb(e), b;
+    }
+  }
+  gb(d);
+  return b;
+}, jb = {}, P = a => {
+  var b = a, c = a >= 65536 && a < 99692;
+  if (c) {
+    var d = jb[b];
+    if (d != null) {
+      return d;
+    }
+  }
+  for (d = "";;) {
+    var e = L[a++];
+    if (!e) {
+      break;
+    }
+    d += String.fromCharCode(e);
+  }
+  c && (jb[b] = d);
+  return d;
+}, Q = a => {
+  if (a === null) {
+    return "null";
+  }
+  var b = typeof a;
+  return b === "object" || b === "array" || b === "function" ? a.toString() : "" + a;
+}, kb = (a, b, c, d) => {
+  if (b < c || b > d) {
+    throw new TypeError(`Passing a number "${Q(b)}" from JS side to C/C++ side to an argument of type "${a}", which is outside the valid range [${c}, ${d}]!`);
+  }
+}, Da, Ha, M, Ia, lb = (a, b, c) => {
+  switch(b) {
+    case 1:
+      return c ? d => K[d] : d => L[d];
+    case 2:
+      return c ? d => Da[d >> 1] : d => M[d >> 1];
+    case 4:
+      return c ? d => Ea[d >> 2] : d => D[d >> 2];
+    case 8:
+      return c ? d => Ha[d >> 3] : d => Ia[d >> 3];
+    default:
+      throw new TypeError(`invalid integer width (${b}): ${a}`);
+  }
+}, mb = {}, R = {};
+class S extends Error {
+  constructor(a) {
+    super(a);
+    this.name = "BindingError";
+  }
+}
+var nb = a => {
+  throw new S(a);
+}, ob = {};
+function pb(a, b, c = {}) {
+  var d = b.name;
+  if (!a) {
+    throw new S(`type "${d}" must have a positive integer typeid pointer`);
+  }
+  if (R[a]) {
+    if (c.$) {
+      return;
+    }
+    throw new S(`Cannot register type '${d}' twice`);
+  }
+  R[a] = b;
+  delete ob[a];
+  mb[a] && (b = mb[a], delete mb[a], b.forEach(e => e()));
+}
+function T(a, b, c = {}) {
+  return pb(a, b, c);
+}
+var qb = (a, b, c) => {
+  if (b === c) {
+    return a;
+  }
+  if (void 0 === c.v) {
+    return null;
+  }
+  a = qb(a, b, c.v);
+  return a === null ? null : c.X(a);
+}, rb = new Map(), sb = (a, b) => {
+  if (b === void 0) {
+    throw new S("ptr should not be undefined");
+  }
+  for (; a.v;) {
+    b = a.K(b), a = a.v;
+  }
+  return rb.get(b);
+};
+class tb extends Error {
+  constructor(a) {
+    super(a);
+    this.name = "InternalError";
+  }
+}
+var vb = (a, b) => {
+  if (!b.m || !b.i) {
+    throw new tb("makeClassHandle requires ptr and ptrType");
+  }
+  if (!!b.A !== !!b.o) {
+    throw new tb("Both smartPtrType and smartPtr must be specified");
+  }
+  b.count = {value:1};
+  return ub(Object.create(a, {h:{value:b, writable:!0}}));
+}, wb = {};
+function xb(a) {
+  function b() {
+    return this.M ? vb(this.j.D, {m:this.da, i:c, A:this, o:a}) : vb(this.j.D, {m:this, i:a});
+  }
+  var c = this.Z(a);
+  if (!c) {
+    return this.S(a), null;
+  }
+  var d = sb(this.j, c);
+  if (void 0 !== d) {
+    if (0 === d.h.count.value) {
+      return d.h.i = c, d.h.o = a, d.clone();
+    }
+    d = d.clone();
+    this.S(a);
+    return d;
+  }
+  d = this.j.Y(c);
+  d = wb[d];
+  if (!d) {
+    return b.call(this);
+  }
+  d = this.L ? d.W : d.pointerType;
+  var e = qb(c, this.j, d.j);
+  return e === null ? b.call(this) : this.M ? vb(d.j.D, {m:d, i:e, A:this, o:a}) : vb(d.j.D, {m:d, i:e});
+}
+var yb = !1, zb = () => {
+}, ub = a => {
+  if (!globalThis.FinalizationRegistry) {
+    return ub = b => b, a;
+  }
+  yb = new FinalizationRegistry(b => {
+    console.warn(b.ba);
+    b = b.h;
+    --b.count.value;
+    0 === b.count.value && (b.o ? b.A.F(b.o) : b.m.j.F(b.i));
+  });
+  ub = b => {
+    var c = b.h;
+    if (c.o) {
+      var d = {h:c};
+      c = Error(`Embind found a leaked C++ instance ${c.m.j.name} <${za(c.i)}>.
+We'll free it automatically in this case, but this functionality is not reliable across various environments.
+Make sure to invoke .delete() manually once you're done with the instance instead.
+Originally allocated`);
+      "captureStackTrace" in Error && Error.captureStackTrace(c, xb);
+      d.ba = c.stack.replace(/^Error: /, "");
+      yb.register(b, d, b);
+    }
+    return b;
+  };
+  zb = b => {
+    yb.unregister(b);
+  };
+  return ub(a);
+}, Ab = [], Bb = a => {
+  throw new S(a.h.m.j.name + " instance already deleted");
+};
+function Cb() {
+}
+function Db(a, b, c, d, e, f, g, k) {
+  this.name = a;
+  this.constructor = b;
+  this.D = c;
+  this.F = d;
+  this.v = e;
+  this.Y = f;
+  this.K = g;
+  this.X = k;
+  this.ea = [];
+}
+var Eb = (a, b, c) => {
+  for (; b !== c;) {
+    if (!b.K) {
+      throw new S(`Expected null or instance of ${c.name}, got an instance of ${b.name}`);
+    }
+    a = b.K(a);
+    b = b.v;
+  }
+  return a;
+};
+function Fb(a, b) {
+  if (b === null) {
+    if (this.O) {
+      throw new S(`null is not a valid ${this.name}`);
+    }
+    return 0;
+  }
+  if (!b.h) {
+    throw new S(`Cannot pass "${Q(b)}" as a ${this.name}`);
+  }
+  if (!b.h.i) {
+    throw new S(`Cannot pass deleted object as a pointer of type ${this.name}`);
+  }
+  return Eb(b.h.i, b.h.m.j, this.j);
+}
+var Gb = [], U = [0, 1, , 1, null, 1, !0, 1, !1, 1], Hb = a => {
+  switch(a) {
+    case void 0:
+      return 2;
+    case null:
+      return 4;
+    case !0:
+      return 6;
+    case !1:
+      return 8;
+    default:
+      let b = Gb.pop() || U.length;
+      U[b] = a;
+      U[b + 1] = 1;
+      return b;
+  }
+};
+function Ib(a, b) {
+  if (b === null) {
+    if (this.O) {
+      throw new S(`null is not a valid ${this.name}`);
+    }
+    if (this.M) {
+      var c = this.fa();
+      a !== null && a.push(this.F, c);
+      return c;
+    }
+    return 0;
+  }
+  if (!b || !b.h) {
+    throw new S(`Cannot pass "${Q(b)}" as a ${this.name}`);
+  }
+  if (!b.h.i) {
+    throw new S(`Cannot pass deleted object as a pointer of type ${this.name}`);
+  }
+  if (!this.L && b.h.m.L) {
+    throw new S(`Cannot convert argument of type ${b.h.A ? b.h.A.name : b.h.m.name} to parameter type ${this.name}`);
+  }
+  c = Eb(b.h.i, b.h.m.j, this.j);
+  if (this.M) {
+    if (void 0 === b.h.o) {
+      throw new S("Passing raw pointer to smart pointer is illegal");
+    }
+    switch(this.ha) {
+      case 0:
+        if (b.h.A === this) {
+          c = b.h.o;
+        } else {
+          throw new S(`Cannot convert argument of type ${b.h.A ? b.h.A.name : b.h.m.name} to parameter type ${this.name}`);
+        }
+        break;
+      case 1:
+        c = b.h.o;
+        break;
+      case 2:
+        if (b.h.A === this) {
+          c = b.h.o;
+        } else {
+          var d = b.clone();
+          c = this.ga(c, Hb(() => d["delete"]()));
+          a !== null && a.push(this.F, c);
+        }
+        break;
+      default:
+        throw new S("Unsupported sharing policy");
+    }
+  }
+  return c;
+}
+function Jb(a) {
+  return this.l(D[a >> 2]);
+}
+function Kb(a, b) {
+  if (b === null) {
+    if (this.O) {
+      throw new S(`null is not a valid ${this.name}`);
+    }
+    return 0;
+  }
+  if (!b.h) {
+    throw new S(`Cannot pass "${Q(b)}" as a ${this.name}`);
+  }
+  if (!b.h.i) {
+    throw new S(`Cannot pass deleted object as a pointer of type ${this.name}`);
+  }
+  if (b.h.m.L) {
+    throw new S(`Cannot convert argument of type ${b.h.m.name} to parameter type ${this.name}`);
+  }
+  return Eb(b.h.i, b.h.m.j, this.j);
+}
+function Lb(a, b, c, d, e, f, g, k, h, n, m) {
+  this.name = a;
+  this.j = b;
+  this.O = c;
+  this.L = d;
+  this.M = e;
+  this.da = f;
+  this.ha = g;
+  this.T = k;
+  this.fa = h;
+  this.ga = n;
+  this.F = m;
+  e || b.v !== void 0 ? (this.u = Ib, e && (this.ia = !0)) : this.u = d ? Fb : Kb;
+}
+var Mb = (a, b) => Object.defineProperty(b, "name", {value:a}), Nb = [], V = a => {
+  var b = Nb[a];
+  b || (Nb[a] = b = Ob.get(a));
+  l(Ob.get(a) == b, "table mirror is out of date");
+  return b;
+}, X = (a, b, c = !1) => {
+  l(!c, "async bindings are only supported with JSPI");
+  a = P(a);
+  c = V(b);
+  if (typeof c !== "function") {
+    throw new S(`unknown function pointer with signature ${a}: ${b}`);
+  }
+  return c;
+}, Pb = (a, b, c) => {
+  if (void 0 === a[b].C) {
+    var d = a[b];
+    a[b] = function(...e) {
+      if (!a[b].C[e.length]) {
+        throw new S(`Function '${c}' called with an invalid number of arguments (${e.length}) - expects one of (${a[b].C})!`);
+      }
+      return a[b].C[e.length].apply(this, e);
+    };
+    a[b].C = [];
+    a[b].C[d.G] = d;
+  }
+}, Qb = Object.hasOwn, Rb = (a, b) => {
+  if (Qb(Module, a)) {
+    throw new S(`Cannot register public name '${a}' twice`);
+  }
+  Module[a] = b;
+  Module[a].G = void 0;
+}, Sb = a => {
+  l(typeof a === "string");
+  a = a.replace(/[^a-zA-Z0-9_]/g, "$");
+  var b = a.charCodeAt(0);
+  return b >= 48 && b <= 57 ? `_${a}` : a;
+}, Tb = (a, b) => {
+  if (!Qb(Module, a)) {
+    throw new tb("Replacing nonexistent public symbol");
+  }
+  Module[a] = b;
+  Module[a].G = void 0;
+};
+class Ub extends Error {
+}
+var Wb = a => {
+  a = Vb(a);
+  var b = P(a);
+  F(a);
+  return b;
+}, Xb = (a, b) => {
+  function c(f) {
+    e[f] || R[f] || (ob[f] ? ob[f].forEach(c) : (d.push(f), e[f] = !0));
+  }
+  var d = [], e = {};
+  b.forEach(c);
+  throw new Ub(`${a}: ` + d.map(Wb).join([", "]));
+}, Y = (a, b, c) => {
+  function d(k) {
+    k = c(k);
+    if (k.length !== a.length) {
+      throw new tb("Mismatched type converter count");
+    }
+    for (var h = 0; h < a.length; ++h) {
+      T(a[h], k[h]);
+    }
+  }
+  a.forEach(k => ob[k] = b);
+  var e = Array(b.length), f = [], g = 0;
+  for (let [k, h] of b.entries()) {
+    if (R[h]) {
+      e[k] = R[h];
+    } else {
+      f.push(h);
+      let n;
+      (mb[n = h] ?? (mb[n] = [])).push(() => {
+        e[k] = R[h];
+        ++g;
+        g === f.length && d(e);
+      });
+    }
+  }
+  0 === f.length && d(e);
+};
+function Yb(a, b, c, d, e) {
+  (a < b || a > c) && e(`function ${d} called with ${a} arguments, expected ${b == c ? b : `${b} to ${c}`}`);
+}
+var Zb = a => {
+  for (; a.length;) {
+    var b = a.pop();
+    a.pop()(b);
+  }
+}, $b = {ftfn0:function(a, b, c, d, e, f, g, k, h, n) {
+  if (arguments.length !== 10) {
+    throw Error(a + "Expected 10 closure arguments " + arguments.length + " given.");
+  }
+  return function() {
+    k(arguments.length, h, n, a, b);
+    var m = c(d);
+    return f(m);
+  };
+}, ftfn1:function(a, b, c, d, e, f, g, k, h, n, m) {
+  if (arguments.length !== 11) {
+    throw Error(a + "Expected 11 closure arguments " + arguments.length + " given.");
+  }
+  return function(q) {
+    h(arguments.length, n, m, a, b);
+    var p = k(null, q);
+    p = c(d, p);
+    return f(p);
+  };
+}, ftfn2:function(a, b, c, d, e, f, g, k, h, n, m, q) {
+  if (arguments.length !== 12) {
+    throw Error(a + "Expected 12 closure arguments " + arguments.length + " given.");
+  }
+  return function(p, r) {
+    n(arguments.length, m, q, a, b);
+    var t = k(null, p), v = h(null, r);
+    t = c(d, t, v);
+    return f(t);
+  };
+}, ftfn3:function(a, b, c, d, e, f, g, k, h, n, m, q, p) {
+  if (arguments.length !== 13) {
+    throw Error(a + "Expected 13 closure arguments " + arguments.length + " given.");
+  }
+  return function(r, t, v) {
+    m(arguments.length, q, p, a, b);
+    var x = k(null, r), A = h(null, t), w = n(null, v);
+    x = c(d, x, A, w);
+    return f(x);
+  };
+}, ftfn4:function(a, b, c, d, e, f, g, k, h, n, m, q, p, r) {
+  if (arguments.length !== 14) {
+    throw Error(a + "Expected 14 closure arguments " + arguments.length + " given.");
+  }
+  return function(t, v, x, A) {
+    q(arguments.length, p, r, a, b);
+    var w = k(null, t), B = h(null, v), J = n(null, x), N = m(null, A);
+    w = c(d, w, B, J, N);
+    return f(w);
+  };
+}, tffn0:function(a, b, c, d, e, f, g, k, h, n) {
+  if (arguments.length !== 10) {
+    throw Error(a + "Expected 10 closure arguments " + arguments.length + " given.");
+  }
+  return function() {
+    k(arguments.length, h, n, a, b);
+    var m = g(null, this);
+    c(d, m);
+  };
+}, tffn1:function(a, b, c, d, e, f, g, k, h, n, m) {
+  if (arguments.length !== 11) {
+    throw Error(a + "Expected 11 closure arguments " + arguments.length + " given.");
+  }
+  return function(q) {
+    h(arguments.length, n, m, a, b);
+    var p = g(null, this), r = k(null, q);
+    c(d, p, r);
+  };
+}, tffn2:function(a, b, c, d, e, f, g, k, h, n, m, q) {
+  if (arguments.length !== 12) {
+    throw Error(a + "Expected 12 closure arguments " + arguments.length + " given.");
+  }
+  return function(p, r) {
+    n(arguments.length, m, q, a, b);
+    var t = g(null, this), v = k(null, p), x = h(null, r);
+    c(d, t, v, x);
+  };
+}, tffn3:function(a, b, c, d, e, f, g, k, h, n, m, q, p) {
+  if (arguments.length !== 13) {
+    throw Error(a + "Expected 13 closure arguments " + arguments.length + " given.");
+  }
+  return function(r, t, v) {
+    m(arguments.length, q, p, a, b);
+    var x = g(null, this), A = k(null, r), w = h(null, t), B = n(null, v);
+    c(d, x, A, w, B);
+  };
+}, tffn4:function(a, b, c, d, e, f, g, k, h, n, m, q, p, r) {
+  if (arguments.length !== 14) {
+    throw Error(a + "Expected 14 closure arguments " + arguments.length + " given.");
+  }
+  return function(t, v, x, A) {
+    q(arguments.length, p, r, a, b);
+    var w = g(null, this), B = k(null, t), J = h(null, v), N = n(null, x), W = m(null, A);
+    c(d, w, B, J, N, W);
+  };
+}, tffn5:function(a, b, c, d, e, f, g, k, h, n, m, q, p, r, t) {
+  if (arguments.length !== 15) {
+    throw Error(a + "Expected 15 closure arguments " + arguments.length + " given.");
+  }
+  return function(v, x, A, w, B) {
+    p(arguments.length, r, t, a, b);
+    var J = g(null, this), N = k(null, v), W = h(null, x), Ta = n(null, A), Ua = m(null, w), Va = q(null, B);
+    c(d, J, N, W, Ta, Ua, Va);
+  };
+}, ttfn0:function(a, b, c, d, e, f, g, k, h, n) {
+  if (arguments.length !== 10) {
+    throw Error(a + "Expected 10 closure arguments " + arguments.length + " given.");
+  }
+  return function() {
+    k(arguments.length, h, n, a, b);
+    var m = g(null, this);
+    m = c(d, m);
+    return f(m);
+  };
+}, ttfn1:function(a, b, c, d, e, f, g, k, h, n, m) {
+  if (arguments.length !== 11) {
+    throw Error(a + "Expected 11 closure arguments " + arguments.length + " given.");
+  }
+  return function(q) {
+    h(arguments.length, n, m, a, b);
+    var p = g(null, this), r = k(null, q);
+    p = c(d, p, r);
+    return f(p);
+  };
+}, ttfn2:function(a, b, c, d, e, f, g, k, h, n, m, q) {
+  if (arguments.length !== 12) {
+    throw Error(a + "Expected 12 closure arguments " + arguments.length + " given.");
+  }
+  return function(p, r) {
+    n(arguments.length, m, q, a, b);
+    var t = g(null, this), v = k(null, p), x = h(null, r);
+    t = c(d, t, v, x);
+    return f(t);
+  };
+}, ttfn3:function(a, b, c, d, e, f, g, k, h, n, m, q, p) {
+  if (arguments.length !== 13) {
+    throw Error(a + "Expected 13 closure arguments " + arguments.length + " given.");
+  }
+  return function(r, t, v) {
+    m(arguments.length, q, p, a, b);
+    var x = g(null, this), A = k(null, r), w = h(null, t), B = n(null, v);
+    x = c(d, x, A, w, B);
+    return f(x);
+  };
+}, ttfn4:function(a, b, c, d, e, f, g, k, h, n, m, q, p, r) {
+  if (arguments.length !== 14) {
+    throw Error(a + "Expected 14 closure arguments " + arguments.length + " given.");
+  }
+  return function(t, v, x, A) {
+    q(arguments.length, p, r, a, b);
+    var w = g(null, this), B = k(null, t), J = h(null, v), N = n(null, x), W = m(null, A);
+    w = c(d, w, B, J, N, W);
+    return f(w);
+  };
+}, ttfn5:function(a, b, c, d, e, f, g, k, h, n, m, q, p, r, t) {
+  if (arguments.length !== 15) {
+    throw Error(a + "Expected 15 closure arguments " + arguments.length + " given.");
+  }
+  return function(v, x, A, w, B) {
+    p(arguments.length, r, t, a, b);
+    var J = g(null, this), N = k(null, v), W = h(null, x), Ta = n(null, A), Ua = m(null, w), Va = q(null, B);
+    J = c(d, J, N, W, Ta, Ua, Va);
+    return f(J);
+  };
+}};
+function ac(a, b, c, d, e, f) {
+  var g = b.length;
+  if (g < 2) {
+    throw new S("argTypes array size mismatch! Must at least get return value and receiver (this) types!");
+  }
+  l(!f, "async bindings are only supported with JSPI");
+  c = b[1] !== null && c !== null;
+  var k;
+  a: {
+    for (k = 1; k < b.length; ++k) {
+      if (b[k]?.ia) {
+        k = !0;
+        break a;
+      }
+    }
+    k = !1;
+  }
+  a: {
+    for (var h = 1; h < b.length; ++h) {
+      if (b[h] !== null && b[h].ja) {
+        var n = !0;
+        break a;
+      }
+    }
+    n = !1;
+  }
+  h = n && !f && !k;
+  n && !h && (k = !0);
+  n = !b[0].aa;
+  var m = g - 2;
+  var q = b.length - 2;
+  for (var p = b.length - 1; p >= 2 && b[p].optional; --p) {
+    q--;
+  }
+  p = b[0];
+  var r = b[1];
+  d = [a, nb, d, e, Zb, p.l.bind(p), r?.u.bind(r)];
+  h && d.push(Wa, Sa);
+  for (e = 2; e < g; ++e) {
+    p = b[e], d.push(p.u.bind(p));
+  }
+  d.push(Yb, q, m);
+  b = `${c ? "t" : "f"}${n ? "t" : "f"}${f ? "t" : "f"}${h ? "s" : k ? "d" : "n"}${m}`;
+  f = $b[b];
+  l(f, `Missing embind invoker for signature: ${b}`);
+  b = f(...d);
+  return Mb(a, b);
+}
+var bc = (a, b) => {
+  for (var c = [], d = 0; d < a; d++) {
+    c.push(D[b + d * 4 >> 2]);
+  }
+  return c;
+}, cc = a => {
+  a = a.trim();
+  var b = a.indexOf("(");
+  if (b === -1) {
+    return a;
+  }
+  l(a.endsWith(")"), "Parentheses for argument names should match.");
+  return a.slice(0, b);
+}, dc = (a, b, c) => {
+  if (!(a instanceof Object)) {
+    throw new S(`${c} with invalid "this": ${a}`);
+  }
+  if (!(a instanceof b.j.constructor)) {
+    throw new S(`${c} incompatible with "this" of type ${a.constructor.name}`);
+  }
+  if (!a.h.i) {
+    throw new S(`cannot call emscripten binding method ${c} on deleted object`);
+  }
+  return Eb(a.h.i, a.h.m.j, b.j);
+}, ec = [], fc = {name:"emscripten::val", l:a => {
+  if (!a) {
+    throw new S(`Cannot use deleted val. handle = ${a}`);
+  }
+  l(a === 2 || U[a] !== void 0 && a % 2 === 0, `invalid handle: ${a}`);
+  var b = U[a];
+  if (a > 9 && 0 === --U[a + 1]) {
+    l(U[a] !== void 0, "decref for unallocated handle");
+    var c = U[a];
+    U[a] = void 0;
+    var d = ec[a];
+    d && (ec[a] = void 0, d(c));
+    Gb.push(a);
+  }
+  return b;
+}, u:(a, b) => Hb(b), B:Jb}, hc = (a, b, c) => {
+  switch(b) {
+    case 1:
+      return c ? function(d) {
+        return this.l(K[d]);
+      } : function(d) {
+        return this.l(L[d]);
+      };
+    case 2:
+      return c ? function(d) {
+        return this.l(Da[d >> 1]);
+      } : function(d) {
+        return this.l(M[d >> 1]);
+      };
+    case 4:
+      return c ? function(d) {
+        return this.l(Ea[d >> 2]);
+      } : function(d) {
+        return this.l(D[d >> 2]);
+      };
+    default:
+      throw new TypeError(`invalid integer width (${b}): ${a}`);
+  }
+}, ic = a => {
+  var b = R[a];
+  if (void 0 === b) {
+    throw a = `enum has unknown type ${Wb(a)}`, new S(a);
+  }
+  return b;
+}, Fa, Ga, jc = (a, b) => {
+  switch(b) {
+    case 4:
+      return function(c) {
+        return this.l(Fa[c >> 2]);
+      };
+    case 8:
+      return function(c) {
+        return this.l(Ga[c >> 3]);
+      };
+    default:
+      throw new TypeError(`invalid float width (${b}): ${a}`);
+  }
+}, kc = globalThis.TextDecoder ? new TextDecoder("utf-16le") : void 0, lc = (a, b, c) => {
+  l(a % 2 == 0, "pointer passed to UTF16ToString must be 2-byte aligned");
+  a >>= 1;
+  b = $a(M, a, Math.floor(b / 2), c);
+  if (b - a > 16 && kc) {
+    return kc.decode(M.subarray(a, b));
+  }
+  for (c = ""; a < b; ++a) {
+    c += String.fromCharCode(M[a]);
+  }
+  return c;
+}, mc = (a, b, c) => {
+  l(a % 4 == 0, "pointer passed to UTF32ToString must be 2-byte aligned");
+  var d = "";
+  a >>= 2;
+  for (var e = 0; !(e * 4 + 4 > b); e++) {
+    var f = D[a + e];
+    if (!f && !c) {
+      break;
+    }
+    d += String.fromCodePoint(f);
+  }
+  return d;
+}, nc = a => a.length * 2, oc = a => {
+  for (var b = 0, c = 0; c < a.length; ++c) {
+    a.codePointAt(c) > 65535 && c++, b += 4;
+  }
+  return b;
+}, pc = (a, b, c = 2147483647) => {
+  l(b % 2 == 0, "pointer passed to stringToUTF16 must be 2-byte aligned");
+  l(typeof c === "number", "stringToUTF16 requires a third parameter that specifies the length of the output buffer");
+  if (c < 2) {
+    return 0;
+  }
+  c -= 2;
+  var d = b;
+  c = c < a.length * 2 ? Math.floor(c / 2) : a.length;
+  for (var e = 0; e < c; ++e) {
+    Da[b >> 1] = a.charCodeAt(e), b += 2;
+  }
+  Da[b >> 1] = 0;
+  return b - d;
+}, qc = (a, b, c = 2147483647) => {
+  l(b % 4 == 0, "pointer passed to stringToUTF32 must be 4-byte aligned");
+  l(typeof c === "number", "stringToUTF32 requires a third parameter that specifies the length of the output buffer");
+  if (c < 4) {
+    return 0;
+  }
+  var d = b;
+  c = d + c - 4;
+  for (var e = 0; e < a.length; ++e) {
+    var f = a.codePointAt(e);
+    f > 65535 && e++;
+    Ea[b >> 2] = f;
+    b += 4;
+    if (b + 4 > c) {
+      break;
+    }
+  }
+  Ea[b >> 2] = 0;
+  return b - d;
+}, rc = [], sc = [null, [], []];
+(() => {
+  var a = Cb.prototype;
+  Object.assign(a, {isAliasOf:function(c) {
+    if (!(this instanceof Cb && c instanceof Cb)) {
+      return !1;
+    }
+    var d = this.h.m.j, e = this.h.i;
+    c.h = c.h;
+    var f = c.h.m.j;
+    for (c = c.h.i; d.v;) {
+      e = d.K(e), d = d.v;
+    }
+    for (; f.v;) {
+      c = f.K(c), f = f.v;
+    }
+    return d === f && e === c;
+  }, clone:function() {
+    this.h.i || Bb(this);
+    if (this.h.J) {
+      return this.h.count.value += 1, this;
+    }
+    var c = ub, d = Object, e = d.create, f = Object.getPrototypeOf(this), g = this.h;
+    c = c(e.call(d, f, {h:{value:{count:g.count, I:g.I, J:g.J, i:g.i, m:g.m, o:g.o, A:g.A}}}));
+    c.h.count.value += 1;
+    c.h.I = !1;
+    return c;
+  }, ["delete"]() {
+    this.h.i || Bb(this);
+    if (this.h.I && !this.h.J) {
+      throw new S("Object already scheduled for deletion");
+    }
+    zb(this);
+    var c = this.h;
+    --c.count.value;
+    0 === c.count.value && (c.o ? c.A.F(c.o) : c.m.j.F(c.i));
+    this.h.J || (this.h.o = void 0, this.h.i = void 0);
+  }, isDeleted:function() {
+    return !this.h.i;
+  }, deleteLater:function() {
+    this.h.i || Bb(this);
+    if (this.h.I && !this.h.J) {
+      throw new S("Object already scheduled for deletion");
+    }
+    Ab.push(this);
+    this.h.I = !0;
+    return this;
+  }});
+  var b = Symbol.dispose;
+  b && (a[b] = a["delete"]);
+})();
+Object.assign(Lb.prototype, {Z(a) {
+  this.T && (a = this.T(a));
+  return a;
+}, S(a) {
+  this.F?.(a);
+}, B:Jb, l:xb});
+l(U.length === 10);
+Module.print && (ma = Module.print);
+Module.printErr && (u = Module.printErr);
+Module.FS_createDataFile = Na;
+Module.FS_createPreloadedFile = Na;
+I("fetchSettings");
+I("logReadFiles");
+I("loadSplitModule");
+I("onMalloc");
+I("onRealloc");
+I("onFree");
+I("onSbrkGrow");
+I("onCOSCacheHit");
+I("onCOSCacheMiss");
+I("onCOSStore");
+I("GL_MAX_TEXTURE_IMAGE_UNITS");
+I("SDL_canPlayWithWebAudio");
+I("SDL_numSimultaneouslyQueuedBuffers");
+I("freePreloadedMediaOnUse");
+I("preinitializedWebGLContext");
+I("keyboardListeningElement");
+I("doNotCaptureKeyboard");
+I("extraStackTrace");
+I("preloadPlugins");
+I("preMainLoop");
+I("postMainLoop");
+I("forcedAspectRatio");
+I("mainScriptUrlOrBlob");
+I("onFullScreen");
+I("INITIAL_MEMORY");
+I("wasmMemory");
+I("wasmBinary");
+l(typeof Module.memoryInitializerPrefixURL === "undefined", "Module.memoryInitializerPrefixURL option was removed, use Module.locateFile instead");
+l(typeof Module.pthreadMainPrefixURL === "undefined", "Module.pthreadMainPrefixURL option was removed, use Module.locateFile instead");
+l(typeof Module.cdInitializerPrefixURL === "undefined", "Module.cdInitializerPrefixURL option was removed, use Module.locateFile instead");
+l(typeof Module.filePackagePrefixURL === "undefined", "Module.filePackagePrefixURL option was removed, use Module.locateFile instead");
+l(typeof Module.read === "undefined", "Module.read option was removed");
+l(typeof Module.readAsync === "undefined", "Module.readAsync option was removed (modify readAsync in JS)");
+l(typeof Module.readBinary === "undefined", "Module.readBinary option was removed (modify readBinary in JS)");
+l(typeof Module.setWindowTitle === "undefined", "Module.setWindowTitle option was removed (modify emscripten_set_window_title in JS)");
+l(typeof Module.TOTAL_MEMORY === "undefined", "Module.TOTAL_MEMORY has been renamed Module.INITIAL_MEMORY");
+l(typeof Module.ENVIRONMENT === "undefined", "Module.ENVIRONMENT has been deprecated. To force the environment, use the ENVIRONMENT compile-time option (for example, -sENVIRONMENT=web or -sENVIRONMENT=node)");
+l(typeof Module.STACK_SIZE === "undefined", "STACK_SIZE can no longer be set at runtime.  Use -sSTACK_SIZE at link time");
+l(typeof Module.wasmMemory === "undefined", "Use of `wasmMemory` detected.  Use -sIMPORTED_MEMORY to define wasmMemory externally");
+l(typeof Module.INITIAL_MEMORY === "undefined", "Detected runtime INITIAL_MEMORY setting.  Use -sIMPORTED_MEMORY to define wasmMemory dynamically");
+var tc = Module.preInit;
+if (tc) {
+  for (typeof tc === "function" && (Module.preInit = tc = [tc]); tc.length > 0;) {
+    tc.shift()();
+  }
+}
+ta("preInit");
+"writeI53ToI64 writeI53ToI64Clamped writeI53ToI64Signaling writeI53ToU64Clamped writeI53ToU64Signaling readI53FromI64 readI53FromU64 convertI32PairToI53 convertI32PairToI53Checked convertU32PairToI53 getTempRet0 zeroMemory exitJS withStackSave strError inetPton4 inetNtop4 inetPton6 inetNtop6 runMainThreadEmAsm jstoi_q getExecutableName autoResumeAudioContext getDynCaller dynCall handleException keepRuntimeAlive runtimeKeepalivePush runtimeKeepalivePop callUserCallback maybeExit asyncLoad asmjsMangle mmapAlloc HandleAllocator getUniqueRunDependency addRunDependency removeRunDependency addOnInit addOnPostCtor addOnPreMain addOnExit STACK_SIZE POINTER_SIZE ASSERTIONS ccall cwrap convertJsFunctionToWasm getEmptyTableSlot updateTableMap getFunctionAddress removeFunction setValue getValue intArrayFromString intArrayToString stringToAscii stringToNewUTF8 stringToUTF8OnStack writeArrayToMemory registerKeyEventCallback maybeCStringToJsString findEventTarget getBoundingClientRect fillMouseEventData registerMouseEventCallback registerWheelEventCallback registerUiEventCallback registerFocusEventCallback fillDeviceOrientationEventData registerDeviceOrientationEventCallback fillDeviceMotionEventData registerDeviceMotionEventCallback screenOrientation fillOrientationChangeEventData registerOrientationChangeEventCallback fillFullscreenChangeEventData registerFullscreenChangeEventCallback callCanvasResizedCallback JSEvents_requestFullscreen JSEvents_resizeCanvasForFullscreen registerRestoreOldStyle hideEverythingExceptGivenElement restoreHiddenElements setLetterbox currentFullscreenStrategy softFullscreenResizeWebGLRenderTarget doRequestFullscreen fillPointerlockChangeEventData registerPointerlockChangeEventCallback registerPointerlockErrorEventCallback requestPointerLock fillVisibilityChangeEventData registerVisibilityChangeEventCallback registerTouchEventCallback fillGamepadEventData registerGamepadEventCallback registerBeforeUnloadEventCallback fillBatteryEventData registerBatteryEventCallback setCanvasElementSize getCanvasElementSize jsStackTrace getCallstack convertPCtoSourceLocation getEnvStrings checkWasiClock wasiRightsToMuslOFlags wasiOFlagsToMuslOFlags initRandomFill randomFill safeSetTimeout safeClearTimeout setImmediateWrapped safeRequestAnimationFrame clearImmediateWrapped registerPostMainLoop registerPreMainLoop getPromise makePromise addPromise idsToPromises makePromiseCallback incrementUncaughtExceptionCount decrementUncaughtExceptionCount Browser_asyncPrepareDataCounter isLeapYear ydayFromDate arraySum addDays getSocketFromFD getSocketAddress heapObjectForWebGLType toTypedArrayIndex webgl_enable_ANGLE_instanced_arrays webgl_enable_OES_vertex_array_object webgl_enable_WEBGL_draw_buffers webgl_enable_WEBGL_multi_draw webgl_enable_EXT_polygon_offset_clamp webgl_enable_EXT_clip_control webgl_enable_WEBGL_polygon_mode emscriptenWebGLGet computeUnpackAlignedImageSize colorChannelsInGlTextureFormat emscriptenWebGLGetTexPixelData emscriptenWebGLGetUniform webglGetProgramUniformLocation webglGetUniformLocation webglPrepareUniformLocationsBeforeFirstUse webglGetLeftBracePos emscriptenWebGLGetVertexAttrib __glGetActiveAttribOrUniform writeGLArray registerWebGlEventCallback runAndAbortIfError writeStringToMemory writeAsciiToMemory allocateUTF8 allocateUTF8OnStack demangle stackTrace getNativeTypeSize getInheritedInstanceCount getLiveInheritedInstances getFunctionArgsName PureVirtualError createJsInvoker registerInheritedInstance unregisterInheritedInstance installIndexedIterator setDelayFunction count_emval_handles getStringOrSymbol emval_returnValue emval_lookupTypes emval_addMethodCaller isCppExceptionObject".split(" ").forEach(function(a) {
+  ua(a);
+});
+"run out err callMain abort wasmExports writeStackCookie checkStackCookie INT53_MAX INT53_MIN bigintToI53Checked HEAP8 HEAPU8 HEAP16 HEAPU16 HEAP32 HEAPU32 HEAPF32 HEAPF64 HEAP64 HEAPU64 stackSave stackRestore stackAlloc setTempRet0 createNamedFunction ptrToString getHeapMax growMemory ENV ERRNO_CODES warnOnce readEmAsmArgsArray readEmAsmArgs runEmAsmFunction getWasmTableEntry alignMemory wasmTable wasmMemory noExitRuntime addOnPreRun addOnPostRun STACK_ALIGN freeTableIndexes functionsInTableMap addFunction PATH PATH_FS UTF8Decoder UTF8ArrayToString UTF8ToString stringToUTF8Array stringToUTF8 lengthBytesUTF8 AsciiToString UTF16Decoder UTF16ToString stringToUTF16 lengthBytesUTF16 UTF32ToString stringToUTF32 lengthBytesUTF32 JSEvents specialHTMLTargets findCanvasEventTarget restoreOldWindowedStyle UNWIND_CACHE ExitStatus flush_NO_FILESYSTEM emSetImmediate emClearImmediate promiseMap uncaughtExceptionCount exceptionLast exceptionCaught ExceptionInfo findMatchingCatch getExceptionMessageCommon incrementExceptionRefcount decrementExceptionRefcount getExceptionMessage Browser requestFullscreen setCanvasSize createContext wget MONTH_DAYS_REGULAR MONTH_DAYS_LEAP MONTH_DAYS_REGULAR_CUMULATIVE MONTH_DAYS_LEAP_CUMULATIVE SYSCALLS tempFixedLengthArray miniTempWebGLFloatBuffers miniTempWebGLIntBuffers GL AL GLUT EGL GLEW IDBStore SDL SDL_gfx print printErr jstoi_s InternalError BindingError throwInternalError throwBindingError registeredTypes awaitingDependencies typeDependencies tupleRegistrations structRegistrations sharedRegisterType whenDependentTypesAreResolved getTypeName getFunctionName heap32VectorToArray requireRegisteredType usesDestructorStack argsUseStackAlloc checkArgCount getEnumValueType getRequiredArgCount UnboundTypeError invokerFunctions EmValType EmValOptionalType throwUnboundTypeError ensureOverloadTable exposePublicSymbol replacePublicSymbol embindRepr registeredInstances getBasestPointer getInheritedInstance registeredPointers registerType integerReadValueFromPointer enumReadValueFromPointer floatReadValueFromPointer assertIntegerRange readPointer runDestructors craftInvokerFunction embind__requireFunction genericPointerToWireType constNoSmartPtrRawPointerToWireType nonConstNoSmartPtrRawPointerToWireType init_RegisteredPointer RegisteredPointer RegisteredPointer_fromWireType runDestructor releaseClassHandle finalizationRegistry detachFinalizer attachFinalizer makeClassHandle init_ClassHandle ClassHandle throwInstanceAlreadyDeleted deletionQueue flushPendingDeletes delayFunction RegisteredClass shallowCopyInternalPointer downcastPointer upcastPointer validateThis makeLegalFunctionName emval_freelist emval_exception_decrefs emval_handles emval_symbols Emval emval_methodCallers emval_invokerFunctions".split(" ").forEach(ua);
+var uc = {100032:() => {
+  Module.pavedata.type = Module["pavedata.type"];
+  delete Module["pavedata.type"];
+  Module.pavedata.direction = Module["pavedata.direction"];
+  delete Module["pavedata.direction"];
+  Module.LEsystem.resulttype = Module["LEsystem.resulttype"];
+  delete Module["LEsystem.resulttype"];
+}}, F = H("_free"), vc = H("_malloc"), Vb = H("___getTypeName"), wa = H("_emscripten_stack_get_end"), Z = H("_setThrew"), gb = H("__emscripten_tempret_set"), wc = H("_emscripten_stack_init"), G = H("__emscripten_stack_restore"), pa = H("__emscripten_stack_alloc"), C = H("_emscripten_stack_get_current"), xc = H("___cxa_increment_exception_refcount"), qa = H("___get_exception_message"), hb = H("___cxa_can_catch"), yc = H("___cxa_get_exception_ptr"), Ca = H("wasmMemory"), Ob = H("wasmTable"), Nc = {__assert_fail:(a, 
+b, c, d) => y(`Assertion failed: ${E(a)}, at: ` + [b ? E(b) : "unknown filename", c, d ? E(d) : "unknown function"]), __cxa_begin_catch:a => {
+  var b = new cb(a);
+  K[b.i + 12] == 0 && (K[b.i + 12] = 1, eb--);
+  K[b.i + 13] = 0;
+  db.push(b);
+  return yc(a);
+}, __cxa_find_matching_catch_2:() => ib([]), __cxa_find_matching_catch_3:a => ib([a]), __cxa_throw:(a, b, c) => {
+  (new cb(a)).init(b, c);
+  xc(a);
+  a = fb = new oa(a);
+  eb++;
+  throw a;
+}, __resumeException:a => {
+  a = fb ??= new oa(a);
+  throw a;
+}, _abort_js:() => y("native code called abort()"), _embind_register_bigint:(a, b, c, d, e) => {
+  b = P(b);
+  var f = d === 0n, g = k => k;
+  if (f) {
+    let k = c * 8;
+    g = h => BigInt.asUintN(k, h);
+    e = g(e);
+  }
+  T(a, {name:b, l:g, u:(k, h) => {
+    if (typeof h === "number") {
+      h = BigInt(h);
+    } else if (typeof h !== "bigint") {
+      throw new TypeError(`Cannot convert "${Q(h)}" to ${b}`);
+    }
+    kb(b, h, d, e);
+    return h;
+  }, B:lb(b, c, !f)});
+}, _embind_register_bool:(a, b, c, d) => {
+  b = P(b);
+  T(a, {name:b, l:function(e) {
+    return !!e;
+  }, u:function(e, f) {
+    return f ? c : d;
+  }, B:function(e) {
+    return this.l(L[e]);
+  }});
+}, _embind_register_class:(a, b, c, d, e, f, g, k, h, n, m, q, p) => {
+  m = P(m);
+  f = X(e, f);
+  k &&= X(g, k);
+  n &&= X(h, n);
+  p = X(q, p);
+  var r = Sb(m);
+  Rb(r, function() {
+    Xb(`Cannot construct ${m} due to unbound types`, [d]);
+  });
+  Y([a, b, c], d ? [d] : [], t => {
+    t = t[0];
+    if (d) {
+      var v = t.j;
+      var x = v.D;
+    } else {
+      x = Cb.prototype;
+    }
+    t = Mb(m, function(...J) {
+      if (Object.getPrototypeOf(this) !== A) {
+        throw new S(`Use 'new' to construct ${m}`);
+      }
+      if (void 0 === w.H) {
+        throw new S(`${m} has no accessible constructor`);
+      }
+      var N = w.H[J.length];
+      if (void 0 === N) {
+        throw new S(`Tried to invoke ctor of ${m} with invalid number of parameters (${J.length}) - expected (${Object.keys(w.H).toString()}) parameters instead!`);
+      }
+      return N.apply(this, J);
+    });
+    var A = Object.create(x, {constructor:{value:t}});
+    t.prototype = A;
+    var w = new Db(m, t, A, p, v, f, k, n);
+    if (w.v) {
+      var B;
+      (B = w.v).R ?? (B.R = []);
+      w.v.R.push(w);
+    }
+    v = new Lb(m, w, !0, !1, !1);
+    B = new Lb(m + "*", w, !1, !1, !1);
+    x = new Lb(m + " const*", w, !1, !0, !1);
+    wb[a] = {pointerType:B, W:x};
+    Tb(r, t);
+    return [v, B, x];
+  });
+}, _embind_register_class_constructor:(a, b, c, d, e, f) => {
+  l(b > 0);
+  var g = bc(b, c);
+  e = X(d, e);
+  Y([], [a], k => {
+    k = k[0];
+    var h = `constructor ${k.name}`;
+    void 0 === k.j.H && (k.j.H = []);
+    if (void 0 !== k.j.H[b - 1]) {
+      throw new S(`Cannot register multiple constructors with identical number of parameters (${b - 1}) for class '${k.name}'! Overload resolution is currently only performed using the parameter count, not actual type info!`);
+    }
+    k.j.H[b - 1] = () => {
+      Xb(`Cannot construct ${k.name} due to unbound types`, g);
+    };
+    Y([], g, n => {
+      n.splice(1, 0, null);
+      k.j.H[b - 1] = ac(h, n, null, e, f);
+      return [];
+    });
+    return [];
+  });
+}, _embind_register_class_function:(a, b, c, d, e, f, g, k, h) => {
+  var n = bc(c, d);
+  b = P(b);
+  b = cc(b);
+  f = X(e, f, h);
+  Y([], [a], m => {
+    function q() {
+      Xb(`Cannot call ${p} due to unbound types`, n);
+    }
+    m = m[0];
+    var p = `${m.name}.${b}`;
+    b.startsWith("@@") && (b = Symbol[b.substring(2)]);
+    k && m.j.ea.push(b);
+    var r = m.j.D, t = r[b];
+    void 0 === t || void 0 === t.C && t.className !== m.name && t.G === c - 2 ? (q.G = c - 2, q.className = m.name, r[b] = q) : (Pb(r, b, p), r[b].C[c - 2] = q);
+    Y([], n, v => {
+      v = ac(p, v, m, f, g, h);
+      void 0 === r[b].C ? (v.G = c - 2, r[b] = v) : r[b].C[c - 2] = v;
+      return [];
+    });
+    return [];
+  });
+}, _embind_register_class_property:(a, b, c, d, e, f, g, k, h, n) => {
+  b = P(b);
+  e = X(d, e);
+  Y([], [a], m => {
+    m = m[0];
+    var q = `${m.name}.${b}`, p = {get() {
+      Xb(`Cannot access ${q} due to unbound types`, [c, g]);
+    }, enumerable:!0, configurable:!0};
+    p.set = h ? () => Xb(`Cannot access ${q} due to unbound types`, [c, g]) : () => {
+      throw new S(q + " is a read-only property");
+    };
+    Object.defineProperty(m.j.D, b, p);
+    Y([], h ? [c, g] : [c], r => {
+      var t = r[0], v = {get() {
+        var A = dc(this, m, q + " getter");
+        return t.l(e(f, A));
+      }, enumerable:!0};
+      if (h) {
+        h = X(k, h);
+        var x = r[1];
+        v.set = function(A) {
+          var w = dc(this, m, q + " setter"), B = [];
+          h(n, w, x.u(B, A));
+          Zb(B);
+        };
+      }
+      Object.defineProperty(m.j.D, b, v);
+      return [];
+    });
+    return [];
+  });
+}, _embind_register_emval:a => T(a, fc), _embind_register_enum:(a, b, c, d, e) => {
+  b = P(b);
+  e = e ? e === 1 ? "number" : "string" : "object";
+  switch(e) {
+    case "object":
+      function g() {
+      }g.values = {};
+      T(a, {name:b, constructor:g, valueType:e, l:function(k) {
+        return this.constructor.values[k];
+      }, u:(k, h) => h.value, B:hc(b, c, d)});
+      Rb(b, g);
+      break;
+    case "number":
+      var f = {};
+      T(a, {name:b, P:f, valueType:e, l:k => k, u:(k, h) => h, B:hc(b, c, d)});
+      Rb(b, f);
+      delete Module[b].G;
+      break;
+    case "string":
+      f = {}, T(a, {name:b, V:{}, U:{}, P:f, valueType:e, l:function(k) {
+        return this.U[k];
+      }, u:function(k, h) {
+        return this.V[h];
+      }, B:hc(b, c, d)}), Rb(b, f), delete Module[b].G;
+  }
+}, _embind_register_enum_value:(a, b, c) => {
+  var d = ic(a);
+  b = P(b);
+  switch(d.valueType) {
+    case "object":
+      a = d.constructor;
+      d = Object.create(d.constructor.prototype, {value:{value:c}, constructor:{value:Mb(`${d.name}_${b}`, function() {
+      })}});
+      a.values[c] = d;
+      a[b] = d;
+      break;
+    case "number":
+      d.P[b] = c;
+      break;
+    case "string":
+      d.V[b] = c, d.U[c] = b, d.P[b] = b;
+  }
+}, _embind_register_float:(a, b, c) => {
+  b = P(b);
+  T(a, {name:b, l:d => d, u:(d, e) => {
+    if (typeof e !== "number" && typeof e !== "boolean") {
+      throw new TypeError(`Cannot convert ${Q(e)} to ${b}`);
+    }
+    return e;
+  }, B:jc(b, c)});
+}, _embind_register_integer:(a, b, c, d, e) => {
+  b = P(b);
+  var f = k => k;
+  if (d === 0) {
+    var g = 32 - 8 * c;
+    f = k => k << g >>> g;
+    e = f(e);
+  }
+  T(a, {name:b, l:f, u:(k, h) => {
+    if (typeof h !== "number" && typeof h !== "boolean") {
+      throw new TypeError(`Cannot convert "${Q(h)}" to ${b}`);
+    }
+    kb(b, h, d, e);
+    return h;
+  }, B:lb(b, c, d !== 0)});
+}, _embind_register_memory_view:(a, b, c) => {
+  function d(f) {
+    return new e(K.buffer, D[f + 4 >> 2], D[f >> 2]);
+  }
+  var e = [Int8Array, Uint8Array, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array, Uint8ClampedArray, BigInt64Array, BigUint64Array][b];
+  c = P(c);
+  T(a, {name:c, l:d, B:d}, {$:!0});
+}, _embind_register_std_string:(a, b) => {
+  b = P(b);
+  T(a, {name:b, l(c) {
+    var d = E(c + 4, D[c >> 2], !0);
+    F(c);
+    return d;
+  }, u(c, d) {
+    d instanceof ArrayBuffer && (d = new Uint8Array(d));
+    var e = typeof d === "string";
+    if (!(e || ArrayBuffer.isView(d) && d.BYTES_PER_ELEMENT == 1)) {
+      throw new S("Cannot pass non-string to std::string");
+    }
+    if (e) {
+      for (var f = c = 0; f < d.length; ++f) {
+        var g = d.codePointAt(f);
+        g <= 127 ? c++ : g <= 2047 ? c += 2 : g <= 65535 ? c += 3 : (c += 4, f++);
+      }
+    } else {
+      c = d.length;
+    }
+    g = c;
+    c = vc(4 + g + 1);
+    f = c + 4;
+    D[c >> 2] = g;
+    if (e) {
+      if (g += 1, l(typeof g === "number", "stringToUTF8 requires a third parameter that specifies the length of the output buffer"), e = f, f = L, l(typeof d === "string", `stringToUTF8Array expects a string (got ${typeof d})`), g > 0) {
+        g = e + g - 1;
+        for (var k = 0; k < d.length; ++k) {
+          var h = d.codePointAt(k);
+          if (h <= 127) {
+            if (e >= g) {
+              break;
+            }
+            f[e++] = h;
+          } else if (h <= 2047) {
+            if (e + 1 >= g) {
+              break;
+            }
+            f[e++] = 192 | h >> 6;
+            f[e++] = 128 | h & 63;
+          } else if (h <= 65535) {
+            if (e + 2 >= g) {
+              break;
+            }
+            f[e++] = 224 | h >> 12;
+            f[e++] = 128 | h >> 6 & 63;
+            f[e++] = 128 | h & 63;
+          } else {
+            if (e + 3 >= g) {
+              break;
+            }
+            h > 1114111 && Ya(`Invalid Unicode code point ${za(h)} encountered when serializing a JS string to a UTF-8 string in wasm memory! (Valid unicode code points should be in range 0-0x10FFFF).`);
+            f[e++] = 240 | h >> 18;
+            f[e++] = 128 | h >> 12 & 63;
+            f[e++] = 128 | h >> 6 & 63;
+            f[e++] = 128 | h & 63;
+            k++;
+          }
+        }
+        f[e] = 0;
+      }
+    } else {
+      L.set(d, f);
+    }
+    return c;
+  }, B:Jb});
+}, _embind_register_std_wstring:(a, b, c) => {
+  c = P(c);
+  if (b === 2) {
+    var d = lc;
+    var e = pc;
+    var f = nc;
+  } else {
+    l(b === 4, "only 2-byte and 4-byte strings are currently supported"), d = mc, e = qc, f = oc;
+  }
+  T(a, {name:c, l:g => {
+    var k = d(g + 4, D[g >> 2] * b, !0);
+    F(g);
+    return k;
+  }, u:(g, k) => {
+    if (typeof k !== "string") {
+      throw new S(`Cannot pass non-string to C++ string type ${c}`);
+    }
+    g = f(k);
+    var h = vc(4 + g + b);
+    D[h >> 2] = g / b;
+    e(k, h + 4, g + b);
+    return h;
+  }, B:Jb});
+}, _embind_register_void:(a, b) => {
+  b = P(b);
+  T(a, {aa:!0, name:b, l:() => {
+  }, u:() => {
+  }});
+}, emscripten_asm_const_int:(a, b, c) => {
+  l(Array.isArray(rc));
+  l(c % 16 == 0);
+  rc.length = 0;
+  for (var d; d = L[b++];) {
+    var e = String.fromCharCode(d), f = ["d", "f", "i", "p"];
+    f.push("j");
+    l(f.includes(e), `Invalid character ${d}("${e}") in readEmAsmArgs! Use only [${f}], and do not specify "v" for void return argument.`);
+    e = d != 105;
+    e &= d != 112;
+    c += e && c % 8 ? 4 : 0;
+    rc.push(d == 112 ? D[c >> 2] : d == 106 ? Ha[c >> 3] : d == 105 ? Ea[c >> 2] : Ga[c >> 3]);
+    c += e ? 8 : 4;
+  }
+  l(Qb(uc, a), `No EM_ASM constant found at address ${a}.  The loaded WebAssembly file is likely out of sync with the generated JavaScript.`);
+  return uc[a](...rc);
+}, emscripten_resize_heap:a => {
+  var b = L.length;
+  a >>>= 0;
+  l(a > b);
+  if (a > 2147483648) {
+    return u(`Cannot enlarge memory, requested ${a} bytes, but the limit is 2147483648 bytes!`), !1;
+  }
+  for (var c = 1; c <= 4; c *= 2) {
+    var d = b * (1 + 0.2 / c);
+    d = Math.min(d, a + 100663296);
+    var e = Math, f = e.min;
+    d = Math.max(a, d);
+    l(65536, "alignment argument is required");
+    e = f.call(e, 2147483648, Math.ceil(d / 65536) * 65536);
+    a: {
+      f = e;
+      d = Ca.buffer.byteLength;
+      try {
+        Ca.grow((f - d + 65535) / 65536 | 0);
+        Ba();
+        var g = 1;
+        break a;
+      } catch (k) {
+        u(`growMemory: Attempted to grow heap from ${d} bytes to ${f} bytes, but got error: ${k}`);
+      }
+      g = void 0;
+    }
+    if (g) {
+      return !0;
+    }
+  }
+  u(`Failed to grow the heap from ${b} bytes to ${e} bytes, not enough memory!`);
+  return !1;
+}, fd_close:() => {
+  y("fd_close called without SYSCALLS_REQUIRE_FILESYSTEM");
+}, fd_seek:function() {
+  return 70;
+}, fd_write:(a, b, c, d) => {
+  for (var e = 0, f = 0; f < c; f++) {
+    var g = D[b >> 2], k = D[b + 4 >> 2];
+    b += 8;
+    for (var h = 0; h < k; h++) {
+      var n = a, m = L[g + h], q = sc[n];
+      l(q);
+      m && m !== 10 ? q.push(m) : ((n === 1 ? ma : u)(ab(q)), q.length = 0);
+    }
+    e += k;
+  }
+  D[d >> 2] = e;
+  return 0;
+}, invoke_dd:zc, invoke_di:Ac, invoke_diii:Bc, invoke_diiid:Cc, invoke_diiiii:Dc, invoke_ii:Ec, invoke_iii:Fc, invoke_iiii:Gc, invoke_iiiii:Hc, invoke_v:Ic, invoke_vi:Jc, invoke_vii:Kc, invoke_viii:Lc, invoke_viiii:Mc};
+function Fc(a, b, c) {
+  var d = C();
+  try {
+    return V(a)(b, c);
+  } catch (e) {
+    G(d);
+    if (!(e instanceof z)) {
+      throw e;
+    }
+    Z(1, 0);
+  }
+}
+function Kc(a, b, c) {
+  var d = C();
+  try {
+    V(a)(b, c);
+  } catch (e) {
+    G(d);
+    if (!(e instanceof z)) {
+      throw e;
+    }
+    Z(1, 0);
+  }
+}
+function Hc(a, b, c, d, e) {
+  var f = C();
+  try {
+    return V(a)(b, c, d, e);
+  } catch (g) {
+    G(f);
+    if (!(g instanceof z)) {
+      throw g;
+    }
+    Z(1, 0);
+  }
+}
+function Ac(a, b) {
+  var c = C();
+  try {
+    return V(a)(b);
+  } catch (d) {
+    G(c);
+    if (!(d instanceof z)) {
+      throw d;
+    }
+    Z(1, 0);
+  }
+}
+function Lc(a, b, c, d) {
+  var e = C();
+  try {
+    V(a)(b, c, d);
+  } catch (f) {
+    G(e);
+    if (!(f instanceof z)) {
+      throw f;
+    }
+    Z(1, 0);
+  }
+}
+function Jc(a, b) {
+  var c = C();
+  try {
+    V(a)(b);
+  } catch (d) {
+    G(c);
+    if (!(d instanceof z)) {
+      throw d;
+    }
+    Z(1, 0);
+  }
+}
+function zc(a, b) {
+  var c = C();
+  try {
+    return V(a)(b);
+  } catch (d) {
+    G(c);
+    if (!(d instanceof z)) {
+      throw d;
+    }
+    Z(1, 0);
+  }
+}
+function Mc(a, b, c, d, e) {
+  var f = C();
+  try {
+    V(a)(b, c, d, e);
+  } catch (g) {
+    G(f);
+    if (!(g instanceof z)) {
+      throw g;
+    }
+    Z(1, 0);
+  }
+}
+function Ec(a, b) {
+  var c = C();
+  try {
+    return V(a)(b);
+  } catch (d) {
+    G(c);
+    if (!(d instanceof z)) {
+      throw d;
+    }
+    Z(1, 0);
+  }
+}
+function Gc(a, b, c, d) {
+  var e = C();
+  try {
+    return V(a)(b, c, d);
+  } catch (f) {
+    G(e);
+    if (!(f instanceof z)) {
+      throw f;
+    }
+    Z(1, 0);
+  }
+}
+function Cc(a, b, c, d, e) {
+  var f = C();
+  try {
+    return V(a)(b, c, d, e);
+  } catch (g) {
+    G(f);
+    if (!(g instanceof z)) {
+      throw g;
+    }
+    Z(1, 0);
+  }
+}
+function Dc(a, b, c, d, e, f) {
+  var g = C();
+  try {
+    return V(a)(b, c, d, e, f);
+  } catch (k) {
+    G(g);
+    if (!(k instanceof z)) {
+      throw k;
+    }
+    Z(1, 0);
+  }
+}
+function Bc(a, b, c, d) {
+  var e = C();
+  try {
+    return V(a)(b, c, d);
+  } catch (f) {
+    G(e);
+    if (!(f instanceof z)) {
+      throw f;
+    }
+    Z(1, 0);
+  }
+}
+function Ic(a) {
+  var b = C();
+  try {
+    V(a)();
+  } catch (c) {
+    G(b);
+    if (!(c instanceof z)) {
+      throw c;
+    }
+    Z(1, 0);
+  }
+}
+var Oc, Pc;
+Pc = await (async function() {
+  function a(f) {
+    f = Pc = f.exports;
+    l(typeof f.free !== "undefined", "missing Wasm export: free");
+    l(typeof f.malloc !== "undefined", "missing Wasm export: malloc");
+    l(typeof f.__getTypeName !== "undefined", "missing Wasm export: __getTypeName");
+    l(typeof f.fflush !== "undefined", "missing Wasm export: fflush");
+    l(typeof f.emscripten_stack_get_end !== "undefined", "missing Wasm export: emscripten_stack_get_end");
+    l(typeof f.emscripten_stack_get_base !== "undefined", "missing Wasm export: emscripten_stack_get_base");
+    l(typeof f.setThrew !== "undefined", "missing Wasm export: setThrew");
+    l(typeof f._emscripten_tempret_set !== "undefined", "missing Wasm export: _emscripten_tempret_set");
+    l(typeof f.emscripten_stack_init !== "undefined", "missing Wasm export: emscripten_stack_init");
+    l(typeof f.emscripten_stack_get_free !== "undefined", "missing Wasm export: emscripten_stack_get_free");
+    l(typeof f._emscripten_stack_restore !== "undefined", "missing Wasm export: _emscripten_stack_restore");
+    l(typeof f._emscripten_stack_alloc !== "undefined", "missing Wasm export: _emscripten_stack_alloc");
+    l(typeof f.emscripten_stack_get_current !== "undefined", "missing Wasm export: emscripten_stack_get_current");
+    l(typeof f.__cxa_increment_exception_refcount !== "undefined", "missing Wasm export: __cxa_increment_exception_refcount");
+    l(typeof f.__cxa_decrement_exception_refcount !== "undefined", "missing Wasm export: __cxa_decrement_exception_refcount");
+    l(typeof f.__get_exception_message !== "undefined", "missing Wasm export: __get_exception_message");
+    l(typeof f.__cxa_can_catch !== "undefined", "missing Wasm export: __cxa_can_catch");
+    l(typeof f.__cxa_get_exception_ptr !== "undefined", "missing Wasm export: __cxa_get_exception_ptr");
+    l(typeof f.memory !== "undefined", "missing Wasm export: memory");
+    l(typeof f.__indirect_function_table !== "undefined", "missing Wasm export: __indirect_function_table");
+    F = O("free", f.free, 1);
+    vc = O("malloc", f.malloc, 1);
+    Vb = O("__getTypeName", f.__getTypeName, 1);
+    O("fflush", f.fflush, 1);
+    wa = f.emscripten_stack_get_end;
+    Z = O("setThrew", f.setThrew, 2);
+    gb = O("_emscripten_tempret_set", f._emscripten_tempret_set, 1);
+    wc = f.emscripten_stack_init;
+    G = f._emscripten_stack_restore;
+    pa = f._emscripten_stack_alloc;
+    C = f.emscripten_stack_get_current;
+    xc = O("__cxa_increment_exception_refcount", f.__cxa_increment_exception_refcount, 1);
+    O("__cxa_decrement_exception_refcount", f.__cxa_decrement_exception_refcount, 1);
+    qa = O("__get_exception_message", f.__get_exception_message, 3);
+    hb = O("__cxa_can_catch", f.__cxa_can_catch, 3);
+    yc = O("__cxa_get_exception_ptr", f.__cxa_get_exception_ptr, 1);
+    Ca = f.memory;
+    Ob = f.__indirect_function_table;
+    Ba();
+    return Pc;
+  }
+  var b = Module, c = {env:Nc, wasi_snapshot_preview1:Nc}, d = Module.instantiateWasm;
+  if (d) {
+    return new Promise(f => {
+      try {
+        d(c, g => {
+          f(a(g));
+        });
+      } catch (g) {
+        throw u(`Module.instantiateWasm callback failed with error: ${g}`), g;
+      }
+    });
+  }
+  Oa ??= Module.locateFile ? Module.locateFile ? Module.locateFile("openpave.wasm", ha) : ha + "openpave.wasm" : (new URL("openpave.wasm", import.meta.url)).href;
+  var e = await Ra(c);
+  l(Module === b, "the Module object should not be replaced during async compilation - perhaps the order of HTML elements is wrong?");
+  b = null;
+  return a(e.instance);
+}());
+await (async function() {
+  l(!Oc);
+  Oc = !0;
+  wc();
+  va();
+  Ja();
+  var a = Module.setStatus;
+  a && (a("Running..."), await new Promise(b => setTimeout(b, 1)), setTimeout(a, 1, ""));
+  na || (l(!Aa), Aa = !0, ya(), Pc.__wasm_call_ctors(), ya(), Module.onRuntimeInitialized?.(), ta("onRuntimeInitialized"), l(!Module._main, 'compiled without a main, but one is present. if you added it from JS, use Module["onRuntimeInitialized"]'), La());
+}());
+for (let a of Object.keys(Module)) {
+  a in moduleArg || Object.defineProperty(moduleArg, a, {configurable:!0, get() {
+    y(`Access to module property ('${a}') is no longer possible via the module constructor argument; Instead, use the result of the module constructor.`);
+  }});
+}
+
+
+
+  return Module;
+}
+
+// Export using a UMD style export, or ES6 exports if selected
 export default OP;
+

@@ -20,8 +20,8 @@ const tools = [
 	},
 	{
 		href: resolve('downloads/'),
-		title: 'Excel spreadsheet',
-		text: 'The same layered elastic calculation as a spreadsheet, to download and build on.',
+		title: 'Downloads',
+		text: 'The Excel workbook, and the library for Python, MATLAB and other languages.',
 	},
 ];
 </script>
