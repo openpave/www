@@ -3,14 +3,6 @@
 # <IfModule>, so that a server without it serves the site without these extras
 # instead of failing.
 
-# The site's address is openpave.org, without "www". Anyone who arrives at the
-# longer name is sent to the same page at the shorter one.
-<IfModule mod_rewrite.c>
-	RewriteEngine On
-	RewriteCond %{HTTP_HOST} ^www\.openpave\.org$ [NC]
-	RewriteRule ^ https://openpave.org%{REQUEST_URI} [R=301,L]
-</IfModule>
-
 # An address with no page gets the fallback page, which shows the site's own
 # "page not found" (src/routes/+error.svelte). The response is still a 404.
 ErrorDocument 404 /200.html
