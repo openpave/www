@@ -26,6 +26,14 @@ const tools = [
 ];
 </script>
 
+<svelte:head>
+	<title>OpenPave.org: Open Source Pavement Engineering</title>
+	<meta
+		name="description"
+		content="Open source pavement engineering software: layered elastic and back-calculation calculators that run in your browser, and the library behind them."
+	/>
+</svelte:head>
+
 <article class="page prose dark:prose-invert">
 	<h2>Welcome to OpenPave.org</h2>
 

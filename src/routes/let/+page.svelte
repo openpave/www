@@ -149,6 +149,14 @@ $effect(() => {
 });
 </script>
 
+<svelte:head>
+	<title>Layer Elastic Calculator - OpenPave.org</title>
+	<meta
+		name="description"
+		content="Calculate stresses, strains and deflections in a layered elastic pavement structure under any number of circular loads, in your browser."
+	/>
+</svelte:head>
+
 <div id="app-layerelastic" class="mx-auto max-w-[120ch] text-sm">
 	<Accordion.Root type="multiple" bind:value={open}>
 		<Accordion.Item value="layers">

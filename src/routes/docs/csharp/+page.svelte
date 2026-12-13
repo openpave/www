@@ -30,6 +30,10 @@ using (LESystem s = new LESystem()) {
 
 <svelte:head>
 	<title>OpenPave.org for C#</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements from C# and .NET, using the OpenPave library."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

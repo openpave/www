@@ -96,6 +96,14 @@ $effect(() => {
 });
 </script>
 
+<svelte:head>
+	<title>Manual Back-calculation - OpenPave.org</title>
+	<meta
+		name="description"
+		content="Adjust pavement layer moduli by hand and compare the calculated deflection bowl with a measured one, in your browser."
+	/>
+</svelte:head>
+
 <div id="app-layerelastic" class="mx-auto max-w-[120ch] text-sm">
 	<Accordion.Root type="multiple" bind:value={open}>
 		<Accordion.Item value="loads">

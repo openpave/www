@@ -4,6 +4,10 @@ import { resolve } from '$app/paths';
 
 <svelte:head>
 	<title>OpenPave.org Documentation</title>
+	<meta
+		name="description"
+		content="How to use the OpenPave pavement engineering library from Python, MATLAB, Excel, C#, Java, Node.js, WebAssembly and C."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

@@ -68,6 +68,10 @@ bowl.delete();
 
 <svelte:head>
 	<title>OpenPave.org for WebAssembly</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements in the browser, using the OpenPave WebAssembly module."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

@@ -71,6 +71,10 @@ const files = [
 
 <svelte:head>
 	<title>OpenPave.org Downloads</title>
+	<meta
+		name="description"
+		content="Download OpenPave 1.4: the Excel workbook, Python wheels, MATLAB MEX file, WebAssembly module and libraries, and how to cite them."
+	/>
 </svelte:head>
 
 <article class="page prose dark:prose-invert">

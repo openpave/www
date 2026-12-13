@@ -4,6 +4,10 @@ import { resolve } from '$app/paths';
 
 <svelte:head>
 	<title>OpenPave.org for Excel</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements in Excel, using the OpenPave workbook and its functions."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

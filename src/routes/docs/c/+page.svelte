@@ -70,6 +70,10 @@ int OP_HT_Reset(long token);
 
 <svelte:head>
 	<title>OpenPave.org C API</title>
+	<meta
+		name="description"
+		content="The C API of the OpenPave library: layered elastic calculation and back-calculation from C and any language that can call it."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

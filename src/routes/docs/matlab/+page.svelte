@@ -58,6 +58,10 @@ res = openpave.OP_LE_Calc(iMethod, h, E, v, f, ax, ay, al, ap, ar, ...
 
 <svelte:head>
 	<title>OpenPave.org for MATLAB and Octave</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements from MATLAB and Octave, using the OpenPave MEX file."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

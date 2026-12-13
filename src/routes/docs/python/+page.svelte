@@ -60,6 +60,10 @@ res = OP.OP_LE_Calc(0, h, E, v, f,
 
 <svelte:head>
 	<title>OpenPave.org for Python</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements from Python, using the OpenPave package."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

@@ -4,6 +4,10 @@ import { resolve } from '$app/paths';
 
 <svelte:head>
 	<title>About OpenPave.org</title>
+	<meta
+		name="description"
+		content="The history of OpenPave.org, where its source code is kept, and the license that it is distributed under."
+	/>
 </svelte:head>
 
 <article class="page prose dark:prose-invert">

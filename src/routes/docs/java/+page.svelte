@@ -44,6 +44,10 @@ java -cp "openpave.jar;." "-Djava.library.path=." Example
 
 <svelte:head>
 	<title>OpenPave.org for Java</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements from Java, using the OpenPave library."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

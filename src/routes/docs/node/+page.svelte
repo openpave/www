@@ -54,6 +54,10 @@ console.log(fit.E, fit.converged);
 
 <svelte:head>
 	<title>OpenPave.org for Node.js</title>
+	<meta
+		name="description"
+		content="Layered elastic calculation and back-calculation of pavements from Node.js, using the OpenPave library."
+	/>
 </svelte:head>
 
 <article class="prose max-w-[48rem] dark:prose-invert">

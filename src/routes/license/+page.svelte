@@ -4,6 +4,10 @@ import license from '../../../LICENSE?raw';
 
 <svelte:head>
 	<title>The OpenPave.org License</title>
+	<meta
+		name="description"
+		content="The Academic Development and Distribution License, under which OpenPave.org code is distributed."
+	/>
 </svelte:head>
 
 <article class="page prose dark:prose-invert">
