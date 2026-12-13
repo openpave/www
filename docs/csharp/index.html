@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="../../favicon.png" />
+		<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+		<link
+			rel="manifest"
+			crossorigin="use-credentials"
+			href="../../manifest.json"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="../../_app/immutable/entry/start.C7ke77NV.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DBv_M4VE.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/4JMxXQyP.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CQqT4kfe.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BPOYmvnD.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DdrgKWAH.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.B7mrKTRn.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.1se456jB.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DSJk6hXU.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DZ0VyKyw.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DUSG9ggG.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/D0gR4rjx.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/7.C1M_bELy.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CVVXAT7Z.js" rel="modulepreload">
+		<!--1funsus--><!--[-1--><!--]--> <!----><script>(function setInitialMode({ defaultMode = "system", themeColors, darkClassNames = ["dark"], lightClassNames = [], defaultTheme = "", modeStorageKey = "mode-watcher-mode", themeStorageKey = "mode-watcher-theme" }) {
+	const rootEl = document.documentElement;
+	const mode = localStorage.getItem(modeStorageKey) ?? defaultMode;
+	const theme = localStorage.getItem(themeStorageKey) ?? defaultTheme;
+	const light = mode === "light" || mode === "system" && window.matchMedia("(prefers-color-scheme: light)").matches;
+	if (light) {
+		if (darkClassNames.length) rootEl.classList.remove(...darkClassNames.filter(Boolean));
+		if (lightClassNames.length) rootEl.classList.add(...lightClassNames.filter(Boolean));
+	} else {
+		if (lightClassNames.length) rootEl.classList.remove(...lightClassNames.filter(Boolean));
+		if (darkClassNames.length) rootEl.classList.add(...darkClassNames.filter(Boolean));
+	}
+	rootEl.style.colorScheme = light ? "light" : "dark";
+	if (themeColors) {
+		const themeMetaEl = document.querySelector("meta[name=\"theme-color\"]");
+		if (themeMetaEl) themeMetaEl.setAttribute("content", mode === "light" ? themeColors.light : themeColors.dark);
+	}
+	if (theme) {
+		rootEl.setAttribute("data-theme", theme);
+		localStorage.setItem(themeStorageKey, theme);
+	}
+	localStorage.setItem(modeStorageKey, mode);
+})({"defaultMode":"system","darkClassNames":["dark"],"lightClassNames":[],"defaultTheme":"","modeStorageKey":"mode-watcher-mode","themeStorageKey":"mode-watcher-theme"});</script><!----><!----><!--kehe1g--><meta name="description" content="Layered elastic calculation and back-calculation of pavements from C# and .NET, using the OpenPave library."/><!----><title>OpenPave.org for C#</title>
+		<link href="../../_app/immutable/assets/0.DyzIetaK.css" rel="stylesheet">
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-89H9N8H37S"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+
+			gtag('config', 'G-89H9N8H37S');
+		</script>
+	</head>
+	<body>
+		<div id="body"><!--[--><!--[--><!--[0--><!--[--><!--[-1--><!--]--><!----> <!--[--><!--[--><!--[--><!--[--><!--[-1--><!--]--><!--]--><!--]--><!----><!--]--><!--]--> <!--[--><!--[--><main id="app" class="flex h-screen min-h-screen flex-col overflow-auto"><header class="flex-none"><div class="desk:hidden"><div class="flex h-16 items-center gap-2 border-b px-4 shadow-(--elevation-bar)"><!--[-1--><button data-slot="button" class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9" type="button" aria-label="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu lucide-icon size-6" aria-hidden="true"><!--[--><!----><path d="M4 5h16"><!----></path><!----><!----><path d="M4 12h16"><!----></path><!----><!----><path d="M4 19h16"><!----></path><!----><!--]--><!----></svg><!----></button><!--]--><!----> <h1><a href="../../" class="flex items-center gap-2 font-bold"><img src="../../openpave-icon.svg" alt="" width="40" height="40"/> OpenPave.org</a></h1> <div class="flex items-center gap-2 ml-auto"><!--[-1--><button data-slot="button" class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9" type="button" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun lucide-icon size-5 dark:hidden" aria-hidden="true"><!--[--><!----><circle cx="12" cy="12" r="4"><!----></circle><!----><!----><path d="M12 2v2"><!----></path><!----><!----><path d="M12 20v2"><!----></path><!----><!----><path d="m4.93 4.93 1.41 1.41"><!----></path><!----><!----><path d="m17.66 17.66 1.41 1.41"><!----></path><!----><!----><path d="M2 12h2"><!----></path><!----><!----><path d="M20 12h2"><!----></path><!----><!----><path d="m6.34 17.66-1.41 1.41"><!----></path><!----><!----><path d="m19.07 4.93-1.41 1.41"><!----></path><!----><!--]--><!----></svg><!----> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon lucide-icon hidden size-5 dark:block" aria-hidden="true"><!--[--><!----><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"><!----></path><!----><!--]--><!----></svg><!----><!----></button><!--]--><!----> <!--[0--><a data-slot="button" class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9" href="https://github.com/openpave" target="_blank" rel="noreferrer" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-6"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg><!----></a><!--]--><!----></div><!----></div><!----></div> <div class="hidden desk:block"><div class="banner relative z-10 h-[198px] bg-black text-white svelte-19qpj9p" style="background-image: url('../../openpave-topbar.webp');"><div class="strip relative h-full svelte-19qpj9p"><a href="../../" class="absolute top-0 left-0 hidden min-[1210px]:block"><img src="../../openpave.svg" alt="OpenPave.org" width="500" height="198"/></a></div> <a href="../../" class="name absolute top-3 left-4 flex h-10 items-center text-xl font-bold min-[1210px]:hidden svelte-19qpj9p">OpenPave.org</a> <div class="menu absolute top-3 right-4 flex h-10 items-center gap-2 rounded-lg px-2 svelte-19qpj9p"><nav aria-label="Site" class="svelte-19qpj9p"><ul class="flex items-center gap-1"><!--[--><li><a href="../../" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">Home</a></li><li><a href="../../let/" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">Calculators</a></li><li><a href="../../docs/" aria-current="page" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">Docs</a></li><li><a href="../../downloads/" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">Downloads</a></li><li><a href="../../about/" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">About</a></li><li><a href="../../license/" class="block rounded-md px-3 py-1 font-bold svelte-19qpj9p">License</a></li><!--]--></ul></nav> <div class="flex items-center gap-2 "><!--[-1--><button data-slot="button" class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9" type="button" aria-label="Toggle dark mode"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun lucide-icon size-5 dark:hidden" aria-hidden="true"><!--[--><!----><circle cx="12" cy="12" r="4"><!----></circle><!----><!----><path d="M12 2v2"><!----></path><!----><!----><path d="M12 20v2"><!----></path><!----><!----><path d="m4.93 4.93 1.41 1.41"><!----></path><!----><!----><path d="m17.66 17.66 1.41 1.41"><!----></path><!----><!----><path d="M2 12h2"><!----></path><!----><!----><path d="M20 12h2"><!----></path><!----><!----><path d="m6.34 17.66-1.41 1.41"><!----></path><!----><!----><path d="m19.07 4.93-1.41 1.41"><!----></path><!----><!--]--><!----></svg><!----> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon lucide-icon hidden size-5 dark:block" aria-hidden="true"><!--[--><!----><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"><!----></path><!----><!--]--><!----></svg><!----><!----></button><!--]--><!----> <!--[0--><a data-slot="button" class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-9" href="https://github.com/openpave" target="_blank" rel="noreferrer" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-6"><path fill="currentColor" d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"></path></svg><!----></a><!--]--><!----></div><!----></div></div><!----></div></header> <div class="flex flex-1 flex-row justify-center"><!--[0--><aside class="sticky top-0 hidden flex-none self-start desk:block"><nav class="flex flex-col gap-6 mx-4 my-8 w-[160px]"><!--[--><div class="flex flex-col gap-1"><h2 class="px-4 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Documentation</h2> <!--[--><a href="../../docs/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->Overview<!----></a><a href="../../docs/python/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->Python<!----></a><a href="../../docs/matlab/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->MATLAB and Octave<!----></a><a href="../../docs/excel/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->Excel<!----></a><a href="../../docs/csharp/" aria-current="page" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->C#<!----></a><a href="../../docs/java/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->Java<!----></a><a href="../../docs/node/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->Node.js<!----></a><a href="../../docs/wasm/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->WebAssembly<!----></a><a href="../../docs/c/" class="rounded-md px-4 py-2 font-cond text-base hover:bg-accent aria-[current=page]:bg-accent/60 lg:font-sans"><!---->C API<!----></a><!--]--></div><!--]--></nav><!----></aside><!--]--> <div class="min-w-0 overflow-x-hidden px-4 py-4 desk:py-8 flex-[0_1_62rem]"><!--[--><!--[-1--><!--[--><article class="prose max-w-[48rem] dark:prose-invert"><h2>C#</h2> <p>The <code>OpenPave</code> namespace has classes modelled on the C++ ones, but named and
+		shaped in the way that is usual for C#: <code>LESystem</code>, <code>LEBackcalc</code>, <code>LELayer</code>, <code>PaveLoad</code>, <code>PavePoint</code>, <code>PaveData</code>, <code>Point2D</code>, <code>Point3D</code>, <code>DeflData</code> and <code>FemThermal</code>.</p> <h3>Building</h3> <p>There are two parts:</p> <ul><li><code>OpenPave.cs</code> is all of the C#. Add it to your own project, or let Meson
+			compile it into <code>OpenPave.dll</code>. It needs nothing newer than .NET Framework
+			4.5 or .NET Standard 2.0.</li> <li><code>openpave_csharp</code> is a shared library of the C++ code (<code>openpave_csharp.dll</code>, or <code>libopenpave_csharp.so</code>), which the classes load when they are
+			first used. It has to be beside your program, or somewhere else that the system looks
+			for shared libraries, and it has to match the program: a 64 bit program needs the 64 bit
+			library.</li></ul> <p>The normal Meson build makes the shared library in the <code>csharp</code> directory of the
+		build directory. If Meson finds a C# compiler it compiles the classes as well, and <code>meson test</code> runs the tests against them. With <code>--vsenv</code> it finds the compiler
+		that comes with Visual Studio.</p> <h3>Using it</h3> <pre><code>using OpenPave;
+
+using (LESystem s = new LESystem()) {
+    // Three layers (the last is semi-infinite): thickness, modulus
+    // and Poisson's ratio.
+    s.AddLayer(100, 3000, 0.35);
+    s.AddLayer(200, 300, 0.35);
+    s.AddLayer(0, 100, 0.35);
+    // A 40 kN load at 0.7 MPa, and a point under its centre.
+    s.AddLoad(new Point2D(0, 0), 40e3, 0.7);
+    Point3D p = new Point3D(0, 0, 100);
+    s.AddPoint(p);
+    if (!s.Calculate())
+        throw new Exception(Library.Message);
+    PaveData d = s.Result(p);
+    Console.WriteLine("szz = {0} MPa, dz = {1} mm",
+        d.Stress(Direction.ZZ), d.Deflection(Direction.ZZ));
+    // Change a layer and calculate again.
+    s.Layers[0].Modulus = 5000;
+    s.Calculate();
+    foreach (PaveData r in s.Results)
+        Console.WriteLine("ezz = {0}", r.Strain(Direction.ZZ));
+}</code></pre><!----> <p><code>LEBackcalc</code> is an <code>LESystem</code> which also takes measured deflections (<code>AddDeflection</code>). <code>Backcalculate()</code> then changes the moduli of its layers to match them,
+		and <code>Deflections</code> has what was measured and what was calculated. <code>FemThermal</code> steps the temperatures in the layers through time. <a href="https://github.com/openpave/src/blob/master/csharp/test.cs"><code>test.cs</code></a> has an example of each.</p> <h3>Things to know</h3> <ul><li><code>LESystem</code>, <code>LEBackcalc</code> and <code>FemThermal</code> hold C++
+			objects, so they must be disposed of, with <code>using</code> or by calling <code>Dispose</code>.</li> <li><code>Layers</code>, <code>Loads</code>, <code>Results</code> and <code>Deflections</code> are read-only lists, which always show what is in the system now. To change them use <code>AddLayer</code>, <code>RemoveLayer</code>, and so on. <code>GetLoads</code> and <code>GetResults</code> are the same lists for a load group other than the default one.</li> <li>Everything is numbered from zero. Where a layer number is optional, -1 means the layer
+			at that depth (for a point) or the bottom (for a new layer).</li> <li>An <code>LELayer</code> is the layer with that number in the system: setting its <code>Modulus</code> changes the system, and it is a different layer once layers have been
+			added or removed above it. Loads, results and deflections are copies, which do not change
+			when the system does.</li> <li>Errors are thrown: <code>ArgumentOutOfRangeException</code> for a number which is out of
+			range, <code>ArgumentException</code> for other bad arguments, and <code>OpenPaveException</code> for anything else. A calculation which just returns false
+			leaves its reason in <code>Library.Message</code>.</li> <li>An object must not be used from two threads at once, but different objects can be.</li></ul></article><!--]--><!--]--><!--]--><!----></div> <!--[0--><div class="hidden w-[192px] shrink xl:block"></div><!--]--></div> <footer id="page-footer" class="mb-4 h-8 flex-none border-t px-4 svelte-12qhfyh"><div class="mx-4 flex justify-between py-4 text-xs opacity-50"><span>© 2006–2026 OpenPave.org</span> <a href="../../license/">ADDL License</a></div></footer></main><!----><!--]--><!--]--><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_zv7rg1 = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						version: "5d66fbb3137f039de51672e979378c4a9c846142"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../../_app/immutable/entry/start.C7ke77NV.js").then(async (kit) => {
+						kit.init(__sveltekit_zv7rg1);
+						const app = await import("../../_app/immutable/entry/app.B7mrKTRn.js");
+						kit.start(app, element, {
+							node_ids: [0, 7],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '../../service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

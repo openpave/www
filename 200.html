@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/favicon.png" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link
+			rel="manifest"
+			crossorigin="use-credentials"
+			href="/manifest.json"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="/_app/immutable/entry/start.C7ke77NV.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DBv_M4VE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/4JMxXQyP.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CQqT4kfe.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BPOYmvnD.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DdrgKWAH.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.B7mrKTRn.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.1se456jB.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DSJk6hXU.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DZ0VyKyw.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DUSG9ggG.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D0gR4rjx.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/0.DyzIetaK.css" rel="stylesheet">
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-89H9N8H37S"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag('js', new Date());
+
+			gtag('config', 'G-89H9N8H37S');
+		</script>
+	</head>
+	<body>
+		<div id="body">
+			<script>
+				{
+					__sveltekit_zv7rg1 = {
+						base: "",
+						version: "5d66fbb3137f039de51672e979378c4a9c846142"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.C7ke77NV.js").then(async (kit) => {
+						kit.init(__sveltekit_zv7rg1);
+						const app = await import("/_app/immutable/entry/app.B7mrKTRn.js");
+						kit.start(app, element);
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '/service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>
