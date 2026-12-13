@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.openpave.org/sitemap.xml
+Sitemap: https://openpave.org/sitemap.xml
