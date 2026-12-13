@@ -221,6 +221,40 @@ export function fitBowl(bowl: Bowl, calculated: number[]): BowlFit {
 	return fit;
 }
 
+// ---- The example
+
+/*
+ * What the calculators show to someone who has not entered anything yet: a falling
+ * weight deflectometer test (40 kN on a plate of 150 mm radius) on 150 mm of asphalt
+ * over 300 mm of granular base. The bowl is the one that moduli of 3000, 300 and
+ * 100 MPa give, and the moduli in the structure are a first guess at them, so
+ * there is something for the back-calculation to find.
+ */
+export const exampleLayers = (): LayerRow[] => [
+	{ t: 150, e: 2000, v: 0.35, s: 1 },
+	{ t: 300, e: 400, v: 0.35, s: 1 },
+	{ t: 0, e: 80, v: 0.35, s: 1 },
+];
+export const exampleLoads = (): LoadRow[] => [{ x: 0, y: 0, l: 40, p: null, a: 150, c: '' }];
+/** Under the load: at the surface, the bottom of the asphalt and the top of the subgrade. */
+export const examplePoints = (): PointRow[] => [
+	{ x: 0, y: 0, z: 0, l: 1 },
+	{ x: 0, y: 0, z: 150, l: 1 },
+	{ x: 0, y: 0, z: 450, l: 3 },
+];
+export const exampleBowl = (): BowlRow => ({
+	points: [
+		{ pos: 0, obs: 0.364 },
+		{ pos: 200, obs: 0.295 },
+		{ pos: 300, obs: 0.256 },
+		{ pos: 450, obs: 0.209 },
+		{ pos: 600, obs: 0.173 },
+		{ pos: 900, obs: 0.125 },
+		{ pos: 1200, obs: 0.095 },
+		{ pos: 1500, obs: 0.076 },
+	],
+});
+
 // ---- Settings
 
 /** How the layered elastic calculation is done. */
