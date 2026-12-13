@@ -1,0 +1,89 @@
+# Check and build the site and, for the main branch, publish what was built.
+#
+# The built site is committed to the `site` branch, which has no history in common
+# with the source: each commit there is the whole of www.openpave.org as built from
+# one commit on main. The web server keeps a checkout of that branch up to date, so
+# publishing is no more than pushing to it, and nothing here needs access to the
+# server. To go back to an earlier site, revert the commit on main (or, to be quick
+# about it, move `site` back and let the server follow).
+name: Build
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        name: Check and build
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 26
+                  cache: npm
+            - run: npm ci
+            - run: npm run check
+            - run: npm run lint
+            # (GITHUB_SHA names the version of the site: see vite.config.ts)
+            - run: npm run build
+            # The source maps are for debugging a local build, and are not published.
+            - name: Remove the source maps
+              run: find build -name '*.map' -delete
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: site
+                  path: build
+                  # .htaccess is one
+                  include-hidden-files: true
+                  if-no-files-found: error
+                  retention-days: 7
+
+    publish:
+        name: Publish to the site branch
+        needs: build
+        # only what is on main is published, whatever the workflow was run for
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        # one at a time and in order, so that an older build never lands on a newer one
+        concurrency:
+            group: publish-site
+            cancel-in-progress: false
+        steps:
+            # A repository with the tip of `site` as its HEAD and nothing checked out, for
+            # the new site to be unpacked into. The first time, there is no such branch.
+            - name: Fetch the site branch
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  git init --quiet --initial-branch=site site
+                  cd site
+                  git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+                  if git fetch --quiet --depth=1 origin site; then
+                    git reset --quiet --soft FETCH_HEAD
+                  fi
+            - uses: actions/download-artifact@v8
+              with:
+                  name: site
+                  path: site
+            - name: Commit and push
+              working-directory: site
+              run: |
+                  # everything that was built, and the removal of everything that was not
+                  git add --all
+                  if git rev-parse --quiet --verify HEAD >/dev/null && git diff --cached --quiet; then
+                    echo "The site has not changed." >> "$GITHUB_STEP_SUMMARY"
+                    exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit --quiet --message "Build of ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
+                  git push --quiet origin HEAD:site
+                  echo "Published $(git rev-parse --short HEAD) to the site branch." >> "$GITHUB_STEP_SUMMARY"

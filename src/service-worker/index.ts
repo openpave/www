@@ -30,9 +30,11 @@ const PRECACHE = IMMUTABLE.filter(
 const PAGES = prerendered
 	.map((page) => resolve(page.path))
 	.filter((path) => !path.endsWith('.php'));
-// (Nor are the downloads, which are no use to the site itself.)
+// (Nor are the downloads, which are no use to the site itself, or the settings for
+// the web server, which it does not serve: one file that cannot be fetched would stop
+// the service worker from being installed.)
 const ASSETS = assets
-	.filter((file) => !file.path.startsWith('downloads/'))
+	.filter((file) => !file.path.startsWith('downloads/') && !file.path.startsWith('.'))
 	.map((file) => resolve(file.path));
 
 self.addEventListener('install', (event) => {

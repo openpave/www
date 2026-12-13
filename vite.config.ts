@@ -18,6 +18,12 @@ export default defineConfig({
 			prerender: {
 				handleHttpError: 'fail',
 			},
+			// The version names the service worker's cache and tells open pages that
+			// there is a new deployment. Building the same commit again on GitHub
+			// gives the same site; elsewhere each build is a new version.
+			version: {
+				name: process.env.GITHUB_SHA ?? Date.now().toString(),
+			},
 		}),
 		svelteSitemap({
 			domain: 'https://www.openpave.org',
