@@ -26,7 +26,7 @@ export default defineConfig({
 			},
 		}),
 		svelteSitemap({
-			domain: 'https://www.openpave.org',
+			domain: 'https://openpave.org',
 			trailingSlashes: true,
 			// not pages: the SPA fallback, and the redirects from the old PHP site
 			ignore: ['200.html', '*.php.html'],
