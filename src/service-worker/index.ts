@@ -67,13 +67,14 @@ self.addEventListener('fetch', (event) => {
 	const url = new URL(event.request.url);
 	// don't try to handle e.g. data: URIs
 	if (!url.protocol.startsWith('http')) return;
-	// leave requests to a dev server on another port alone
-	if (url.hostname === self.location.hostname && url.port !== self.location.port) return;
+	// Leave requests to anywhere else alone, such as the ones for the analytics: the
+	// site does not need them offline, and they are not ours to answer.
+	if (url.origin !== self.location.origin) return;
 
 	async function respond() {
 		const cache = await caches.open(CACHE);
 
-		if (url.origin === self.location.origin && IMMUTABLE.includes(url.pathname)) {
+		if (IMMUTABLE.includes(url.pathname)) {
 			const response = await cache.match(url.pathname);
 			if (response) return response;
 		}
