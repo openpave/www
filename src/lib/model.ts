@@ -92,19 +92,27 @@ export const newLoad = (): LoadRow => ({ x: null, y: null, l: null, p: null, a: 
 const loadParts = ['l', 'p', 'a'] as const;
 type LoadPart = (typeof loadParts)[number];
 
+/**
+ * A value worked out for the user, with as many figures as are worth showing in an
+ * input: five significant ones.
+ */
+export const rounded = (value: number) => Number(value.toPrecision(5));
+
+// (The calculation is given the two parts that were entered, not the computed one,
+// so rounding it for display loses nothing: see `addLoads`.)
 function computeLoadPart(row: LoadRow, part: LoadPart) {
 	const l = nan(row.l);
 	const p = nan(row.p);
 	const a = nan(row.a);
 	switch (part) {
 		case 'l':
-			row.l = p * Math.PI * (a / 1000) ** 2;
+			row.l = rounded(p * Math.PI * (a / 1000) ** 2);
 			break;
 		case 'p':
-			row.p = l / (Math.PI * (a / 1000) ** 2);
+			row.p = rounded(l / (Math.PI * (a / 1000) ** 2));
 			break;
 		case 'a':
-			row.a = Math.sqrt(l / p / Math.PI) * 1000;
+			row.a = rounded(Math.sqrt(l / p / Math.PI) * 1000);
 			break;
 	}
 	row.c = part;

@@ -328,7 +328,8 @@ form.settings > span > label {
 	font-variant: small-caps;
 }
 form.settings > span > input {
-	@apply mr-2;
+	/* wide enough for a tolerance of 0.000001 */
+	@apply mr-2 w-20;
 }
 
 /*

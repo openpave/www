@@ -5,7 +5,7 @@ import BowlTable from '#lib/BowlTable.svelte';
 import LayerTable from '#lib/LayerTable.svelte';
 import LoadTable from '#lib/LoadTable.svelte';
 import { addLayers, addLoads, debouncePromise } from '#lib/calc.ts';
-import { fitBowl, noFit } from '#lib/model.ts';
+import { fitBowl, noFit, rounded } from '#lib/model.ts';
 import type { Backcalc, Bowl, BowlFit, Layer, Load } from '#lib/model.ts';
 import OP, { type OpenPave } from '#lib/openpave.js';
 import { backcalc, bowl, layers, loads } from '#lib/state.svelte.ts';
@@ -45,7 +45,9 @@ function backcalculate(layers: Layer[], loads: Load[], bowl: Bowl, ctrl: Backcal
 	// The moduli are used even if the back-calculation did not converge: they are
 	// the best that it found, and the page says which it was.
 	const converged: boolean = system.backcalc();
-	const moduli = layers.map((_, i) => system.layer(i).emod / 1000.0);
+	// (Rounded, as they go into the layer table: the search does not find them to
+	// more figures than that.)
+	const moduli = layers.map((_, i) => rounded(system.layer(i).emod / 1000.0));
 	const deflections = bowl.points.map((_, i) => system.deflection(i).calculated);
 	system.delete();
 	return { moduli, converged, fit: fitBowl(bowl, deflections) };
