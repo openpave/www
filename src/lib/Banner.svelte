@@ -25,7 +25,7 @@ const current = (route: string) =>
 
 <div
 	class="banner relative z-10 h-[198px] bg-black text-white"
-	style:background-image="url('{asset('openpave-topbar.png')}')"
+	style:background-image="url('{asset('openpave-topbar.webp')}')"
 >
 	<div class="strip relative h-full">
 		<a href={resolve('/')} class="absolute top-0 left-0 hidden min-[1210px]:block">
