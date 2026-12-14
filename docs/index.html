@@ -10,23 +10,23 @@
 			href="../manifest.json"
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link href="../_app/immutable/entry/start.C7ke77NV.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/start.B20wvXbX.js" rel="modulepreload">
 		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DBv_M4VE.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/4JMxXQyP.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/CQqT4kfe.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/yoPAE2dy.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CDYuUTWu.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Cfdfr5Wk.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BPOYmvnD.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DdrgKWAH.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/xzhJ3FxN.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
-		<link href="../_app/immutable/entry/app.BeltGk6L.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/0.Bfu-isek.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.Bkh9yHv7.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.kzEtjx5a.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/DSJk6hXU.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CgoKQQv5.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DZ0VyKyw.js" rel="modulepreload">
 		<link href="../_app/immutable/chunks/DUSG9ggG.js" rel="modulepreload">
-		<link href="../_app/immutable/chunks/D0gR4rjx.js" rel="modulepreload">
-		<link href="../_app/immutable/nodes/5.5ufZ5eox.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BUC4ePf_.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/6.Cl3CyfdW.js" rel="modulepreload">
 		<!--12qhfyh--><!--[0--><link rel="canonical" href="https://openpave.org/docs/"/><!--]--><!----><!--1funsus--><!--[-1--><!--]--> <!----><script>(function setInitialMode({ defaultMode = "system", themeColors, darkClassNames = ["dark"], lightClassNames = [], defaultTheme = "", modeStorageKey = "mode-watcher-mode", themeStorageKey = "mode-watcher-theme" }) {
 	const rootEl = document.documentElement;
 	const mode = localStorage.getItem(modeStorageKey) ?? defaultMode;
@@ -50,7 +50,7 @@
 	}
 	localStorage.setItem(modeStorageKey, mode);
 })({"defaultMode":"system","darkClassNames":["dark"],"lightClassNames":[],"defaultTheme":"","modeStorageKey":"mode-watcher-mode","themeStorageKey":"mode-watcher-theme"});</script><!----><!----><!--1xmjmrw--><meta name="description" content="How to use the OpenPave pavement engineering library from Python, MATLAB, Excel, C#, Java, Node.js, WebAssembly and C."/><!----><title>OpenPave.org Documentation</title>
-		<link href="../_app/immutable/assets/0.DyzIetaK.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/0.DMbijBF_.css" rel="stylesheet">
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-89H9N8H37S"></script>
 		<script>
@@ -82,7 +82,7 @@
 		them; the C API returns them in this order.</p> <table><thead><tr><th>Position</th><th>Names</th><th>What they are</th></tr></thead><tbody><tr><td>1 to 6</td><td><code>sxx syy szz sxy sxz syz</code></td><td>Stresses</td></tr><tr><td>7 to 12</td><td><code>sp1 sp2 sp3 ss1 ss2 ss3</code></td><td>Principal stresses and principal shear stresses</td></tr><tr><td>13 to 15</td><td><code>dxx dyy dzz</code></td><td>Deflections</td></tr><tr><td>16 to 21</td><td><code>exx eyy ezz exy exz eyz</code></td><td>Strains</td></tr><tr><td>22 to 27</td><td><code>ep1 ep2 ep3 es1 es2 es3</code></td><td>Principal strains and principal shear strains</td></tr></tbody></table> <h3>Methods</h3> <p>The layered elastic calculation has several methods, which trade accuracy for speed. The
 		default suits almost everything. The others are a faster and a quick approximation, a slower
 		and more exact method, the method of equivalent thicknesses (Odemark), and a numerical
-		version of it. Each binding's page says how to choose one.</p> <h3>Getting the code</h3> <p>The <a href="../downloads/">downloads page</a> has built files from version 1.4: the Excel
+		version of it. Each binding's page says how to choose one.</p> <h3>Getting the code</h3> <p>The <a href="../downloads/">downloads page</a> has built files from version 1.5: the Excel
 		workbook, Python wheels, the MATLAB MEX file for Windows, the WebAssembly module, and the libraries
 		for Windows, Linux and macOS. For anything else, build from the source.</p> <p>The source for the library and all of the bindings is at <a href="https://github.com/openpave/src">github.com/openpave/src</a>. It builds with <a href="https://mesonbuild.com">Meson</a> and any C++20 compiler, on Windows, Linux and macOS:</p> <pre><code>meson setup op-opt --buildtype=release
 meson compile -C op-opt
@@ -92,18 +92,18 @@ meson test -C op-opt</code></pre> <p>On Windows add <code>--vsenv</code> to the 
 			
 			<script>
 				{
-					__sveltekit_178c06f = {
+					__sveltekit_18jdnqa = {
 						base: new URL("..", location).pathname.slice(0, -1),
-						version: "fc910bcede7ab22a4af7aeeb4838703b6fa00e49"
+						version: "8c83f826f17c4315b673b798eda3c18d2fae7517"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("../_app/immutable/entry/start.C7ke77NV.js").then(async (kit) => {
-						kit.init(__sveltekit_178c06f);
-						const app = await import("../_app/immutable/entry/app.BeltGk6L.js");
+					import("../_app/immutable/entry/start.B20wvXbX.js").then(async (kit) => {
+						kit.init(__sveltekit_18jdnqa);
+						const app = await import("../_app/immutable/entry/app.Bkh9yHv7.js");
 						kit.start(app, element, {
-							node_ids: [0, 5],
+							node_ids: [0, 6],
 							data: [null,null],
 							form: null,
 							error: null

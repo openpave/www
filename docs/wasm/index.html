@@ -10,24 +10,24 @@
 			href="../../manifest.json"
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link href="../../_app/immutable/entry/start.C7ke77NV.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/start.B20wvXbX.js" rel="modulepreload">
 		<link href="../../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/DBv_M4VE.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/4JMxXQyP.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/CQqT4kfe.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/yoPAE2dy.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CDYuUTWu.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/Cfdfr5Wk.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/BPOYmvnD.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/DdrgKWAH.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/xzhJ3FxN.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DYrviY11.js" rel="modulepreload">
-		<link href="../../_app/immutable/entry/app.BeltGk6L.js" rel="modulepreload">
-		<link href="../../_app/immutable/nodes/0.Bfu-isek.js" rel="modulepreload">
+		<link href="../../_app/immutable/entry/app.Bkh9yHv7.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/0.kzEtjx5a.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/DSJk6hXU.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/CgoKQQv5.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DZ0VyKyw.js" rel="modulepreload">
 		<link href="../../_app/immutable/chunks/DUSG9ggG.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/D0gR4rjx.js" rel="modulepreload">
-		<link href="../../_app/immutable/nodes/13.C3ZHPBjY.js" rel="modulepreload">
-		<link href="../../_app/immutable/chunks/CVVXAT7Z.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/BUC4ePf_.js" rel="modulepreload">
+		<link href="../../_app/immutable/nodes/14.BNmS9ncL.js" rel="modulepreload">
+		<link href="../../_app/immutable/chunks/DcMOClC6.js" rel="modulepreload">
 		<!--12qhfyh--><!--[0--><link rel="canonical" href="https://openpave.org/docs/wasm/"/><!--]--><!----><!--1funsus--><!--[-1--><!--]--> <!----><script>(function setInitialMode({ defaultMode = "system", themeColors, darkClassNames = ["dark"], lightClassNames = [], defaultTheme = "", modeStorageKey = "mode-watcher-mode", themeStorageKey = "mode-watcher-theme" }) {
 	const rootEl = document.documentElement;
 	const mode = localStorage.getItem(modeStorageKey) ?? defaultMode;
@@ -51,7 +51,7 @@
 	}
 	localStorage.setItem(modeStorageKey, mode);
 })({"defaultMode":"system","darkClassNames":["dark"],"lightClassNames":[],"defaultTheme":"","modeStorageKey":"mode-watcher-mode","themeStorageKey":"mode-watcher-theme"});</script><!----><!----><!--wf21wv--><meta name="description" content="Layered elastic calculation and back-calculation of pavements in the browser, using the OpenPave WebAssembly module."/><!----><title>OpenPave.org for WebAssembly</title>
-		<link href="../../_app/immutable/assets/0.DyzIetaK.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/0.DMbijBF_.css" rel="stylesheet">
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-89H9N8H37S"></script>
 		<script>
@@ -126,24 +126,43 @@ for (let i = 0; i &lt; bowl.layers; i++)
     console.log('E' + (i + 1), '=', bowl.layer(i).emod, 'MPa');
 bowl.delete();</code></pre><!----> <p><code>setup</code> sets the precision, the noise, the tolerance and the largest number of
 		iterations for the search, before <code>backcalc</code> is called. With these, the search
-		converges on moduli of about 4450, 681 and 105 MPa. If it does not converge, <code>backcalc</code> returns false and the layers have the best moduli that it found.</p> <h3>Memory</h3> <p>JavaScript does not free C++ objects. Every object which you make with <code>new</code> has
+		converges on moduli of about 4450, 681 and 105 MPa. If it does not converge, <code>backcalc</code> returns false and the layers have the best moduli that it found.</p> <h3>Dynamic cone penetrometer tests</h3> <p><code>DCPtest</code> analyses a test as soon as it is made, from the blows before each reading,
+		the readings (mm, starting with the one before any blows) and the depths of the bottom of the
+		layers to report on, the last of which must be 800:</p> <pre><code>const depth = [35, 91, 143, 185, 218, 234, 251, 263, 276, 292, 305, 317,
+    330, 341, 354, 370, 388, 410, 451, 496, 536, 582, 630, 685, 750, 812];
+const test = new openpave.DCPtest(depth.map(() => 5), depth, [150, 300, 800]);
+console.log('DSN800 =', test.DSN800, 'B =', test.B, 'A =', test.A);
+// The layers which were asked for (false), or redefined from the test.
+for (let i = 0; i &lt; test.layers(true); i++) {
+    const { top, bottom, mean } = test.layer(true, i);
+    console.log(top, 'to', bottom, 'mm: DN =', mean, 'mm/blow');
+}
+// A check against the DCP-DN design catalogue for low volume roads,
+// for 0.3 million standard axles.
+console.log(test.design(0.3).ok ? 'strong enough' : 'too weak');
+// The plots ('balance' or 'strength') as SVG, and a report as HTML.
+const plot = test.svg('strength', { traffic: 0.3 });
+const report = test.html({ road: 'D123', category: 'B', traffic: 0.3 });
+test.delete();</code></pre><!----> <p>A negative number of blows is the penetration rate (mm/blow) of a layer which was drilled
+		through, down to that reading. <code>svg()</code> and <code>html()</code> take an object
+		which can have the <code>area</code>, <code>road</code>, <code>distance</code>, <code>position</code>, <code>date</code>, <code>category</code>, <code>base</code> and <code>moisture</code> to label the report with, an expected pavement (<code>expectedDepth</code> and <code>expectedDN</code>) and the design <code>traffic</code>.</p> <h3>Memory</h3> <p>JavaScript does not free C++ objects. Every object which you make with <code>new</code> has
 		to be given back with <code>delete()</code>, as in the examples. The objects which the
 		system hands you, such as a result or a layer, belong to the system and are not deleted.</p></article><!--]--><!--]--><!--]--><!----></div> <!--[0--><div class="hidden w-[192px] shrink xl:block"></div><!--]--></div> <footer id="page-footer" class="mb-4 h-8 flex-none border-t px-4 svelte-12qhfyh"><div class="mx-4 flex justify-between py-4 text-xs opacity-50"><span>© 2006–2026 OpenPave.org</span> <a href="../../license/">ADDL License</a></div></footer></main><!----><!--]--><!--]--><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_178c06f = {
+					__sveltekit_18jdnqa = {
 						base: new URL("../..", location).pathname.slice(0, -1),
-						version: "fc910bcede7ab22a4af7aeeb4838703b6fa00e49"
+						version: "8c83f826f17c4315b673b798eda3c18d2fae7517"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("../../_app/immutable/entry/start.C7ke77NV.js").then(async (kit) => {
-						kit.init(__sveltekit_178c06f);
-						const app = await import("../../_app/immutable/entry/app.BeltGk6L.js");
+					import("../../_app/immutable/entry/start.B20wvXbX.js").then(async (kit) => {
+						kit.init(__sveltekit_18jdnqa);
+						const app = await import("../../_app/immutable/entry/app.Bkh9yHv7.js");
 						kit.start(app, element, {
-							node_ids: [0, 13],
+							node_ids: [0, 14],
 							data: [null,null],
 							form: null,
 							error: null

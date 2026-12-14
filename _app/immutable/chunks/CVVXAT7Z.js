@@ -1,1 +1,0 @@
-import{F as e,K as t,N as n,St as r,W as i,it as a,k as o,kt as s,xt as c}from"./CQqT4kfe.js";var l=e(`<pre><code> </code></pre>`);function u(e,u){r(u,!0);var d=l(),f=i(d),p=t(f,!0);s(d),a(e=>o(p,e),[()=>u.code.replace(/^\n+|\s+$/g,``)]),n(e,d),c()}export{u as t};

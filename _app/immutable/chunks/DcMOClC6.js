@@ -1,0 +1,1 @@
+import{F as e,J as t,K as n,L as r,Mt as i,Tt as a,j as o,st as s,wt as c}from"./Cfdfr5Wk.js";var l=r(`<pre><code> </code></pre>`);function u(r,u){a(u,!0);var d=l(),f=n(d),p=t(f,!0);i(d),s(e=>o(p,e),[()=>u.code.replace(/^\n+|\s+$/g,``)]),e(r,d),c()}export{u as t};
