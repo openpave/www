@@ -282,3 +282,196 @@ export const defaultBackcalc = (): Backcalc => ({
 	tolerance: 1e-6,
 	max: 6,
 });
+
+// ---- Dynamic cone penetrometer tests
+
+/** A DCP test is analysed down to this depth (mm). */
+export const dcpDepth = 800;
+/** The most user defined layers that there can be. */
+export const dcpMaxLayers = 6;
+
+/** What is wrong with a list of depths, each of which must be below the last. */
+function depthIssues(ctx: z.core.ParsePayload<{ d: number | null }[]>) {
+	let above = 0;
+	ctx.value.forEach((row, i) => {
+		if (row.d === null) return;
+		if (row.d <= above) {
+			ctx.issues.push({
+				code: 'custom',
+				message: i === 0 ? 'Depth must be greater than zero' : 'Depths must increase',
+				path: [i, 'd'],
+				input: ctx.value,
+			});
+		}
+		above = Math.max(above, row.d);
+	});
+}
+
+// The user defined layers: the depth of the bottom of each (mm).
+const DcpLayer = z.object({
+	d: number('Depth').max(dcpDepth, `Depth cannot be more than ${dcpDepth} mm`),
+});
+export const DcpLayers = z
+	.array(DcpLayer)
+	.min(1)
+	.check(depthIssues, (ctx) => {
+		const last = ctx.value.length - 1;
+		if (last >= dcpMaxLayers) {
+			ctx.issues.push({
+				code: 'custom',
+				message: `There cannot be more than ${dcpMaxLayers} layers`,
+				path: [last, 'd'],
+				input: ctx.value,
+			});
+		} else if (ctx.value[last].d !== dcpDepth) {
+			ctx.issues.push({
+				code: 'custom',
+				message: `The last layer must end at ${dcpDepth} mm`,
+				path: [last, 'd'],
+				input: ctx.value,
+			});
+		}
+	});
+export type DcpLayers = z.infer<typeof DcpLayers>;
+export type DcpLayerRow = Editable<z.infer<typeof DcpLayer>>;
+export const newDcpLayer = (): DcpLayerRow => ({ d: null });
+
+// The pavement that was expected, to compare the test with: the depth of the bottom
+// of each layer (mm) and its penetration rate (mm/blow). This is optional, so a row
+// can be left blank, but not half filled in.
+const DcpExpectedLayer = z.object({
+	d: z.number().max(dcpDepth, `Depth cannot be more than ${dcpDepth} mm`).nullable(),
+	dn: z.number().gt(0, 'DN must be greater than zero').nullable(),
+});
+export const DcpExpected = z.array(DcpExpectedLayer).check(depthIssues, (ctx) => {
+	ctx.value.forEach((row, i) => {
+		if ((row.d === null) === (row.dn === null)) return;
+		ctx.issues.push({
+			code: 'custom',
+			message: row.d === null ? 'Depth cannot be empty' : 'DN cannot be empty',
+			path: [i, row.d === null ? 'd' : 'dn'],
+			input: ctx.value,
+		});
+	});
+});
+export type DcpExpected = z.infer<typeof DcpExpected>;
+export type DcpExpectedRow = DcpExpected[number];
+export const newDcpExpected = (): DcpExpectedRow => ({ d: null, dn: null });
+
+/**
+ * The readings of a test, as they are typed or pasted in: numbers (mm) with spaces,
+ * commas, semicolons or new lines between them. The first is the reading before any
+ * blows. A negative number in place of a reading is the penetration rate (mm/blow)
+ * of a layer that was drilled through, down to the reading after it.
+ *
+ * Returns the readings, with the number of blows before each (which is negative,
+ * and the penetration rate, for a layer that was drilled), or what is wrong.
+ */
+export function dcpReadings(
+	text: string,
+	blows: number,
+): { blows: number[]; depth: number[] } | string {
+	const tokens = text.split(/[\s,;]+/).filter((t) => t !== '');
+	const result = { blows: [] as number[], depth: [] as number[] };
+	let drilled = 0;
+	for (let i = 0; i < tokens.length; i++) {
+		const r = Number(tokens[i]);
+		const n = result.depth.length;
+		if (!isFinite(r)) return `"${tokens[i]}" is not a number`;
+		if (r < 0) {
+			if (n === 0) return 'The first reading cannot be negative';
+			if (drilled > 0) return 'A drilled layer needs a reading below it';
+			drilled = -r;
+			continue;
+		}
+		if (n > 0 && r < result.depth[n - 1]) {
+			return `Reading ${n + 1} (${r}) is less than the one before it: the DCP cannot go up`;
+		}
+		result.blows.push(drilled > 0 ? -drilled : blows);
+		result.depth.push(r);
+		drilled = 0;
+	}
+	const n = result.depth.length;
+	if (drilled > 0) return 'A drilled layer needs a reading below it';
+	if (n < 2) return 'There must be at least two readings';
+	// the last penetration rate is carried on down to the full depth
+	if (result.depth[n - 1] - result.depth[0] < dcpDepth) {
+		if (result.depth[n - 1] <= result.depth[n - 2]) {
+			return `The DCP cannot just stop before ${dcpDepth} mm: enter a drilled layer`;
+		}
+	}
+	return result;
+}
+
+export const DcpTest = z
+	.object({
+		// how many blows there were for each reading
+		blows: number('Blows per reading').gt(0, 'Blows per reading must be greater than zero'),
+		readings: z.string(),
+	})
+	.check((ctx) => {
+		const result = dcpReadings(ctx.value.readings, ctx.value.blows);
+		if (typeof result === 'string') {
+			ctx.issues.push({
+				code: 'custom',
+				message: result,
+				path: ['readings'],
+				input: ctx.value,
+			});
+		}
+	});
+export type DcpTest = z.infer<typeof DcpTest>;
+export type DcpTestRow = Editable<DcpTest>;
+
+/**
+ * Where and when the test was done, and what the road is. Apart from the traffic,
+ * this is only used to label the report.
+ */
+export const DcpSite = z.object({
+	area: z.string().catch(''),
+	road: z.string().catch(''),
+	// distance along the road in km
+	distance: z.number().nullable().catch(null),
+	position: z.string().catch(''),
+	date: z.string().catch(''),
+	// the road category, which sets the range shown for each layer
+	category: z.enum(['A', 'B', 'C']).catch('B'),
+	base: z.enum(['granular', 'cemented']).catch('granular'),
+	moisture: z.enum(['wet', 'moist', 'optimum', 'dry']).catch('optimum'),
+	// the design traffic in millions of standard axles, to check the test against
+	// the DCP-DN design catalogue for low volume roads, which stops at one million
+	traffic: z
+		.number()
+		.gt(0, 'Traffic must be greater than zero')
+		.max(1, 'The design catalogue stops at 1 million standard axles')
+		.nullable(),
+});
+export type DcpSite = z.infer<typeof DcpSite>;
+
+/*
+ * The example: a test on a compacted soil from a class at UC Davis, with a reading
+ * at every five blows.
+ */
+export const exampleDcpLayers = (): DcpLayerRow[] => [{ d: 25 }, { d: 125 }, { d: 800 }];
+export const exampleDcpExpected = (): DcpExpectedRow[] => [newDcpExpected()];
+export const exampleDcpTest = (): DcpTestRow => ({
+	blows: 5,
+	readings: [
+		[35, 91, 143, 185, 218, 234, 251, 263, 276],
+		[292, 305, 317, 330, 341, 354, 370, 388, 410],
+		[451, 496, 536, 582, 630, 685, 750, 812],
+	]
+		.map((line) => line.join(' '))
+		.join('\n'),
+});
+export const exampleDcpSite = (): DcpSite => ({
+	area: '',
+	road: 'Example',
+	distance: null,
+	position: '',
+	date: '',
+	category: 'C',
+	base: 'granular',
+	moisture: 'wet',
+	traffic: null,
+});

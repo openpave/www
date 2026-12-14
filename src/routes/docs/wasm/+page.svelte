@@ -36,6 +36,25 @@ centre.delete();
 LE.delete();
 `;
 
+const dcp = `
+const depth = [35, 91, 143, 185, 218, 234, 251, 263, 276, 292, 305, 317,
+    330, 341, 354, 370, 388, 410, 451, 496, 536, 582, 630, 685, 750, 812];
+const test = new openpave.DCPtest(depth.map(() => 5), depth, [150, 300, 800]);
+console.log('DSN800 =', test.DSN800, 'B =', test.B, 'A =', test.A);
+// The layers which were asked for (false), or redefined from the test.
+for (let i = 0; i < test.layers(true); i++) {
+    const { top, bottom, mean } = test.layer(true, i);
+    console.log(top, 'to', bottom, 'mm: DN =', mean, 'mm/blow');
+}
+// A check against the DCP-DN design catalogue for low volume roads,
+// for 0.3 million standard axles.
+console.log(test.design(0.3).ok ? 'strong enough' : 'too weak');
+// The plots ('balance' or 'strength') as SVG, and a report as HTML.
+const plot = test.svg('strength', { traffic: 0.3 });
+const report = test.html({ road: 'D123', category: 'B', traffic: 0.3 });
+test.delete();
+`;
+
 const backcalc = `
 // The deflections measured on the surface: offset from the load and
 // deflection, in mm.
@@ -142,6 +161,27 @@ bowl.delete();
 		iterations for the search, before <code>backcalc</code> is called. With these, the search
 		converges on moduli of about 4450, 681 and 105 MPa. If it does not converge,
 		<code>backcalc</code> returns false and the layers have the best moduli that it found.
+	</p>
+
+	<h3>Dynamic cone penetrometer tests</h3>
+
+	<p>
+		<code>DCPtest</code> analyses a test as soon as it is made, from the blows before each reading,
+		the readings (mm, starting with the one before any blows) and the depths of the bottom of the
+		layers to report on, the last of which must be 800:
+	</p>
+
+	<Code code={dcp} />
+
+	<p>
+		A negative number of blows is the penetration rate (mm/blow) of a layer which was drilled
+		through, down to that reading. <code>svg()</code> and <code>html()</code> take an object
+		which can have the <code>area</code>, <code>road</code>, <code>distance</code>,
+		<code>position</code>, <code>date</code>, <code>category</code>, <code>base</code> and
+		<code>moisture</code> to label the report with, an expected pavement (<code>
+			expectedDepth
+		</code>
+		and <code>expectedDN</code>) and the design <code>traffic</code>.
 	</p>
 
 	<h3>Memory</h3>

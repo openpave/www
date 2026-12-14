@@ -12,6 +12,7 @@ export const calculators = [
 	{ route: '/let', path: 'let/', label: 'Layer Elastic' },
 	{ route: '/manual', path: 'manual/', label: 'Manual<br>Back-calculation' },
 	{ route: '/backcalc', path: 'backcalc/', label: 'Back-calculation' },
+	{ route: '/dcp', path: 'dcp/', label: 'DCP Analysis' },
 ] as const;
 
 /** The documentation for the library, in each of the languages it can be used from. */

@@ -63,6 +63,12 @@ import { resolve } from '$app/paths';
 			table beside the measured one, so that you can adjust them yourself. The Snapshot button keeps
 			a copy of the layers and the bowl below the tables, to compare with later attempts.
 		</li>
+		<li>
+			<strong>DCP</strong> analyses dynamic cone penetrometer tests, one to a column: the blows
+			to reach 800 mm, the balance number, the mean DN of the layers you define and the layers which
+			it redefines from the test. The Report button makes a page for the test which holds the selected
+			cell, with the layer tables and plots, and opens it in your browser.
+		</li>
 	</ul>
 
 	<p>

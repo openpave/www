@@ -3,17 +3,28 @@ import {
 	Backcalc,
 	Bowl,
 	Control,
+	DcpExpected,
+	DcpLayers,
+	DcpSite,
+	DcpTest,
 	Layers,
 	Loads,
 	Points,
 	defaultBackcalc,
 	exampleBowl,
+	exampleDcpExpected,
+	exampleDcpLayers,
+	exampleDcpSite,
+	exampleDcpTest,
 	exampleLayers,
 	exampleLoads,
 	examplePoints,
 	resolveLoad,
 	type BackcalcRow,
 	type BowlRow,
+	type DcpExpectedRow,
+	type DcpLayerRow,
+	type DcpTestRow,
 	type LayerRow,
 	type LoadRow,
 	type PointRow,
@@ -48,3 +59,21 @@ export const backcalc = persisted<BackcalcRow, Backcalc>(
 	() => Backcalc,
 	defaultBackcalc,
 );
+
+// The dynamic cone penetrometer test, which has nothing in common with the rest.
+
+export const dcpSite = persisted<DcpSite, DcpSite>('dcp.site', () => DcpSite, exampleDcpSite);
+
+export const dcpLayers = persisted<DcpLayerRow[], DcpLayers>(
+	'dcp.layers',
+	() => DcpLayers,
+	exampleDcpLayers,
+);
+
+export const dcpExpected = persisted<DcpExpectedRow[], DcpExpected>(
+	'dcp.expected',
+	() => DcpExpected,
+	exampleDcpExpected,
+);
+
+export const dcpTest = persisted<DcpTestRow, DcpTest>('dcp.test', () => DcpTest, exampleDcpTest);

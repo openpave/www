@@ -19,6 +19,11 @@ const tools = [
 		text: 'Find the layer moduli that best reproduce a measured deflection bowl.',
 	},
 	{
+		href: resolve('dcp/'),
+		title: 'DCP Analysis',
+		text: 'The balance curve, layer strengths and statistically redefined layers from a dynamic cone penetrometer test, with a report to print.',
+	},
+	{
 		href: resolve('downloads/'),
 		title: 'Downloads',
 		text: 'The Excel workbook, and the library for Python, MATLAB and other languages.',
@@ -30,7 +35,7 @@ const tools = [
 	<title>OpenPave.org: Open Source Pavement Engineering</title>
 	<meta
 		name="description"
-		content="Open source pavement engineering software: layered elastic and back-calculation calculators that run in your browser, and the library behind them."
+		content="Open source pavement engineering software: layered elastic, back-calculation and DCP calculators that run in your browser, and the library behind them."
 	/>
 </svelte:head>
 

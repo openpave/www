@@ -331,6 +331,32 @@ form.settings > span > input {
 	/* wide enough for a tolerance of 0.000001 */
 	@apply mr-2 w-20;
 }
+/* Text, dates, choices and long lists of numbers can be settings too. */
+form.settings input[type='text'],
+form.settings input[type='date'],
+form.settings select,
+form.settings textarea {
+	@apply bg-sun-100 px-1 dark:bg-sun-900;
+}
+form.settings textarea {
+	@apply tabular-nums;
+}
+form.settings textarea[aria-invalid='true'] {
+	@apply bg-alert-200 ring-1 ring-alert-600 dark:bg-alert-900 dark:ring-alert-400;
+}
+form.settings > span > input[type='text'] {
+	@apply w-36;
+}
+form.settings > span > input[type='date'] {
+	@apply w-32;
+}
+form.settings > span > select {
+	@apply mr-2;
+}
+/* a value which was worked out, shown the same way */
+form.settings > span > input[disabled] {
+	@apply w-20 bg-black/5 text-right tabular-nums dark:bg-white/5;
+}
 
 /*
  * The strip of text on the pages that are for reading. Like the original site, it
