@@ -16,6 +16,7 @@ ErrorDocument 404 /200.html
 	RedirectMatch 301 ^/calculate\.php$ /let/
 	RedirectMatch 301 ^/community\.php$ /about/
 	RedirectMatch 301 ^/documents\.php$ /about/
+	RedirectMatch 301 ^/index\.php$ /
 	RedirectMatch 301 ^/license\.php$ /license/
 	RedirectMatch 301 ^/projects\.php$ /downloads/
 </IfModule>
