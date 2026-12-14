@@ -4,6 +4,9 @@
  * each page is served from its own directory.
  */
 
+/** Where the site is published, for the addresses that have to be given in full. */
+export const origin = 'https://openpave.org';
+
 /** The calculators, which are laid out as an application with a sidebar. */
 export const calculators = [
 	{ route: '/let', path: 'let/', label: 'Layer Elastic' },

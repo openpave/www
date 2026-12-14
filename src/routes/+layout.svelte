@@ -7,7 +7,7 @@ import { page } from '$app/state';
 import AppBar from '#lib/AppBar.svelte';
 import AppSidebar from '#lib/AppSideBar.svelte';
 import Banner from '#lib/Banner.svelte';
-import { sectionOf } from '#lib/nav.ts';
+import { origin, sectionOf } from '#lib/nav.ts';
 import * as Sheet from '#lib/components/ui/sheet/index.js';
 import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import '../app.css';
@@ -33,6 +33,14 @@ afterNavigate(({ from, to }) => {
 	main.scrollTop = between ? Math.min(main.scrollTop, header.offsetHeight) : 0;
 });
 </script>
+
+<svelte:head>
+	<!-- The one address of each page, whichever way it was reached (with "www", say,
+	     or as index.html). A page that could not be shown has none. -->
+	{#if !page.error}
+		<link rel="canonical" href="{origin}{page.url.pathname}" />
+	{/if}
+</svelte:head>
 
 <ModeWatcher />
 
