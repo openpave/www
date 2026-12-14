@@ -1,69 +1,69 @@
 <script lang="ts">
 import { asset, resolve } from '$app/paths';
 
-const release = 'https://github.com/openpave/src/releases/tag/v1.4';
-const file = (name: string) => `https://github.com/openpave/src/releases/download/v1.4/${name}`;
+const release = 'https://github.com/openpave/src/releases/tag/v1.5';
+const file = (name: string) => `https://github.com/openpave/src/releases/download/v1.5/${name}`;
 
 // the files of the release: what each is for, its name and its size
 const files = [
 	{
 		what: 'Excel workbook, with the libraries for 32 bit and 64 bit Excel on Windows',
-		name: 'openpave-1.4-excel.zip',
-		size: '416 kB',
+		name: 'openpave-1.5-excel.zip',
+		size: '511 kB',
 		doc: 'docs/excel/',
 	},
 	{
 		what: 'Python wheel for Windows (64 bit)',
-		name: 'openpave-1.4-cp39-abi3-win_amd64.whl',
-		size: '97 kB',
+		name: 'openpave-1.5-cp39-abi3-win_amd64.whl',
+		size: '125 kB',
 		doc: 'docs/python/',
 	},
 	{
 		what: 'Python wheel for Linux (x86-64)',
-		name: 'openpave-1.4-cp39-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl',
-		size: '163 kB',
+		name: 'openpave-1.5-cp39-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl',
+		size: '213 kB',
 		doc: 'docs/python/',
 	},
 	{
 		what: 'Python wheel for macOS (Apple silicon)',
-		name: 'openpave-1.4-cp39-abi3-macosx_11_0_arm64.whl',
-		size: '118 kB',
+		name: 'openpave-1.5-cp39-abi3-macosx_11_0_arm64.whl',
+		size: '148 kB',
 		doc: 'docs/python/',
 	},
 	{
 		what: 'MATLAB MEX file for Windows (64 bit)',
-		name: 'openpave-1.4-matlab-windows-x64.zip',
-		size: '92 kB',
+		name: 'openpave-1.5-matlab-windows-x64.zip',
+		size: '120 kB',
 		doc: 'docs/matlab/',
 	},
 	{
 		what: 'WebAssembly module',
-		name: 'openpave-1.4-wasm.zip',
-		size: '111 kB',
+		name: 'openpave-1.5-wasm.zip',
+		size: '138 kB',
 		doc: 'docs/wasm/',
 	},
 	{
 		what: 'Libraries for Windows (64 bit)',
-		name: 'openpave-1.4-windows-x64.zip',
-		size: '714 kB',
+		name: 'openpave-1.5-windows-x64.zip',
+		size: '774 kB',
 		doc: 'docs/c/',
 	},
 	{
 		what: 'Libraries for Windows (32 bit)',
-		name: 'openpave-1.4-windows-x86.zip',
-		size: '158 kB',
+		name: 'openpave-1.5-windows-x86.zip',
+		size: '189 kB',
 		doc: 'docs/c/',
 	},
 	{
 		what: 'Libraries for Linux (x86-64)',
-		name: 'openpave-1.4-linux-x64.zip',
-		size: '480 kB',
+		name: 'openpave-1.5-linux-x64.zip',
+		size: '578 kB',
 		doc: 'docs/c/',
 	},
 	{
 		what: 'Libraries for macOS (Apple silicon)',
-		name: 'openpave-1.4-macos-arm64.zip',
-		size: '385 kB',
+		name: 'openpave-1.5-macos-arm64.zip',
+		size: '447 kB',
 		doc: 'docs/c/',
 	},
 ] as const;
@@ -73,18 +73,18 @@ const files = [
 	<title>OpenPave.org Downloads</title>
 	<meta
 		name="description"
-		content="Download OpenPave 1.4: the Excel workbook, Python wheels, MATLAB MEX file, WebAssembly module and libraries, and how to cite them."
+		content="Download OpenPave 1.5: the Excel workbook, Python wheels, MATLAB MEX file, WebAssembly module and libraries, and how to cite them."
 	/>
 </svelte:head>
 
 <article class="page prose dark:prose-invert">
 	<h2>Downloads</h2>
 
-	<h3>Version 1.4</h3>
+	<h3>Version 1.5</h3>
 
 	<p>
-		<a href={release}>OpenPave 1.4</a> was released on 7 December 2026. The files are on GitHub,
-		built and tested there from the source. Each has the same calculations as the
+		<a href={release}>OpenPave 1.5</a> was released on 14 December 2026. The files are on
+		GitHub, built and tested there from the source. Each has the same calculations as the
 		<a href={resolve('let/')}>calculators on this site</a>, which run the WebAssembly module
 		from this release.
 	</p>
@@ -123,7 +123,7 @@ const files = [
 
 	<ul>
 		<li>
-			<a href="https://doi.org/10.5281/zenodo.24954919">10.5281/zenodo.24954919</a> is version 1.4
+			<a href="https://doi.org/10.5281/zenodo.25176113">10.5281/zenodo.25176113</a> is version 1.5
 			exactly. Use it when the results depend on the version, so that they can be reproduced.
 		</li>
 		<li>

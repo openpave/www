@@ -179,7 +179,7 @@ import { resolve } from '$app/paths';
 	<h3>Getting the code</h3>
 
 	<p>
-		The <a href={resolve('downloads/')}>downloads page</a> has built files from version 1.4: the Excel
+		The <a href={resolve('downloads/')}>downloads page</a> has built files from version 1.5: the Excel
 		workbook, Python wheels, the MATLAB MEX file for Windows, the WebAssembly module, and the libraries
 		for Windows, Linux and macOS. For anything else, build from the source.
 	</p>
