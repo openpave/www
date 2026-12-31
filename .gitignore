@@ -20,3 +20,6 @@ vite.config.ts.timestamp-*
 
 # Editor directories and files
 .vscode/*
+
+# Wrangler (local dev state)
+/.wrangler

@@ -1,0 +1,25 @@
+// The site is served by Cloudflare Workers as static files only: there is no
+// Worker script. `npm run build` puts the site in ./build, and the deploy job in
+// .github/workflows/build.yml runs `wrangler deploy` to publish it. Redirects and
+// headers are in static/_redirects and static/_headers.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "openpave-www",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./build",
+		// /about/ is served from about/index.html, and /about is redirected to it
+		"html_handling": "auto-trailing-slash",
+		// an address with no file gets 404.html, the site's own "page not found"
+		// (src/routes/+error.svelte), still with a 404 status
+		"not_found_handling": "404-page",
+	},
+	// www.openpave.org is redirected to openpave.org by a Redirect Rule on the zone.
+	"routes": [
+		{ "pattern": "openpave.org", "custom_domain": true },
+		{ "pattern": "www.openpave.org", "custom_domain": true },
+	],
+	// no *.workers.dev address: the site has one home
+	"workers_dev": false,
+	"preview_urls": false,
+}

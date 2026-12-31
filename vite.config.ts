@@ -14,7 +14,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
 			},
 			// The site is deployed as plain static files: every route is prerendered.
-			adapter: adapter({ fallback: '200.html' }),
+			adapter: adapter({ fallback: '404.html' }),
 			prerender: {
 				handleHttpError: 'fail',
 			},
@@ -29,7 +29,7 @@ export default defineConfig({
 			domain: 'https://openpave.org',
 			trailingSlashes: true,
 			// not pages: the SPA fallback, and the redirects from the old PHP site
-			ignore: ['200.html', '*.php.html'],
+			ignore: ['404.html', '*.php.html'],
 		}),
 	],
 	build: {

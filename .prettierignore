@@ -4,6 +4,7 @@ package-lock.json
 # Build output
 /build/
 /.svelte-kit/
+/.wrangler/
 
 # Generated or third-party files
 /static/
