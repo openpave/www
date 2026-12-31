@@ -32,9 +32,15 @@ const PAGES = prerendered
 	.filter((path) => !path.endsWith('.php'));
 // (Nor are the downloads, which are no use to the site itself, or the settings for
 // the web server, which it does not serve: one file that cannot be fetched would stop
-// the service worker from being installed.)
+// the service worker from being installed. Cloudflare reads _headers and _redirects
+// and does not serve them.)
 const ASSETS = assets
-	.filter((file) => !file.path.startsWith('downloads/') && !file.path.startsWith('.'))
+	.filter(
+		(file) =>
+			!file.path.startsWith('downloads/') &&
+			!file.path.startsWith('.') &&
+			!file.path.startsWith('_'),
+	)
 	.map((file) => resolve(file.path));
 
 self.addEventListener('install', (event) => {

@@ -1,0 +1,3 @@
+# Files in the built site that `wrangler deploy` does not upload, in the form of a
+# .gitignore. The source maps are for debugging a local build, and are not published.
+*.map

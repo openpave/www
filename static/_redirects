@@ -1,0 +1,15 @@
+# Redirects for Cloudflare Workers Static Assets, which reads this file from the
+# root of the built site and does not serve it. Redirects are applied before any
+# file is looked for.
+
+# The pages of the old PHP site, as permanent redirects. Keep these in step with
+# src/routes/(legacy), which redirects from the page itself where this file is not
+# in use.
+/about.php      /about/     301
+/building.php   /about/     301
+/calculate.php  /let/       301
+/community.php  /about/     301
+/documents.php  /about/     301
+/index.php      /           301
+/license.php    /license/   301
+/projects.php   /downloads/ 301
